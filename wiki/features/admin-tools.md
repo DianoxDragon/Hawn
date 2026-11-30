@@ -20,6 +20,10 @@ description: >-
 | `/hawn debug`                               | `hawn.admin.command.debug`          | The mistakes of the configuration files, the options in AUTO left to another plugin, and the errors Hawn went on without. See [Debug](#debug). |
 | `/hawn rank <set/remove/info/list>`         | `hawn.admin.command.rank`           | The [ranks](ranks.md#commands) given by hand.                    |
 | `/hawn menu open <menu> [player]`, `/hawn menu list` | `hawn.admin.command.menu`  | Opens a [menu](menus.md) for you or a player, or lists them (since 1.5). |
+| `/hawn hologram ...` (`holo`)               | `hawn.admin.command.hologram`       | The [holograms](holograms.md) (since 1.6).                       |
+| `/hawn npc ...` (`npcs`)                    | `hawn.admin.command.npc`            | The [NPCs](npcs.md) (since 1.7).                                 |
+| `/hawn parkour ...` (`parkours`)            | `hawn.admin.command.parkour`        | The [parkours](parkour.md) (since 1.7).                          |
+| `/hawn portal ...` (`portals`)              | `hawn.admin.command.portal`         | The [portals](portals.md) (since 1.7).                           |
 | `/hawn parse <player\|me> <text>`           | `hawn.admin.command.parseholders`   | Tests placeholders, for example `/hawn parse me %player_world%`. The text can have spaces; it is only shown (an action like `[gamemode-creative]` is not run). |
 | `/hawn build`                               | `hawn.admin.command.bypassbuild`    | Toggles the [build mode](#build-mode).                          |
 | `/hawn noclip`                              | `hawn.admin.command.noclip`         | Toggles no-clip in creative: you go through walls (Hawn switches you to spectator while you are inside blocks). |
@@ -32,7 +36,7 @@ description: >-
 | `/hawn urgent`                              | `hawn.admin.command.urgent`         | Turns on the [emergency mode](#emergency-mode).                 |
 | `/hawn about`, `/hawn donors`               | —                                   | About Hawn.                                                     |
 
-From the console, `/hawn` accepts `help`, `urgent`, `parse <placeholder>`, `spawnmanager remove <spawn>`, `about`, `reload`, `version`, `donors`, `maintenance`, `info`, `tps`, `hooks`, `debug` and `rank`.
+From the console, `/hawn` accepts `help`, `urgent`, `parse <placeholder>`, `spawnmanager remove <spawn>`, `about`, `reload`, `version`, `donors`, `maintenance`, `info`, `tps`, `hooks`, `debug`, `rank`, and the sub-commands of `hologram`, `npc`, `parkour` and `portal` that don't need a place (`list`, `info`, `delete`, `top`...).
 
 ## Debug
 

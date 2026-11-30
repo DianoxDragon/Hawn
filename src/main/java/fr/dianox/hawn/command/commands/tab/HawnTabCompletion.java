@@ -20,7 +20,7 @@ public class HawnTabCompletion implements TabCompleter {
 
 		if (args.length == 1) {
 			return Tab.of(args, "parse", "nightvision", "noclip", "spawnmanager", "urgent", "reload", "slotview", "editplayer",
-				"hooks", "debug", "rank", "menu", "hologram", "setup", "info", "version", "about", "donors", "tps", "build", "maintenance", "help");
+				"hooks", "debug", "rank", "menu", "hologram", "portal", "parkour", "npc", "setup", "info", "version", "about", "donors", "tps", "build", "maintenance", "help");
 		}
 
 		if (args.length >= 2 && (args[0].equalsIgnoreCase("menu") || args[0].equalsIgnoreCase("menus"))) {
@@ -29,6 +29,17 @@ public class HawnTabCompletion implements TabCompleter {
 
 		if (args.length >= 2 && (args[0].equalsIgnoreCase("hologram") || args[0].equalsIgnoreCase("holo"))) {
 			return fr.dianox.hawn.modules.holograms.HologramCommand.tab(args);
+		}
+
+		// Since 1.7
+		if (args.length >= 2 && (args[0].equalsIgnoreCase("portal") || args[0].equalsIgnoreCase("portals"))) {
+			return fr.dianox.hawn.modules.portals.PortalCommand.tab(args);
+		}
+		if (args.length >= 2 && (args[0].equalsIgnoreCase("parkour") || args[0].equalsIgnoreCase("parkours"))) {
+			return fr.dianox.hawn.modules.parkour.ParkourCommand.tab(args);
+		}
+		if (args.length >= 2 && (args[0].equalsIgnoreCase("npc") || args[0].equalsIgnoreCase("npcs"))) {
+			return fr.dianox.hawn.modules.npcs.NpcCommand.tab(args);
 		}
 
 		if (args.length >= 2 && (args[0].equalsIgnoreCase("rank") || args[0].equalsIgnoreCase("ranks"))) {

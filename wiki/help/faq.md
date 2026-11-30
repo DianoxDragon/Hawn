@@ -24,7 +24,7 @@ Yes, since Hawn 1.6: every task runs on the thread of the region, the entity or 
 
 <summary>Do I need other plugins?</summary>
 
-No. PlaceholderAPI, LuckPerms, WorldGuard, WorldEdit and Nexo are optional. The [holograms](../features/holograms.md) need [PacketEvents](https://modrinth.com/plugin/packetevents). See [Hooks](../integrations/hooks.md).
+No. PlaceholderAPI, LuckPerms, WorldGuard, WorldEdit and Nexo are optional. The [holograms](../features/holograms.md) and the [NPCs](../features/npcs.md) need [PacketEvents](https://modrinth.com/plugin/packetevents). See [Hooks](../integrations/hooks.md).
 
 </details>
 
@@ -72,7 +72,7 @@ They need `hawn.command.spawn.<spawn name>`. See [Spawns](../features/spawns.md#
 
 <summary>How do I make a server selector?</summary>
 
-Give a compass with the [custom join items](../features/custom-join-items.md). In its `Command-List`, either open the menu of your menu plugin with `[command-player]: <command>`, or send the player directly to a server with `[bungee]: <server>`.
+Hawn has one: the menu `Menus/servers.yml` (see [Menus](../features/menus.md)), with the players of each server. Open it from a compass of the [custom join items](../features/custom-join-items.md) (`[menu]: servers` in its `Command-List`), from an [NPC](../features/npcs.md) (`/hawn npc addaction <name> right [menu]: servers`) or from a [portal](../features/portals.md). A portal or an NPC can also send the player directly to a server with `[bungee]: <server>`.
 
 </details>
 

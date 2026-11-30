@@ -18,6 +18,9 @@ Every command can be disabled or aliased, see [Commands management](../basics/co
 | `/adminpanel` · `/ap` `/pa` `/paneladmin`  | `hawn.adminpanel` + listed in `Commands/AdminPanel.yml` | Opens the [admin panel](../features/admin-tools.md#admin-panel). |
 | `/hw` · `/hworld`                          | `hawn.command.world.general`                      | [World manager](../features/world-manager.md). `/hw default [world]` shows or changes the default world (also from the console). |
 | `/hawn hologram <create/delete/movehere/addline/setline/removeline/list/enable/disable>` · `/hawn holo` | `hawn.admin.command.hologram` | The [holograms](../features/holograms.md) (since 1.6). |
+| `/hawn npc <create/delete/list/info/movehere/rename/skin/addaction/removeaction/enable/disable>` · `/hawn npcs` | `hawn.admin.command.npc` | The [NPCs](../features/npcs.md) (since 1.7). |
+| `/hawn parkour <create/setstart/setend/addcheckpoint/removecheckpoint/delete/list/info/top/reset/enable/disable>` · `/hawn parkours` | `hawn.admin.command.parkour` | The [parkours](../features/parkour.md) (since 1.7). |
+| `/hawn portal <pos1/pos2/create/delete/list/info/addaction/removeaction/fill/clear/enable/disable>` · `/hawn portals` | `hawn.admin.command.portal` | The [portals](../features/portals.md) (since 1.7). |
 | `/checkaccount <player>` · `/checka`       | `hawn.command.checkaccount`                       | Shows the stored information of a player.          |
 | `/kickall`                                 | `hawn.command.kickall`                            | Kicks every player (except `hawn.command.bypass.kickall`). |
 | `/lag`                                     | `hawn.command.lag`                                | The TPS (1, 5 and 15 minutes on Paper, the last seconds on Spigot) and the memory used (since 1.6.2). |

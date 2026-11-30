@@ -1,5 +1,5 @@
 ---
-description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 1.3, from 1.3 to 1.4, within 1.4 (1.4.1 to 1.4.9), from 1.4 to 1.5, within 1.5 (1.5.1 to 1.5.7), from 1.5 to 1.6, and within 1.6 (1.6.1, 1.6.2).
+description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 1.3, from 1.3 to 1.4, within 1.4 (1.4.1 to 1.4.9), from 1.4 to 1.5, within 1.5 (1.5.1 to 1.5.7), from 1.5 to 1.6, within 1.6 (1.6.1, 1.6.2), and from 1.6 to 1.7.
 ---
 
 # Updating from an older version
@@ -12,6 +12,15 @@ description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 
 4. Start the server.
 
 Your configuration files are kept: Hawn creates the files that don't exist yet and, since 1.3, adds the options missing from your files (the console lists them). Your values are never changed.
+
+## From 1.6 to 1.7
+
+1.7 adds the [NPCs](../features/npcs.md), the [parkours](../features/parkour.md) and the [portals](../features/portals.md). Your files are kept and nothing changes on your server until you create one: the folders `NPCs/`, `Parkours/` and `Portals/` are empty. Check these points:
+
+* **The NPCs** need the plugin [PacketEvents](https://modrinth.com/plugin/packetevents), like the holograms.
+* **The messages** of the parkours are added to `Messages/<language>/Messages.yml` (under `Parkour`) and those of the three commands to `Admin.yml`, in the seven languages.
+* **The double jump** is turned off during a parkour run and comes back at its end.
+* **The permissions** `hawn.admin.command.npc`, `hawn.admin.command.parkour` and `hawn.admin.command.portal` are new: give them to the staff who builds the lobby.
 
 ## Within 1.6 (1.6.1, 1.6.2)
 

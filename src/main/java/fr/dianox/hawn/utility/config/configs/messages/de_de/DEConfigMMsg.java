@@ -595,6 +595,32 @@ public class DEConfigMMsg {
         Config.set("EditSign.Wrong-Line.Enable", true);
         Config.set("EditSign.Wrong-Line.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cEin Schild hat 4 Zeilen: 1, 2, 3 oder 4"}));
 
+        // Since 1.7: the parkours
+        Config.set("Parkour.Start.Enable", true);
+        Config.set("Parkour.Start.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Du startest &e%parkour%&7: &e%checkpoints% &7Checkpoint(s), los!"}));
+        Config.set("Parkour.Checkpoint.Enable", true);
+        Config.set("Parkour.Checkpoint.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Checkpoint &e%checkpoint%&7/&e%checkpoints% &7in &a%time%"}));
+        Config.set("Parkour.Missing-Checkpoints.Enable", true);
+        Config.set("Parkour.Missing-Checkpoints.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cDu hast Checkpoint &e%checkpoint% &cverpasst"}));
+        Config.set("Parkour.Finish.Enable", true);
+        Config.set("Parkour.Finish.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Du hast &e%parkour% &7in &a%time% &7geschafft"}));
+        Config.set("Parkour.Record.Enable", true);
+        Config.set("Parkour.Record.Messages", java.util.Arrays.asList(new String[] {"%prefix% &6Neuer Rekord auf &e%parkour%&6: &a%time% &7(vorher: %old%)"}));
+        Config.set("Parkour.Left.Enable", true);
+        Config.set("Parkour.Left.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Du hast den Parkour &e%parkour% &7verlassen"}));
+        Config.set("Parkour.Flight.Enable", true);
+        Config.set("Parkour.Flight.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cFliegen beendet den Parkour &e%parkour%"}));
+        Config.set("Parkour.Quit.Enable", true);
+        Config.set("Parkour.Quit.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Du gibst den Parkour &e%parkour% &7auf"}));
+        Config.set("Parkour.No-Fly.Enable", true);
+        Config.set("Parkour.No-Fly.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cUm &e%parkour% &czu starten, hör auf zu fliegen und verlasse den Kreativ- oder Zuschauermodus"}));
+        Config.set("Parkour.Timer.Enable", true);
+        Config.set("Parkour.Timer.Messages", java.util.Arrays.asList(new String[] {"&e%parkour% &8| &a%time% &8| &7Checkpoint &e%checkpoint%&7/&e%checkpoints%"}));
+        Config.set("Parkour.Item-Checkpoint.Enable", true);
+        Config.set("Parkour.Item-Checkpoint.Messages", java.util.Arrays.asList(new String[] {"&aZurück zum Checkpoint &7(Rechtsklick)", "&7Zurück zu deinem letzten Checkpoint"}));
+        Config.set("Parkour.Item-Quit.Enable", true);
+        Config.set("Parkour.Item-Quit.Messages", java.util.Arrays.asList(new String[] {"&cParkour verlassen &7(Rechtsklick)", "&7Beendet deinen Lauf"}));
+
         Config = ConfigDefaults.apply(file, loaded, Config);
     }
 

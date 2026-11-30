@@ -88,6 +88,10 @@ Test a placeholder in game with `/hawn parse me <placeholder>`, for example `/ha
 | `%timedelayfunguncji%`   | Seconds before the fun gun can be used again            |
 | `%timedelaygrapplingcji%` | Seconds before the grappling hook can pull again (since 1.5.5) |
 | `%timedelaypearlmountcji%` | Seconds before the pearl mount can be ridden again (since 1.5.6) |
+| `%parkour_current%`      | The [parkour](../features/parkour.md) the player is running (since 1.7) |
+| `%parkour_time%`         | The time of their run (since 1.7)                       |
+| `%parkour_best_<name>%`  | Their best time on a parkour, `-` if never finished (since 1.7) |
+| `%parkour_top_<name>_<n>_name%` · `_time%` | The player at rank `n` of a parkour and their time, for a hologram of the best times (since 1.7) |
 
 {% hint style="info" %}
 The vanished players are not counted by `%online%`, `%online_<world>%`, `%player_world_online%` and `%staff_online%`: the number would give them away. A world that doesn't exist leaves `%online_<world>%` as it is written.

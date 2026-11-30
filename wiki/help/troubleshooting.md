@@ -65,7 +65,19 @@ That's the lobby protection. Type `/hawn build` to toggle a build bypass for you
 
 ### NPCs, pets or mobs don't spawn in the lobby
 
-`Events/WorldEvent.yml` → `World.Disable.Spawning-Monster-Animals` blocks every creature spawn, including the entities of other plugins. Remove your world from its list.
+`Events/WorldEvent.yml` → `World.Disable.Spawning-Monster-Animals` blocks every creature spawn, including the entities of other plugins. Remove your world from its list. The [NPCs](../features/npcs.md) of Hawn are not concerned: they are packets, not entities.
+
+### The holograms or the NPCs of Hawn don't show
+
+* Install [PacketEvents](https://modrinth.com/plugin/packetevents) (2.14 or newer for 26.x): the console warns when it is missing.
+* Check `Enable: true`, the `Permission` (empty: everyone) and the `View-Distance` in the file, then `/hawn reload`.
+* An NPC without its skin: Mojang didn't answer when it was created, type `/hawn npc skin <name> <player>` again.
+
+### A parkour doesn't start
+
+* Walk onto the start block, don't teleport on it: the run starts with a step.
+* No run in creative, in spectator or while flying (the message says so): land, or turn `/fly` off. The double jump is taken back by itself.
+* `/hawn parkour info <name>`: a parkour needs an end (`setend`), and its `Permission` must be empty or given to the player.
 
 ### A command answers with the plugin I didn't expect
 

@@ -51,6 +51,9 @@ hawn.warp.<warp>                       # each warp
 | `hawn.admin.command.rank`             | `/hawn rank` (since 1.4.8)                                 |
 | `hawn.admin.command.menu`             | `/hawn menu` (since 1.5)                                   |
 | `hawn.admin.command.hologram`         | `/hawn hologram` (since 1.6)                               |
+| `hawn.admin.command.npc`              | `/hawn npc` (since 1.7)                                    |
+| `hawn.admin.command.parkour`          | `/hawn parkour` (since 1.7)                                |
+| `hawn.admin.command.portal`           | `/hawn portal` (since 1.7)                                 |
 | `hawn.admin.command.maintenance`      | `/hawn maintenance`                                        |
 | `hawn.maintenance.bypass`             | Join during the maintenance without being in its whitelist (operators by default) |
 | `hawn.admin.command.urgent`           | `/hawn urgent` (the player must also be listed in `Commands/Hawn.yml`) |

@@ -195,6 +195,9 @@ public class Reload {
 		fr.dianox.hawn.utility.Translations.load();
 		fr.dianox.hawn.modules.menus.Menus.load();
 		fr.dianox.hawn.modules.holograms.Holograms.load();
+		fr.dianox.hawn.modules.portals.Portals.load();
+		fr.dianox.hawn.modules.parkour.Parkours.load();
+		fr.dianox.hawn.modules.npcs.Npcs.load();
 		fr.dianox.hawn.hook.CustomItems.load();
 
 		// The same warnings as at startup

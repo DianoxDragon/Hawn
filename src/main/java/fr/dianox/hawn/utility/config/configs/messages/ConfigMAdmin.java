@@ -459,6 +459,75 @@ public class ConfigMAdmin {
 
         Config.set("Command.Del.Spawn-Delete", java.util.Arrays.asList("&bThe spawn &e%spawn%&b has been deleted"));
 
+        // Since 1.7: portals, parkours, NPCs
+        Config.set("Portals.Usage", java.util.Arrays.asList("%prefix% &7/hawn portal pos1 &8| &7pos2 &8| &7create <name> [action] &8| &7delete <name> &8| &7list &8| &7info <name> &8| &7addaction <name> <action> &8| &7removeaction <name> <number> &8| &7fill <name> &8| &7clear <name> &8| &7enable <name> &8| &7disable <name>"));
+        Config.set("Portals.None", java.util.Arrays.asList("%prefix% &7No portal in the Portals folder"));
+        Config.set("Portals.List", java.util.Arrays.asList("%prefix% &7Portals: &e%arg 1%"));
+        Config.set("Portals.Pos-Set", java.util.Arrays.asList("%prefix% &7Corner &e%arg 1% &7of the portal: &e%arg 2%"));
+        Config.set("Portals.Bad-Name", java.util.Arrays.asList("%prefix% &cThe name of a portal: letters, numbers, _ and -"));
+        Config.set("Portals.Exists", java.util.Arrays.asList("%prefix% &cThe portal &e%arg 1% &calready exists"));
+        Config.set("Portals.No-Selection", java.util.Arrays.asList("%prefix% &cSelect the area first: the WorldEdit wand, or /hawn portal pos1 and pos2"));
+        Config.set("Portals.Different-Worlds", java.util.Arrays.asList("%prefix% &cThe two corners are in two worlds"));
+        Config.set("Portals.Created", java.util.Arrays.asList("%prefix% &7The portal &e%arg 1% &7is created (&e%arg 2% &7blocks). Add its actions with /hawn portal addaction"));
+        Config.set("Portals.Not-Found", java.util.Arrays.asList("%prefix% &cThe portal &e%arg 1% &cdoesn't exist"));
+        Config.set("Portals.Deleted", java.util.Arrays.asList("%prefix% &7The portal &e%arg 1% &7is deleted"));
+        Config.set("Portals.Info", java.util.Arrays.asList("%prefix% &e%arg 1%&7: &e%arg 2% &7blocks in &e%arg 3% &7(%arg 4%), &e%arg 5% &7action(s)"));
+        Config.set("Portals.Info-Action", java.util.Arrays.asList("&8 %arg 1%. &7%arg 2%"));
+        Config.set("Portals.Enabled", java.util.Arrays.asList("%prefix% &7The portal &e%arg 1% &7is on"));
+        Config.set("Portals.Disabled", java.util.Arrays.asList("%prefix% &7The portal &e%arg 1% &7is off"));
+        Config.set("Portals.Bad-Action", java.util.Arrays.asList("%prefix% &cThe portal &e%arg 1% &chas no action &e%arg 2%"));
+        Config.set("Portals.Changed", java.util.Arrays.asList("%prefix% &7The portal &e%arg 1% &7now has &e%arg 2% &7action(s)"));
+        Config.set("Portals.Filled", java.util.Arrays.asList("%prefix% &7The portal &e%arg 1% &7is filled with &e%arg 2% &7portal blocks: they don't break and don't lead to the Nether"));
+        Config.set("Portals.Cleared", java.util.Arrays.asList("%prefix% &e%arg 2% &7portal blocks taken out of &e%arg 1%"));
+        Config.set("Portals.Fill-Too-Big", java.util.Arrays.asList("%prefix% &cThe portal &e%arg 1% &chas &e%arg 2% &cblocks: &e%arg 3% &cat most can be filled"));
+        Config.set("Parkours.Usage", java.util.Arrays.asList("%prefix% &7/hawn parkour create <name> &8| &7setstart <name> &8| &7setend <name> &8| &7addcheckpoint <name> &8| &7removecheckpoint <name> <number> &8| &7delete <name> &8| &7list &8| &7info <name> &8| &7top <name> &8| &7reset <name> [player] &8| &7enable <name> &8| &7disable <name>"));
+        Config.set("Parkours.None", java.util.Arrays.asList("%prefix% &7No parkour in the Parkours folder"));
+        Config.set("Parkours.List", java.util.Arrays.asList("%prefix% &7Parkours: &e%arg 1%"));
+        Config.set("Parkours.Bad-Name", java.util.Arrays.asList("%prefix% &cThe name of a parkour: letters, numbers, _ and -"));
+        Config.set("Parkours.Exists", java.util.Arrays.asList("%prefix% &cThe parkour &e%arg 1% &calready exists"));
+        Config.set("Parkours.Created", java.util.Arrays.asList("%prefix% &7The parkour &e%arg 1% &7starts on the block where you are (&e%arg 2%&7). Add its checkpoints, then its end with /hawn parkour setend"));
+        Config.set("Parkours.Not-Found", java.util.Arrays.asList("%prefix% &cThe parkour &e%arg 1% &cdoesn't exist"));
+        Config.set("Parkours.Other-World", java.util.Arrays.asList("%prefix% &cThe parkour &e%arg 1% &cis in the world &e%arg 2%"));
+        Config.set("Parkours.Start-Set", java.util.Arrays.asList("%prefix% &7The start of &e%arg 1% &7is here: &e%arg 2%"));
+        Config.set("Parkours.End-Set", java.util.Arrays.asList("%prefix% &7The end of &e%arg 1% &7is here: &e%arg 2%"));
+        Config.set("Parkours.Checkpoint-Added", java.util.Arrays.asList("%prefix% &7Checkpoint &e%arg 2% &7of &e%arg 1% &7added here: &e%arg 3%"));
+        Config.set("Parkours.Bad-Checkpoint", java.util.Arrays.asList("%prefix% &cThe parkour &e%arg 1% &chas no checkpoint &e%arg 2%"));
+        Config.set("Parkours.Checkpoint-Removed", java.util.Arrays.asList("%prefix% &7Checkpoint &e%arg 2% &7of &e%arg 1% &7removed, &e%arg 3% &7left"));
+        Config.set("Parkours.Deleted", java.util.Arrays.asList("%prefix% &7The parkour &e%arg 1% &7and its records are deleted"));
+        Config.set("Parkours.Info", java.util.Arrays.asList("%prefix% &e%arg 1% &7in &e%arg 2%&7: start &e%arg 3%&7, &e%arg 4% &7checkpoint(s), end &e%arg 5%&7, &e%arg 6% &7record(s)"));
+        Config.set("Parkours.Not-Ready", java.util.Arrays.asList("%prefix% &cThe parkour &e%arg 1% &chas no end yet: /hawn parkour setend %arg 1%"));
+        Config.set("Parkours.Top-Empty", java.util.Arrays.asList("%prefix% &7Nobody has finished &e%arg 1% &7yet"));
+        Config.set("Parkours.Top-Header", java.util.Arrays.asList("%prefix% &7The best times on &e%arg 1%&7:"));
+        Config.set("Parkours.Top-Line", java.util.Arrays.asList("&8 %arg 1%. &e%arg 2% &7- &a%arg 3%"));
+        Config.set("Parkours.Reset", java.util.Arrays.asList("%prefix% &7The records of &e%arg 1% &7are deleted"));
+        Config.set("Parkours.Reset-Player", java.util.Arrays.asList("%prefix% &7The record of &e%arg 2% &7on &e%arg 1% &7is deleted"));
+        Config.set("Parkours.Enabled", java.util.Arrays.asList("%prefix% &7The parkour &e%arg 1% &7is on"));
+        Config.set("Parkours.Disabled", java.util.Arrays.asList("%prefix% &7The parkour &e%arg 1% &7is off"));
+        Config.set("Npcs.No-PacketEvents", java.util.Arrays.asList("%prefix% &cThe NPCs need the plugin &ePacketEvents&c: modrinth.com/plugin/packetevents"));
+        Config.set("Npcs.Usage", java.util.Arrays.asList("%prefix% &7/hawn npc create <name> [name above] &8| &7delete <name> &8| &7list &8| &7info <name> &8| &7movehere <name> &8| &7rename <name> <text> &8| &7skin <name> <player> &8| &7addaction <name> <left|right> <action> &8| &7removeaction <name> <left|right> <number> &8| &7enable <name> &8| &7disable <name>"));
+        Config.set("Npcs.None", java.util.Arrays.asList("%prefix% &7No NPC in the NPCs folder"));
+        Config.set("Npcs.List", java.util.Arrays.asList("%prefix% &7NPCs: &e%arg 1%"));
+        Config.set("Npcs.Bad-Name", java.util.Arrays.asList("%prefix% &cThe name of an NPC: letters, numbers, _ and -"));
+        Config.set("Npcs.Exists", java.util.Arrays.asList("%prefix% &cThe NPC &e%arg 1% &calready exists"));
+        Config.set("Npcs.Created", java.util.Arrays.asList("%prefix% &7The NPC &e%arg 1% &7is created where you are, with your skin"));
+        Config.set("Npcs.Not-Found", java.util.Arrays.asList("%prefix% &cThe NPC &e%arg 1% &cdoesn't exist"));
+        Config.set("Npcs.Deleted", java.util.Arrays.asList("%prefix% &7The NPC &e%arg 1% &7is deleted"));
+        Config.set("Npcs.Info", java.util.Arrays.asList("%prefix% &e%arg 1% &7in &e%arg 2% &7(%arg 3%), skin of &e%arg 4%&7, &e%arg 5% &7left click action(s), &e%arg 6% &7right click action(s)"));
+        Config.set("Npcs.Info-Action", java.util.Arrays.asList("&8 %arg 1% %arg 2%. &7%arg 3%"));
+        Config.set("Npcs.Enabled", java.util.Arrays.asList("%prefix% &7The NPC &e%arg 1% &7is on"));
+        Config.set("Npcs.Disabled", java.util.Arrays.asList("%prefix% &7The NPC &e%arg 1% &7is off"));
+        Config.set("Npcs.Moved", java.util.Arrays.asList("%prefix% &7The NPC &e%arg 1% &7is now where you are"));
+        Config.set("Npcs.Renamed", java.util.Arrays.asList("%prefix% &7The name of &e%arg 1% &7is changed"));
+        Config.set("Npcs.Bad-Side", java.util.Arrays.asList("%prefix% &cWrite left or right"));
+        Config.set("Npcs.Bad-Action", java.util.Arrays.asList("%prefix% &cThe NPC &e%arg 1% &chas no %arg 2% click action &e%arg 3%"));
+        Config.set("Npcs.Actions-Changed", java.util.Arrays.asList("%prefix% &7The NPC &e%arg 1% &7now has &e%arg 3% %arg 2% &7click action(s)"));
+        Config.set("Npcs.Skin-Loading", java.util.Arrays.asList("%prefix% &7Looking for the skin of &e%arg 1%&7..."));
+        Config.set("Npcs.Skin-Not-Found", java.util.Arrays.asList("%prefix% &cNo skin found for &e%arg 1% &c(the account doesn't exist, or Mojang doesn't answer)"));
+        Config.set("Npcs.Skin-Set", java.util.Arrays.asList("%prefix% &7The NPC &e%arg 1% &7wears the skin of &e%arg 2%"));
+        Config.set("Command.Help.Hawn-Portal", "Areas that run actions when a player walks in");
+        Config.set("Command.Help.Hawn-Parkour", "Parkours with a clock, checkpoints and records");
+        Config.set("Command.Help.Hawn-Npc", "NPCs with a skin that run actions on a click");
+
         Config = ConfigDefaults.apply(file, loaded, Config);
     }
 }

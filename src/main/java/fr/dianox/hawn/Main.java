@@ -306,6 +306,10 @@ public class Main extends JavaPlugin implements Listener {
 	    fr.dianox.hawn.modules.menus.Menus.load();
 	    // The holograms of Holograms/ (since 1.6), with PacketEvents
 	    fr.dianox.hawn.modules.holograms.Holograms.load();
+	    // The portals, parkours and NPCs (since 1.7)
+	    fr.dianox.hawn.modules.portals.Portals.load();
+	    fr.dianox.hawn.modules.parkour.Parkours.load();
+	    fr.dianox.hawn.modules.npcs.Npcs.load();
 	    fr.dianox.hawn.hook.CustomItems.load();
 	    Tasks.next(fr.dianox.hawn.hook.CustomItems::load);
 
@@ -333,6 +337,9 @@ public class Main extends JavaPlugin implements Listener {
 		// The holograms leave the screens of the players (since 1.6)
 		try {
 			fr.dianox.hawn.modules.holograms.Holograms.stop();
+		} catch (Throwable ignored) {}
+		try {
+			fr.dianox.hawn.modules.npcs.Npcs.stop();
 		} catch (Throwable ignored) {}
 		// The tasks planned by Hawn: Folia does not cancel them all by itself (since 1.6)
 		Tasks.cancelAll();

@@ -25,6 +25,8 @@ Everywhere Hawn sends a list of lines, in particular:
 * the [join and quit actions](../features/join-and-quit.md#join-and-quit-actions) (`Events/JoinQuitCommand.yml`);
 * the [sign system](../features/lobby-fun.md#sign-system), [void TP](../features/void-tp.md) and [world change](../features/world-change.md) commands;
 * the [auto broadcast](../features/autobroadcast.md) messages;
+* the clicks of the [menus](../features/menus.md) and of the [NPCs](../features/npcs.md) (since 1.7);
+* the [portals](../features/portals.md) and the end of the [parkours](../features/parkour.md) (since 1.7);
 * almost every message of the `Messages/` folder.
 
 ## List of actions

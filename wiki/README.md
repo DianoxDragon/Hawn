@@ -6,10 +6,10 @@ description: Hawn is an all-in-one hub / lobby plugin for Spigot, Paper, Purpur 
 
 ![Hawn - Hub/Lobby Management](.gitbook/assets/meephawn.png)
 
-Hawn turns a fresh server into a ready-to-use lobby: spawns, join messages, items in the hotbar, scoreboards, tab list, protections, jump pads, a world manager and much more. Almost everything is optional and can be configured per world.
+Hawn turns a fresh server into a ready-to-use lobby: spawns, join messages, items in the hotbar, menus, scoreboards, tab list, holograms, NPCs, parkours, portals, protections, jump pads, a world manager and much more. Almost everything is optional and can be configured per world.
 
 {% hint style="info" %}
-This wiki documents **Hawn 1.6.2 BETA**. If you update from an older version, read [Updating from an older version](getting-started/updating.md) first: a few behaviours change (since 1.6.1, a command that another plugin also has is left to it).
+This wiki documents **Hawn 1.7.0 BETA**: the [NPCs](features/npcs.md), the [parkours](features/parkour.md) and the [portals](features/portals.md) are new. If you update from an older version, read [Updating from an older version](getting-started/updating.md) first: a few behaviours change (since 1.6.1, a command that another plugin also has is left to it).
 {% endhint %}
 
 ## Download
@@ -25,7 +25,7 @@ Hawn is available on [Spigot](https://www.spigotmc.org/resources/hawn-all-in-one
 
 Hawn does not use NMS code anymore, everything goes through the Bukkit/Spigot API, so the same jar works on every supported version.
 
-Optional integrations: [PlaceholderAPI, LuckPerms, WorldGuard 7+, WorldEdit, Nexo and MVdWPlaceholderAPI](integrations/hooks.md), [PacketEvents](https://modrinth.com/plugin/packetevents) for the [holograms](features/holograms.md), plus [BungeeCord/Velocity](integrations/bungeecord.md) for server switching.
+Optional integrations: [PlaceholderAPI, LuckPerms, WorldGuard 7+, WorldEdit, Nexo and MVdWPlaceholderAPI](integrations/hooks.md), [PacketEvents](https://modrinth.com/plugin/packetevents) for the [holograms](features/holograms.md) and the [NPCs](features/npcs.md), plus [BungeeCord/Velocity](integrations/bungeecord.md) for server switching.
 
 ## What Hawn can do
 
@@ -35,10 +35,13 @@ Optional integrations: [PlaceholderAPI, LuckPerms, WorldGuard 7+, WorldEdit, Nex
 <tr><td><strong>Custom join items</strong></td><td>Server selector, player heads, books, armour, a "hide players" item, a lobby bow, a fun gun, a grappling hook and a pearl mount. They stay with their player.</td><td><a href="features/custom-join-items.md">custom-join-items.md</a></td></tr>
 <tr><td><strong>Menus</strong></td><td>Your own GUI menus, one file each: animated titles and items, conditions, actions per click, a server selector with the players of each server.</td><td><a href="features/menus.md">menus.md</a></td></tr>
 <tr><td><strong>Holograms</strong></td><td>Text at a place, sent to each player near it in their language, with placeholders and animations (PacketEvents).</td><td><a href="features/holograms.md">holograms.md</a></td></tr>
+<tr><td><strong>NPCs</strong></td><td>Players with a skin and a name that turn their head to you and run actions on a click: the server selector in the lobby (PacketEvents).</td><td><a href="features/npcs.md">npcs.md</a></td></tr>
+<tr><td><strong>Parkour</strong></td><td>A clock in the action bar, checkpoints, records in YAML or MySQL, rewards, and the best times in a hologram.</td><td><a href="features/parkour.md">parkour.md</a></td></tr>
+<tr><td><strong>Portals</strong></td><td>Areas selected with WorldEdit or two commands that send players to a server, a warp or a menu when they walk in.</td><td><a href="features/portals.md">portals.md</a></td></tr>
 <tr><td><strong>Scoreboards and tab list</strong></td><td>Unlimited animated scoreboards and tab lists, per world and per permission, with ranks: a prefix before the names and the players sorted by rank.</td><td><a href="features/scoreboards.md">scoreboards.md</a></td></tr>
 <tr><td><strong>Chat</strong></td><td>Chat format, colours, hex colours, MiniMessage, emojis, mentions, anti-spam, anti-swear, anti-advertising, chat per group of worlds, global mute, chat delay, clear chat.</td><td><a href="features/chat.md">chat.md</a></td></tr>
 <tr><td><strong>Protections</strong></td><td>No build, no damage, no drops, no hunger, no weather, no explosions... with WorldGuard region support.</td><td><a href="features/protections.md">protections.md</a></td></tr>
-<tr><td><strong>Lobby fun</strong></td><td>Jump pads, double jump, coloured signs and clickable "action" signs.</td><td><a href="features/lobby-fun.md">lobby-fun.md</a></td></tr>
+<tr><td><strong>Lobby fun</strong></td><td>Jump pads, double jump, coloured signs and clickable "action" signs (and the parkours and portals above).</td><td><a href="features/lobby-fun.md">lobby-fun.md</a></td></tr>
 <tr><td><strong>World manager</strong></td><td>Create, import, load, unload, delete and edit worlds from a menu, choose the default world, with a built-in void generator.</td><td><a href="features/world-manager.md">world-manager.md</a></td></tr>
 <tr><td><strong>Admin tools</strong></td><td>Admin panel, player editor, maintenance mode, emergency mode, build bypass, no-clip, /hawn debug, /lag, /maxplayers, /setmotd, /itemframe, /editsign.</td><td><a href="features/admin-tools.md">admin-tools.md</a></td></tr>
 </tbody></table>

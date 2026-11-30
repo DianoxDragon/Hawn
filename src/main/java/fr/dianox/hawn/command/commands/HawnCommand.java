@@ -275,6 +275,12 @@ public class HawnCommand implements CommandExecutor {
 				fr.dianox.hawn.modules.menus.MenuCommand.run(sender, args);
 			} else if (args[0].equalsIgnoreCase("hologram") || args[0].equalsIgnoreCase("holo")) {
 				fr.dianox.hawn.modules.holograms.HologramCommand.run(sender, args);
+			} else if (args[0].equalsIgnoreCase("portal") || args[0].equalsIgnoreCase("portals")) {
+				fr.dianox.hawn.modules.portals.PortalCommand.run(sender, args);
+			} else if (args[0].equalsIgnoreCase("parkour") || args[0].equalsIgnoreCase("parkours")) {
+				fr.dianox.hawn.modules.parkour.ParkourCommand.run(sender, args);
+			} else if (args[0].equalsIgnoreCase("npc") || args[0].equalsIgnoreCase("npcs")) {
+				fr.dianox.hawn.modules.npcs.NpcCommand.run(sender, args);
 			} else if (args[0].equalsIgnoreCase("build") || args[0].equalsIgnoreCase("editplayer")
 					|| args[0].equalsIgnoreCase("nightvision") || args[0].equalsIgnoreCase("noclip")
 					|| args[0].equalsIgnoreCase("slotview") || args[0].equalsIgnoreCase("setup")) {
@@ -660,6 +666,25 @@ public class HawnCommand implements CommandExecutor {
 			}
 
 			fr.dianox.hawn.modules.holograms.HologramCommand.run(p, args);
+		// portal, parkour, npc (since 1.7)
+		} else if (args[0].equalsIgnoreCase("portal") || args[0].equalsIgnoreCase("portals")) {
+			if (!p.hasPermission("hawn.admin.command.portal") && !permissionunlocked) {
+				MessageUtils.MessageNoPermission(p, "hawn.admin.command.portal");
+				return true;
+			}
+			fr.dianox.hawn.modules.portals.PortalCommand.run(p, args);
+		} else if (args[0].equalsIgnoreCase("parkour") || args[0].equalsIgnoreCase("parkours")) {
+			if (!p.hasPermission("hawn.admin.command.parkour") && !permissionunlocked) {
+				MessageUtils.MessageNoPermission(p, "hawn.admin.command.parkour");
+				return true;
+			}
+			fr.dianox.hawn.modules.parkour.ParkourCommand.run(p, args);
+		} else if (args[0].equalsIgnoreCase("npc") || args[0].equalsIgnoreCase("npcs")) {
+			if (!p.hasPermission("hawn.admin.command.npc") && !permissionunlocked) {
+				MessageUtils.MessageNoPermission(p, "hawn.admin.command.npc");
+				return true;
+			}
+			fr.dianox.hawn.modules.npcs.NpcCommand.run(p, args);
 		// info
 		} else if (args[0].equalsIgnoreCase("info")) {
 			if (!p.hasPermission("hawn.admin.command.info") && !permissionunlocked) {
@@ -912,6 +937,9 @@ public class HawnCommand implements CommandExecutor {
 			page.add("§8>> §7/hawn rank <set/remove/info/list> - §e" + ConfigMAdmin.getConfig(to).getString("Command.Help.Hawn-Rank"));
 			page.add("§8>> §7/hawn menu <open/list> - §e" + ConfigMAdmin.getConfig(to).getString("Command.Help.Hawn-Menu"));
 			page.add("§8>> §7/hawn hologram <create/delete/movehere/addline/setline/removeline/list> - §e" + ConfigMAdmin.getConfig(to).getString("Command.Help.Hawn-Hologram"));
+			page.add("§8>> §7/hawn portal <pos1/pos2/create/delete/list/info/addaction/removeaction/fill/clear> - §e" + ConfigMAdmin.getConfig(to).getString("Command.Help.Hawn-Portal"));
+			page.add("§8>> §7/hawn parkour <create/setstart/setend/addcheckpoint/list/info/top/reset> - §e" + ConfigMAdmin.getConfig(to).getString("Command.Help.Hawn-Parkour"));
+			page.add("§8>> §7/hawn npc <create/delete/list/info/movehere/rename/skin/addaction> - §e" + ConfigMAdmin.getConfig(to).getString("Command.Help.Hawn-Npc"));
 		}
 
 		return page;

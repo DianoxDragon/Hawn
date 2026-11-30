@@ -226,6 +226,8 @@ public class PlaceHolders {
 	public static String ReplaceMainplaceholderP(String str, Player p) {
 		// Since 1.6: {lang_<key>} in the language of the player (Translations/), first: the text of a key can have placeholders
 		str = Translations.apply(str, p);
+		// Since 1.7: %parkour_...%
+		str = fr.dianox.hawn.modules.parkour.Parkours.placeholders(str, p);
 
 	    if (str.contains("%bungee_total%")) {
 	        if (Main.getInstance().getBungApi().PlayerCountVar.containsKey("ALL")) {
@@ -461,6 +463,8 @@ public class PlaceHolders {
     public static String ReplaceMainplaceholderC(String str) {
         // Since 1.6: {lang_<key>} in the language of the server
         str = Translations.apply(str, null);
+        // Since 1.7: %parkour_top_...% (no player)
+        str = fr.dianox.hawn.modules.parkour.Parkours.placeholders(str, null);
 
         if (str.contains("%bungee_total%")) {
             if (Main.getInstance().getBungApi().PlayerCountVar.containsKey("ALL")) {

@@ -63,8 +63,9 @@ At startup the console shows `The plugin will now use MySQL as method for inform
 | `player_option_fly`, `player_option_doublejump`, `player_option_jumpboost`, `player_option_pv`, `player_option_autobc` | Player options |
 | `player_option_keep_sb`             | Chosen scoreboard                       |
 | `hawn_join_order`                   | The order of arrival of the players (since Hawn 1.4.4) |
+| `hawn_parkour_records`              | The best time of each player on each [parkour](parkour.md#records), one row per player and parkour (since Hawn 1.7) |
 
-Each table has one row per player (primary key on `player_UUID`). The data of a player is loaded before they join and written in the background, so the database never slows the server down. If the connection is lost, Hawn reopens it by itself.
+Each other table has one row per player (primary key on `player_UUID`). The data of a player is loaded before they join and written in the background, so the database never slows the server down. If the connection is lost, Hawn reopens it by itself.
 
 {% hint style="info" %}
 **Coming from Hawn 1.2?** At the first start, Hawn adds the primary key to its old tables and removes the duplicate rows. Each old table is kept as `<table>_before_1_3` (for example `player_gamemode_before_1_3`): delete these copies once you have checked that everything works.

@@ -4,6 +4,26 @@ description: What changed in the recent versions of Hawn.
 
 # Changelog
 
+## 1.7.0 BETA
+
+The lobby showcase: NPCs, parkours and portals, built in game with `/hawn`.
+
+### New
+
+* **NPCs** (`/hawn npc`): players with the skin of any account, standing in the lobby, with a name above them (several lines, placeholders, the language of each player). Each player near them sees them look at them, and they run [actions](../basics/actions.md) on a left or a right click: open the server selector, send to a server... One file per NPC in `NPCs/`, per world and per permission. They are sent in packets (no entity on the server) and need [PacketEvents](https://modrinth.com/plugin/packetevents), like the holograms. See [NPCs](../features/npcs.md).
+* **Parkours** (`/hawn parkour`): a start, checkpoints in order and an end, set by walking on them. A clock in the action bar, back to the last checkpoint after a fall, two items (back to the checkpoint, quit), actions at the end and for a new record. The best times are kept in YAML, or in MySQL for the whole network, and `%parkour_top_<name>_<n>_name%` / `_time%` show them in a [hologram](../features/holograms.md). See [Parkour](../features/parkour.md).
+* **Portals** (`/hawn portal`): an area selected with the wand of WorldEdit, or with `/hawn portal pos1` and `pos2`, that runs actions when a player walks in (`[bungee]`, `[warp]`, `[menu]`...), with a cooldown, a permission and particles (`PORTAL` for a new portal, so that the players see it). The edges of the area are drawn in particles for the admin who creates it, and `/hawn portal fill` fills it with nether portal blocks that don't break and don't lead to the Nether. See [Portals](../features/portals.md).
+
+The messages of the three commands and of the parkours are in the seven languages. The permissions are `hawn.admin.command.npc`, `hawn.admin.command.parkour` and `hawn.admin.command.portal`.
+
+### Improved
+
+* The double jump is turned off during a parkour run, and comes back at its end.
+
+### Tested
+
+With bots on Paper 26.3 and Paper 1.16.5 (Java 8): parkours created by commands, a run walked then sprinted (the time, the record, `/hawn parkour top`), a checkpoint missed, a fall sent back to the checkpoint, the two items, the run stopped by a teleport, the double jump given at the join taken back during the run. A portal walked into on 1.16.5 and teleported into on 26.3, with its outline and its `PORTAL` particles. An NPC with the skin of an account (the packets of a 1.16.5 and of a 26.1 client), its name in a text display on 26.3, its head turning, a right and a left click (one action for a double click), and shown again after `/hawn reload`. The usages and errors of the three commands (an unknown name, a wrong number).
+
 ## 1.6.2 BETA
 
 Tools for the admins: the links of the pause menu, six new commands, and the server list fixed.

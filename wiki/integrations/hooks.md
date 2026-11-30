@@ -81,4 +81,8 @@ CompassSelectyourServer:
 
 ## WorldEdit
 
-Not a hook strictly speaking: WorldEdit is only needed by the `/1`, `/2`, `/c` and `/p` [shortcuts](../reference/commands.md#worldedit-shortcuts).
+Not a hook strictly speaking: WorldEdit is needed by the `/1`, `/2`, `/c` and `/p` [shortcuts](../reference/commands.md#worldedit-shortcuts). Since 1.7, `/hawn portal create` also takes the area selected with its wand (FastAsyncWorldEdit works too); without WorldEdit, `/hawn portal pos1` and `pos2` do the same. See [Portals](../features/portals.md).
+
+## PacketEvents
+
+Not a hook either: [PacketEvents](https://modrinth.com/plugin/packetevents) (2.14 or newer for 26.x) is needed by the [holograms](../features/holograms.md) (since 1.6) and the [NPCs](../features/npcs.md) (since 1.7), which are sent in packets. Without it, the rest of Hawn works, and the console says so when `Holograms/` or `NPCs/` has something to show.

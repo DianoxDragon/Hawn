@@ -49,6 +49,11 @@ public class Manager {
 		pm.registerEvents(new fr.dianox.hawn.utility.Lang.Events(), pl);
 		// The holograms are sent again after a respawn or a change of world (since 1.6)
 		pm.registerEvents(new fr.dianox.hawn.modules.holograms.Holograms.Events(), pl);
+		// Since 1.7
+		pm.registerEvents(new fr.dianox.hawn.modules.portals.Portals(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.portals.PortalBlocks(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.parkour.Parkours(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.npcs.Npcs.Events(), pl);
 		pm.registerEvents(new BasicFeatures(), pl);
 		pm.registerEvents(new ProtectionsEventWorld(), pl);
 		pm.registerEvents(new fr.dianox.hawn.event.ProtectionsExtra(), pl);

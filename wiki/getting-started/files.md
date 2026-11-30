@@ -36,6 +36,10 @@ plugins/Hawn/
 │   └── Utility/                Lists: fireworks, books, emojis, signs
 ├── CustomJoinItem/             Items given on join and the special items
 ├── Menus/                      One file per menu (since 1.5): servers.yml, the server selector
+├── Holograms/                  One file per hologram (since 1.6)
+├── NPCs/                       One file per NPC (since 1.7)
+├── Parkours/                   One file per parkour (since 1.7)
+├── Portals/                    One file per portal (since 1.7)
 ├── Scoreboard/                 One file per scoreboard
 ├── Tablist/                    The default tab list (Tablist.yml), then one file per other tab list
 ├── Messages/                   Every message, one folder per language
@@ -149,6 +153,7 @@ Written by Hawn, you don't need to edit it.
 
 * `YamlPlayer/<uuid>.yml`: player data (name, join dates, options, last position, IP if `Save-IP` is on...) when MySQL is not used. See [Player data and MySQL](../features/database.md).
 * `join-order.txt`: the order of arrival of the players, for [`%player_join_number%`](../reference/placeholders.md#order-of-arrival) (without MySQL).
+* `Parkour-Records.yml`: the best time of each player on each [parkour](../features/parkour.md#records) (since 1.7, without MySQL).
 * `Setup.lock`: created when the [welcome setup](welcome-setup.md) is finished. Delete it to run the setup again.
 
 ## Applying your changes

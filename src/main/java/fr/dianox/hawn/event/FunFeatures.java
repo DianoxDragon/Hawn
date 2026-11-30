@@ -288,6 +288,11 @@ public class FunFeatures implements Listener {
 		 * The double jump is enabled, allowed in the world of the player, and the player has its permission when needed.
 		 */
 		public static boolean canDoubleJumpHere(Player p) {
+			// Since 1.7: no double jump in a parkour
+			if (fr.dianox.hawn.modules.parkour.Parkours.running(p)) {
+				return false;
+			}
+
 			if (!ConfigFDoubleJump.getConfig().getBoolean("DoubleJump.Enable")) {
 				return false;
 			}

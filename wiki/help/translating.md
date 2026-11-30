@@ -32,7 +32,7 @@ Plugin:
 
 ## Your texts in several languages: `{lang_<key>}`
 
-The texts you write in your files (menus, scoreboards, tab list, announcements, join items, holograms...) can be in every language too. Write a key instead of the text:
+The texts you write in your files (menus, scoreboards, tab list, announcements, join items, holograms, the names of the NPCs...) can be in every language too. Write a key instead of the text:
 
 ```yaml
 # Menus/servers.yml
