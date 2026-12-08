@@ -29,6 +29,10 @@ Every command can be disabled or aliased, see [Commands management](../basics/co
 | `/colors`                                  | `hawn.command.colors`                             | Shows the colour and format codes, each in its colour, and the hex colours (since 1.6.2). |
 | `/itemframe <invisible/visible/fixed/unfixed>` | `hawn.command.itemframe`                      | The item frame you look at becomes invisible (only its item shows) or fixed (its item can't be taken or turned) (since 1.6.2). |
 | `/editsign <1-4> [text]`                   | `hawn.command.editsign`                           | Changes a line of the sign you look at, with colours; no text clears it (since 1.6.2). |
+| `/launch [player] [power] [height]`        | `hawn.command.launch` (`.other` for another player) | Throws a player where they look (since 1.7.1). See [Launch](../features/lobby-fun.md#launch). |
+| `/counter <seconds/stop> [radius]`         | `hawn.command.counter`                            | A countdown for the players around (since 1.7.1). See [Countdown](../features/lobby-fun.md#countdown). |
+| `/sit`                                     | `hawn.command.sit`                                | Sits you down where you stand, or stands you up (since 1.7.1). See [Sit](../features/lobby-fun.md#sit). |
+| `/glow [colour/off] [player]`              | `hawn.command.glow` (`.other` for another player) | Makes a player glow, in a colour (since 1.7.1). See [Glow](../features/lobby-fun.md#glow). |
 
 The six commands of 1.6.2 are in `Commands/Server-Tools.yml` (`Enable`, `Disable-Message`, `DISABLE_THE_COMMAND_COMPLETELY` for each), and their aliases in `command-aliases.yml`.
 

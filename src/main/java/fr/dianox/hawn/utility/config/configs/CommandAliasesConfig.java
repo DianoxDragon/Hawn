@@ -311,7 +311,9 @@ public class CommandAliasesConfig {
         Config.set("Hawn-Debug.Aliases", Collections.singletonList("hdebug"));
 
         // Since 1.6.2: the commands of Commands/Server-Tools.yml
-        String[][] tools = {{"Lag", "lag"}, {"MaxPlayers", "maxplayers"}, {"SetMotd", "setmotd"}, {"Colors", "colors"}, {"ItemFrame", "itemframe"}, {"EditSign", "editsign"}};
+        // and since 1.7.1, the ones of Commands/Lobby-Fun.yml
+        String[][] tools = {{"Lag", "lag"}, {"MaxPlayers", "maxplayers"}, {"SetMotd", "setmotd"}, {"Colors", "colors"}, {"ItemFrame", "itemframe"}, {"EditSign", "editsign"},
+                {"Launch", "launch"}, {"Counter", "counter"}, {"Sit", "sit"}, {"Glow", "glow"}};
         for (String[] tool : tools) {
             Config.set(tool[0] + ".Enable", false);
             Config.set(tool[0] + ".Cannot-Be-changed.Main-Command-Is", tool[1]);

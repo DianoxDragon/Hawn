@@ -338,3 +338,14 @@ Worlds = The worlds of this item, instead of General-Option.World (since 1.5)
 Item-Model = 1.21.4+: the model of the item, namespace:key (a resource pack, Nexo...)
 Custom-Model-Data = The custom model data of the item
 Glow = true: the item shines like an enchanted item
+
+[Commands/Lobby-Fun.yml]
+Launch.Power = How far forward /launch and [launch] throw the player, where they look (10 at most)
+Launch.Height = How high they are thrown (10 at most)
+Launch.Sound = The sound of a launch, heard around the player (none: no sound)
+Launch.No-Fall-Damage = true: the fall that follows a launch (in the next 10 seconds) doesn't hurt
+Counter.Radius = The players at this distance (in blocks) or closer get the countdown of /counter. The seconds and the end are Counter.Tick and Counter.Go in Messages
+Sit.Stairs-And-Slabs.Enable = true: a right click with an empty hand on a stair or a slab (bottom half) sits the player on it
+Sit.Stairs-And-Slabs.Use-Permission = true: hawn.fun.sit is needed to sit on stairs and slabs
+Sit.Stairs-And-Slabs.All-Worlds = true: in every world. false: only in the worlds of Worlds
+Sit.Height-Offset = Moves the seated players up (0.1) or down (-0.1) if they look too high or too low

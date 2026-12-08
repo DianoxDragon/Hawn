@@ -193,6 +193,9 @@ public class ConfigGProtection {
         Config.set("Protection.PlayerInteract-Items-Blocks.Options.PALE_OAK_DOOR", true);
         Config.set("Protection.PlayerInteract-Items-Blocks.Options.PALE_OAK_FENCE_GATE", true);
         Config.set("Protection.PlayerInteract-Items-Blocks.Options.PALE_OAK_TRAPDOOR", true);
+        Config.set("Protection.PlayerInteract-Items-Blocks.Options.POPLAR_DOOR", true);
+        Config.set("Protection.PlayerInteract-Items-Blocks.Options.POPLAR_FENCE_GATE", true);
+        Config.set("Protection.PlayerInteract-Items-Blocks.Options.POPLAR_TRAPDOOR", true);
         Config.set("Protection.PlayerInteract-Items-Blocks.Options.COPPER_DOOR", true);
         Config.set("Protection.PlayerInteract-Items-Blocks.Options.COPPER_TRAPDOOR", true);
 

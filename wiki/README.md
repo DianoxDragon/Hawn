@@ -9,7 +9,7 @@ description: Hawn is an all-in-one hub / lobby plugin for Spigot, Paper, Purpur 
 Hawn turns a fresh server into a ready-to-use lobby: spawns, join messages, items in the hotbar, menus, scoreboards, tab list, holograms, NPCs, parkours, portals, protections, jump pads, a world manager and much more. Almost everything is optional and can be configured per world.
 
 {% hint style="info" %}
-This wiki documents **Hawn 1.7.0 BETA**: the [NPCs](features/npcs.md), the [parkours](features/parkour.md) and the [portals](features/portals.md) are new. If you update from an older version, read [Updating from an older version](getting-started/updating.md) first: a few behaviours change (since 1.6.1, a command that another plugin also has is left to it).
+This wiki documents **Hawn 1.7.1 BETA**: [`/launch`, `/counter`, `/sit` and `/glow`](features/lobby-fun.md#launch) are new, after the [NPCs](features/npcs.md), the [parkours](features/parkour.md) and the [portals](features/portals.md) of 1.7.0. If you update from an older version, read [Updating from an older version](getting-started/updating.md) first: a few behaviours change (since 1.6.1, a command that another plugin also has is left to it).
 {% endhint %}
 
 ## Download
@@ -23,7 +23,7 @@ Hawn is available on [Spigot](https://www.spigotmc.org/resources/hawn-all-in-one
 | Spigot / Paper / Purpur / Folia | **1.16.5 → 1.21.x → 26.x** (a single jar) |
 | Java           | 8+ (whatever your server version requires) |
 
-Hawn does not use NMS code anymore, everything goes through the Bukkit/Spigot API, so the same jar works on every supported version.
+Hawn does not use NMS code anymore, everything goes through the Bukkit/Spigot API, so the same jar works on every supported version. Which Hawn for which Minecraft, since Hawn 1.0.0: see [Minecraft versions](reference/versions.md).
 
 Optional integrations: [PlaceholderAPI, LuckPerms, WorldGuard 7+, WorldEdit, Nexo and MVdWPlaceholderAPI](integrations/hooks.md), [PacketEvents](https://modrinth.com/plugin/packetevents) for the [holograms](features/holograms.md) and the [NPCs](features/npcs.md), plus [BungeeCord/Velocity](integrations/bungeecord.md) for server switching.
 

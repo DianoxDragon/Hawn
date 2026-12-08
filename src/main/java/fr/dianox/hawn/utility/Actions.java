@@ -11,6 +11,7 @@ import java.util.function.Consumer;
 /**
  * The actions added in 1.4, read by ConfigEventUtils:
  * [delay[ticks]]: line, [chance[percent]]: line, [broadcast]: text, [sound]: SOUND volume pitch, [title[in,stay,out]]: title //n subtitle.
+ * Since 1.7.1: [launch] or [launch]: power height, [counter]: seconds [radius].
  */
 public final class Actions {
 
@@ -62,6 +63,17 @@ public final class Actions {
 
 		if (line.startsWith("[title]: ")) {
 			title(p, "10,70,20", line.substring("[title]: ".length()));
+			return true;
+		}
+
+		// Since 1.7.1: [launch] or [launch]: <power> <height>, and [counter]: <seconds> [radius]
+		if (line.startsWith("[launch]")) {
+			String rest = line.substring("[launch]".length());
+			fr.dianox.hawn.modules.fun.Launch.action(p, rest.startsWith(":") ? rest.substring(1) : "");
+			return true;
+		}
+		if (line.startsWith("[counter]: ")) {
+			fr.dianox.hawn.modules.fun.Countdown.action(p, line.substring("[counter]: ".length()));
 			return true;
 		}
 

@@ -154,7 +154,7 @@ public class Interactables {
 			}
 
 			// Woods added after this list: protected unless their option is set to false
-			for (String wood : new String[] {"CRIMSON", "WARPED", "MANGROVE", "CHERRY", "BAMBOO", "PALE_OAK"}) {
+			for (String wood : new String[] {"CRIMSON", "WARPED", "MANGROVE", "CHERRY", "BAMBOO", "PALE_OAK", "POPLAR"}) {
 				for (String type : new String[] {"_DOOR", "_FENCE_GATE", "_TRAPDOOR"}) {
 					if (ConfigGProtection.getConfig().getBoolean("Protection.PlayerInteract-Items-Blocks.Options." + wood + type, true)) {
 						addIfExists(wood + type);

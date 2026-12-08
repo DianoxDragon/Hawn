@@ -15,7 +15,7 @@ On **Folia** (since Hawn 1.6), every task of Hawn runs on the thread of the regi
 {% endhint %}
 
 {% hint style="warning" %}
-Versions older than 1.16.5 (1.8 → 1.16.4) are not supported anymore since Hawn 1.2. If you really need them, stay on Hawn 1.1.x.
+Versions older than 1.16.5 (1.8 → 1.16.4) are not supported anymore since Hawn 1.2. If you really need them, stay on Hawn 1.1.x. See [Minecraft versions](../reference/versions.md).
 {% endhint %}
 
 ## Install the plugin

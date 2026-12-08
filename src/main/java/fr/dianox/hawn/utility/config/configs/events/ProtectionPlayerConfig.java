@@ -68,7 +68,7 @@ public class ProtectionPlayerConfig {
 
         Config.set("AntiDamage-Custom.Entity.Options.Entity.EntityDamageByEntity", true);
 
-        Config.set("AntiDamage-Custom.Entity.Options.Damage-Type-List", java.util.Arrays.asList(
+        java.util.List<String> damageTypes = new java.util.ArrayList<>(java.util.Arrays.asList(
                 "BLOCK_EXPLOSION",
                 "CONTACT",
                 "CRAMMING",
@@ -97,6 +97,11 @@ public class ProtectionPlayerConfig {
                 "THORNS",
                 "VOID",
                 "WITHER"));
+        // Since 1.17: the powder snow, and the Freezing effect of the frostbites and potions in 26.4
+        for (org.bukkit.event.entity.EntityDamageEvent.DamageCause cause : org.bukkit.event.entity.EntityDamageEvent.DamageCause.values()) {
+            if (cause.name().equals("FREEZE")) damageTypes.add("FREEZE");
+        }
+        Config.set("AntiDamage-Custom.Entity.Options.Damage-Type-List", damageTypes);
 
         Config = ConfigDefaults.apply(file, loaded, Config);
     }

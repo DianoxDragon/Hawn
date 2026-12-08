@@ -96,6 +96,7 @@ public class Reload {
 		AdminPanelCommandConfig.reloadConfig();
 		SuicideCommandConfig.reloadConfig();
 		fr.dianox.hawn.utility.config.configs.commands.ServerToolsCommandConfig.reloadConfig();
+		fr.dianox.hawn.utility.config.configs.commands.LobbyFunCommandConfig.reloadConfig();
 		EnderChestCommandConfig.reloadConfig();
 		InvSeeCommandConfig.reloadConfig();
 		RepairCommandConfig.reloadConfig();

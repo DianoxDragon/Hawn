@@ -57,6 +57,13 @@ Respect the syntax exactly: the tag, then **`: `** (colon + one space), then the
 | `[warp]: <warp>`           | Teleports the player to a Hawn [warp](../features/warps.md), immediately, without permission check. |
 | `[bungee]: <server>`       | Sends the player to another server of your BungeeCord/Velocity network. See [BungeeCord](../integrations/bungeecord.md). |
 
+### Lobby fun
+
+| Action                          | What it does |
+| ------------------------------- | ------------ |
+| `[launch]` · `[launch]: <power> <height>` | Since Hawn 1.7.1. Throws the player where they look, with the values of `Commands/Lobby-Fun.yml` or yours (10 at most). See [Launch](../features/lobby-fun.md#launch). |
+| `[counter]: <seconds>` · `[counter]: <seconds> <radius>` | Since Hawn 1.7.1. A countdown for the player, or for the players at `radius` blocks or closer. See [Countdown](../features/lobby-fun.md#countdown). |
+
 ### Menus
 
 | Action           | What it does |

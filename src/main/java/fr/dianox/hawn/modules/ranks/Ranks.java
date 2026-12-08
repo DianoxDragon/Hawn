@@ -558,7 +558,12 @@ public final class Ranks implements Listener {
 		boolean sortByTeam = LIST_ORDER == null && sorting;
 		String team = null;
 		RankTeams.Look look = RankTeams.Look.NONE;
-		if (r != null && (above || colour || sortByTeam)) {
+		String glow = Glow.colourOf(p);
+		if (glow != null) {
+			// Since 1.7.1: /glow with a colour, a team of their own in that colour (the glow and the name)
+			team = glowTeamName(r, sortByTeam, p);
+			look = new RankTeams.Look(above ? r.prefix : "", above ? r.suffix : "", glow);
+		} else if (r != null && (above || colour || sortByTeam)) {
 			team = teamName(r, sortByTeam, above, colour, p);
 			look = new RankTeams.Look(above ? r.prefix : "", above ? r.suffix : "", colour ? r.nameColour : null);
 		} else if (r == null && sortByTeam) {
@@ -584,6 +589,18 @@ public final class Ranks implements Listener {
 		char variant = above ? (colour ? 'a' : 'b') : (colour ? 'c' : 'd');
 		String id = teamId(luckPerms ? "p:" + p.getUniqueId() : "r:" + r.name);
 		return "hwn" + priority + (rank.length() > 5 ? rank.substring(0, 5) : rank) + id + variant;
+	}
+
+	// Since 1.7.1: the team of a player who glows in a colour, at the place of their rank in the order (16 characters)
+	private static String glowTeamName(Rank r, boolean sorted, Player p) {
+		String id = teamId("g:" + p.getUniqueId());
+		if (r == null) {
+			// After the ranks, like the rank-less players
+			return "hwnzzzzzzzzz" + id + "g";
+		}
+		String rank = (luckPerms ? p.getName() : r.name).toLowerCase(Locale.ROOT);
+		String priority = sorted ? String.format("%04d", Math.min(9999, Math.max(0, r.priority))) : "9999";
+		return "hwn" + priority + (rank.length() > 5 ? rank.substring(0, 5) : rank) + id + "g";
 	}
 
 	// The smallest number not used yet, on 3 characters (0-9 a-z) so that the order of the names stays the same
@@ -750,6 +767,10 @@ public final class Ranks implements Listener {
 		String teamId = teamIds.remove("p:" + id);
 		if (teamId != null) {
 			usedTeamIds.remove(teamId);
+		}
+		String glowId = teamIds.remove("g:" + id);
+		if (glowId != null) {
+			usedTeamIds.remove(glowId);
 		}
 	}
 }

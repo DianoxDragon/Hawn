@@ -50,6 +50,7 @@
 * [Permissions](reference/permissions.md)
 * [Placeholders](reference/placeholders.md)
 * [Values (sounds, colours, damage types...)](reference/values.md)
+* [Minecraft versions](reference/versions.md)
 
 ## Integrations
 

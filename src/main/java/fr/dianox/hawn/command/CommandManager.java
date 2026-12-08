@@ -731,11 +731,24 @@ public class CommandManager {
 		registerTool(cm, "Colors", "colors", fr.dianox.hawn.command.commands.tools.ColorsCommand::new);
 		registerTool(cm, "ItemFrame", "itemframe", fr.dianox.hawn.command.commands.tools.ItemFrameCommand::new);
 		registerTool(cm, "EditSign", "editsign", fr.dianox.hawn.command.commands.tools.EditSignCommand::new);
+
+		// >> The lobby fun of Commands/Lobby-Fun.yml (since 1.7.1)
+		org.bukkit.configuration.file.YamlConfiguration fun = fr.dianox.hawn.utility.config.configs.commands.LobbyFunCommandConfig.getConfig();
+		registerTool(cm, fun, "Launch", "launch", fr.dianox.hawn.command.commands.tools.LaunchCommand::new);
+		registerTool(cm, fun, "Counter", "counter", fr.dianox.hawn.command.commands.tools.CounterCommand::new);
+		registerTool(cm, fun, "Sit", "sit", fr.dianox.hawn.command.commands.tools.SitCommand::new);
+		registerTool(cm, fun, "Glow", "glow", fr.dianox.hawn.command.commands.tools.GlowCommand::new);
 	}
 
 	// A command of Server-Tools.yml and its aliases of command-aliases.yml (the section has the same name in both)
 	private static void registerTool(CommandMap cm, String section, String name, java.util.function.Function<String, org.bukkit.command.Command> command) {
-		if (fr.dianox.hawn.utility.config.configs.commands.ServerToolsCommandConfig.getConfig().getBoolean(section + ".DISABLE_THE_COMMAND_COMPLETELY")) {
+		registerTool(cm, fr.dianox.hawn.utility.config.configs.commands.ServerToolsCommandConfig.getConfig(), section, name, command);
+	}
+
+	// The same, with the file that has its DISABLE_THE_COMMAND_COMPLETELY (since 1.7.1)
+	private static void registerTool(CommandMap cm, org.bukkit.configuration.file.YamlConfiguration file, String section, String name,
+			java.util.function.Function<String, org.bukkit.command.Command> command) {
+		if (file.getBoolean(section + ".DISABLE_THE_COMMAND_COMPLETELY")) {
 			return;
 		}
 		cm.register(name, command.apply(name));

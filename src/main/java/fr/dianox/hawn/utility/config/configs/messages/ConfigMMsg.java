@@ -639,6 +639,36 @@ public class ConfigMMsg {
         Config.set("Parkour.Item-Quit.Enable", true);
         Config.set("Parkour.Item-Quit.Messages", java.util.Arrays.asList(new String[] {"&cQuit the parkour &7(right click)", "&7Stops your run"}));
 
+        // Since 1.7.1: /launch, /counter, /sit and /glow
+        Config.set("Launch.Other.Enable", true);
+        Config.set("Launch.Other.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7was launched"}));
+        Config.set("Counter.Tick.Enable", true);
+        Config.set("Counter.Tick.Messages", java.util.Arrays.asList(new String[] {"[title[0,25,5]]: &e%seconds%", "[sound]: BLOCK_NOTE_BLOCK_HAT 1 1"}));
+        Config.set("Counter.Go.Enable", true);
+        Config.set("Counter.Go.Messages", java.util.Arrays.asList(new String[] {"[title[0,30,10]]: &aGO!", "[sound]: ENTITY_PLAYER_LEVELUP 1 1"}));
+        Config.set("Counter.Started.Enable", true);
+        Config.set("Counter.Started.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7A countdown of &e%seconds% s &7started for &e%players% &7player(s)"}));
+        Config.set("Counter.Stopped.Enable", true);
+        Config.set("Counter.Stopped.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7The countdown stopped for &e%players% &7player(s)"}));
+        Config.set("Sit.Sitting.Enable", true);
+        Config.set("Sit.Sitting.Messages", java.util.Arrays.asList(new String[] {"[send-actionbar]: &7Sneak to stand up"}));
+        Config.set("Sit.Cannot.Enable", true);
+        Config.set("Sit.Cannot.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cYou can't sit here: stand on the ground, without flying"}));
+        Config.set("Glow.On.Enable", true);
+        Config.set("Glow.On.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7You glow"}));
+        Config.set("Glow.On-Colour.Enable", true);
+        Config.set("Glow.On-Colour.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7You glow in %colour%"}));
+        Config.set("Glow.Off.Enable", true);
+        Config.set("Glow.Off.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7You no longer glow"}));
+        Config.set("Glow.Colour-Not-Shown.Enable", true);
+        Config.set("Glow.Colour-Not-Shown.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7You glow, in the colour of your team in &e%plugin%"}));
+        Config.set("Glow.Bad-Colour.Enable", true);
+        Config.set("Glow.Bad-Colour.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cUnknown colour &e%colour%&c. The colours: %colours%"}));
+        Config.set("Glow.Other-On.Enable", true);
+        Config.set("Glow.Other-On.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7glows"}));
+        Config.set("Glow.Other-Off.Enable", true);
+        Config.set("Glow.Other-Off.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7no longer glows"}));
+
         Config = ConfigDefaults.apply(file, loaded, Config);
     }
 

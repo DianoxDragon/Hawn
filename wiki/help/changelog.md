@@ -4,6 +4,33 @@ description: What changed in the recent versions of Hawn.
 
 # Changelog
 
+## 1.7.1 BETA
+
+Small pleasures of the lobby: four commands, and two actions for your menus, NPCs and portals.
+
+### New
+
+* **`/launch [player] [power] [height]`** and the action **`[launch]`**: the player is thrown where they look. From a menu, an NPC or a portal, `[launch]: 3 1.2` sets the power and the height. The fall that follows doesn't hurt. See [Launch](../features/lobby-fun.md#launch).
+* **`/counter <seconds> [radius]`** and the action **`[counter]: <seconds> [radius]`**: a countdown for the players around, a title and a sound each second by default, then `GO!`. Its lines are actions in `Messages.yml` (`Counter.Tick`, `Counter.Go`). See [Countdown](../features/lobby-fun.md#countdown).
+* **`/sit`**, and sitting on stairs and slabs with a right click, empty hand: the benches of the lobby. Per world, with `hawn.fun.sit`. Sneak to stand up. See [Sit](../features/lobby-fun.md#sit).
+* **`/glow [colour] [player]`**: the player glows through the walls, in one of the 16 colours. With the ranks of Hawn, they keep their prefix. See [Glow](../features/lobby-fun.md#glow).
+
+The four commands are in the new file `Commands/Lobby-Fun.yml`, each with `Enable`, `Disable-Message` and `DISABLE_THE_COMMAND_COMPLETELY`, and their aliases in `command-aliases.yml`. Their messages are in the seven languages.
+
+### Minecraft 26.4
+
+Hawn 1.7.1 runs on Spigot and Paper 26.4.
+
+
+* **The blocks and items of 26.x** work in the files of Hawn (join items, menus, jump pads, protections...): the poplar wood, the cushions, the straw bed, the wool and concrete stairs and slabs of 26.x, and the packed ice bricks, snow bricks, calcite blocks, icicles and ice balls of 26.4. Before, Hawn knew the names up to 1.21.11 only and put a `BARRIER` in their place. See [Materials](../reference/values.md#materials).
+* **The poplar doors, fence gates and trapdoors** are protected like the other woods (`POPLAR_DOOR`, `POPLAR_FENCE_GATE`, `POPLAR_TRAPDOOR` in `Events/ProtectionWorld.yml`).
+* **`FREEZE`** is in the default `Damage-Type-List` of `Events/ProtectionPlayer.yml` for the new files, on 1.17 and newer: the powder snow, and the Freezing effect of the frostbites and potions of 26.4. Existing files keep their list: add it yourself if you use `Anti-Damage.Custom`.
+* **The effects of the newer versions** work in `[effect]` and `[effectclear]`: `FREEZING` of 26.4 was replaced by `HUNGER` before. The new sounds of 26.4 (`BLOCK_ICE_CRYSTAL_AMBIENT`...) already worked in `[sound]`.
+
+### Tested
+
+With bots on Paper 1.16.5 (Java 8) and Spigot 26.3: `/launch` for yourself, for another player and from the console, without permission and with a wrong number; `[launch]` and `[counter]` in a custom command; `/counter` (one title a second, for the players near only, `stop`, a radius); `/sit` (the height of the seated player on both versions), stood up with `/sit` and by sneaking; a stair clicked (seated at its top), a top stair and a player without `hawn.fun.sit` refused, the seat removed when the stair is replaced or the player leaves; `/glow` in a colour (the team and its colour seen by another player), off, an unknown colour, from the console, and seen by a player who joins after. On Spigot 26.3: join items in `POPLAR_DOOR`, `MAGENTA_WOOL_STAIRS` and `black_cushion` given as these items (and accepted by `/hawn debug`), still replaced by a `BARRIER` with a warning on Paper 1.16.5 where they don't exist; `FREEZE` in the new `ProtectionPlayer.yml` of 26.3, not in the one of 1.16.5. On Spigot 26.4 and Paper 26.4 (with PacketEvents 2.15.0), from the console: Hawn starts and reloads without error; `/hawn debug` accepts the blocks and items of 26.4 (`PACKED_ICE_BRICKS`, `ICE_BALL`, `snow_brick_stairs`, `ICICLE`, `POLISHED_CALCITE_BRICK_WALL`, `minecraft:brittle_ice`), the sound `BLOCK_ICE_CRYSTAL_AMBIENT` and the effect `FREEZING`, and still finds a misspelt block and sound; the commands of Hawn that have the name of a command of the game (`/gamemode`, `/help`) don't stop Spigot 26.4 from starting. Without a player on 26.4: no ViaVersion and no bot for this version yet.
+
 ## 1.7.0 BETA
 
 The lobby showcase: NPCs, parkours and portals, built in game with `/hawn`.

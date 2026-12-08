@@ -206,7 +206,7 @@ To decorate with item frames, `/itemframe invisible` makes the frame you look at
 
 In `PlayerInteract-Items-Blocks.Options`, set a block to `false` to allow it (for example the buttons of your parkour). The list contains chests, doors, gates, trapdoors, furnaces, anvils, beds, buttons, levers, hoppers, droppers, dispensers, note blocks, comparators, beacons, brewing stands, enchanting tables, minecarts, boats and sweet berry bushes.
 
-The doors, fence gates and trapdoors of the newer woods (`CRIMSON_`, `WARPED_`, `MANGROVE_`, `CHERRY_`, `BAMBOO_`, `PALE_OAK_`) and the copper doors and trapdoors (`COPPER_DOOR`, `COPPER_TRAPDOOR`: one option for all their oxidation and waxed variants) are protected even when they are missing from your file. Add them with `false` to allow them.
+The doors, fence gates and trapdoors of the newer woods (`CRIMSON_`, `WARPED_`, `MANGROVE_`, `CHERRY_`, `BAMBOO_`, `PALE_OAK_`, and `POPLAR_` since Hawn 1.7.1) and the copper doors and trapdoors (`COPPER_DOOR`, `COPPER_TRAPDOOR`: one option for all their oxidation and waxed variants) are protected even when they are missing from your file. Add them with `false` to allow them.
 
 {% hint style="warning" %}
 Only the blocks already present in `Options` (and the newer doors above) are supported: adding another block has no effect.

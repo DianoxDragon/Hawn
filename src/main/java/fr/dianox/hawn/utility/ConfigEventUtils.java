@@ -195,7 +195,8 @@ public class ConfigEventUtils {
 		"[command-player]: ", "[FWLU]: ", "[command-console]: ", "[gamemode-survival]", "[gamemode-creative]", "[gamemode-adventure]",
 		"[gamemode-spectator]", "[customcommand-player]: ", "[ping]", "[spawn]: ", "[warp]: ", "[bungee]: ", "[effect[", "[effectclear]: ",
 		"[effectclearall]", "[send-title]: ", "[send-title[", "[send-actionbar]: ", "[send-actionbar[", "[broadcast]: ", "[sound]: ",
-		"[sounds]: ", "[title]: ", "[title[", "[delay[", "[chance[", "[menu]: ", "[close]", "[refresh]", "[back]", "[language]: "
+		"[sounds]: ", "[title]: ", "[title[", "[delay[", "[chance[", "[menu]: ", "[close]", "[refresh]", "[back]", "[language]: ",
+		"[launch]", "[counter]: "
 	};
 
 	public static void ExecuteEventAllPlayers(String event, String Informatif, String AdditionalMessageError, Player target, Boolean targetbool) {

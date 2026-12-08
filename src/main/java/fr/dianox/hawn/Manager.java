@@ -54,6 +54,11 @@ public class Manager {
 		pm.registerEvents(new fr.dianox.hawn.modules.portals.PortalBlocks(), pl);
 		pm.registerEvents(new fr.dianox.hawn.modules.parkour.Parkours(), pl);
 		pm.registerEvents(new fr.dianox.hawn.modules.npcs.Npcs.Events(), pl);
+		// Since 1.7.1: /launch, /counter, /sit and /glow
+		pm.registerEvents(new fr.dianox.hawn.modules.fun.Launch(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.fun.Countdown(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.fun.Seats(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.ranks.Glow(), pl);
 		pm.registerEvents(new BasicFeatures(), pl);
 		pm.registerEvents(new ProtectionsEventWorld(), pl);
 		pm.registerEvents(new fr.dianox.hawn.event.ProtectionsExtra(), pl);

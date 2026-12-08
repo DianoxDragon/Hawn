@@ -1,7 +1,5 @@
 package fr.dianox.hawn.utility;
 
-import com.cryptomorin.xseries.XMaterial;
-import com.cryptomorin.xseries.XPotion;
 import com.cryptomorin.xseries.XSound;
 import fr.dianox.hawn.Main;
 import fr.dianox.hawn.utility.config.configs.ConfigGeneral;
@@ -162,7 +160,7 @@ public final class Debug {
 	}
 
 	private static boolean material(String name) {
-		return XMaterial.matchXMaterial(name).map(XMaterial::parseMaterial).orElse(null) != null;
+		return XParse.parseMaterial(name) != null;
 	}
 
 	private static boolean sound(String name) {
@@ -179,7 +177,7 @@ public final class Debug {
 	}
 
 	private static boolean potion(String name) {
-		return XPotion.matchXPotion(name.trim()).map(XPotion::get).orElse(null) != null;
+		return XParse.parsePotion(name) != null;
 	}
 
 	/**

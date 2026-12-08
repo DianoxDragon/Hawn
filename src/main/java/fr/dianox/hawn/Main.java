@@ -341,6 +341,11 @@ public class Main extends JavaPlugin implements Listener {
 		try {
 			fr.dianox.hawn.modules.npcs.Npcs.stop();
 		} catch (Throwable ignored) {}
+		// The seats of /sit go away, the countdowns stop (since 1.7.1)
+		try {
+			fr.dianox.hawn.modules.fun.Seats.standAll();
+			fr.dianox.hawn.modules.fun.Countdown.stopAll();
+		} catch (Throwable ignored) {}
 		// The tasks planned by Hawn: Folia does not cancel them all by itself (since 1.6)
 		Tasks.cancelAll();
 

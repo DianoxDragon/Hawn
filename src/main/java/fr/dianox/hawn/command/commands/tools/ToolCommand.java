@@ -10,7 +10,7 @@ import org.bukkit.command.defaults.BukkitCommand;
 import org.bukkit.entity.Player;
 
 /**
- * The commands of Commands/Server-Tools.yml (since 1.6.2): Enable, Disable-Message and the permission are checked here,
+ * The commands of Commands/Server-Tools.yml (since 1.6.2) and Commands/Lobby-Fun.yml (since 1.7.1): Enable, Disable-Message and the permission are checked here,
  * the messages come from Messages.yml in the language of the player.
  */
 abstract class ToolCommand extends BukkitCommand {
@@ -18,9 +18,17 @@ abstract class ToolCommand extends BukkitCommand {
 	private final String section;
 	private final String permission;
 	private final boolean playerOnly;
+	// The file of Enable and Disable-Message: Server-Tools.yml, or Lobby-Fun.yml (since 1.7.1)
+	private final java.util.function.Supplier<org.bukkit.configuration.file.YamlConfiguration> config;
 
 	ToolCommand(String name, String section, String permission, String usage, String description, boolean playerOnly) {
+		this(name, section, permission, usage, description, playerOnly, ServerToolsCommandConfig::getConfig);
+	}
+
+	ToolCommand(String name, String section, String permission, String usage, String description, boolean playerOnly,
+			java.util.function.Supplier<org.bukkit.configuration.file.YamlConfiguration> config) {
 		super(name);
+		this.config = config;
 		this.section = section;
 		this.permission = permission;
 		this.playerOnly = playerOnly;
@@ -36,8 +44,8 @@ abstract class ToolCommand extends BukkitCommand {
 			return true;
 		}
 
-		if (!ServerToolsCommandConfig.getConfig().getBoolean(section + ".Enable", true)) {
-			if (ServerToolsCommandConfig.getConfig().getBoolean(section + ".Disable-Message", true)) {
+		if (!config.get().getBoolean(section + ".Enable", true)) {
+			if (config.get().getBoolean(section + ".Disable-Message", true)) {
 				say(sender, "Error.Command-Disable");
 			}
 			return true;

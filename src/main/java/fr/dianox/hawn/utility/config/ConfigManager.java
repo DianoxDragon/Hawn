@@ -169,6 +169,7 @@ public class ConfigManager {
 		configfilereverse.put(plugin.getDataFolder() + "/" + "Commands/AdminPanel.yml", "C-AdminPanel");
 		SuicideCommandConfig.loadConfig(plugin);
 		fr.dianox.hawn.utility.config.configs.commands.ServerToolsCommandConfig.loadConfig(plugin);
+		fr.dianox.hawn.utility.config.configs.commands.LobbyFunCommandConfig.loadConfig(plugin);
 		configfile.put("C-Suicide", "Commands/Suicide.yml");
 		configfilereverse.put(plugin.getDataFolder() + "/" + "Commands/Suicide.yml", "C-Suicide");
 		EnderChestCommandConfig.loadConfig(plugin);

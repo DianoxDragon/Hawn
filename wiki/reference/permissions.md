@@ -154,6 +154,10 @@ hawn.warp.<warp>                       # each warp
 | `hawn.command.colors`                        | `/colors` (since 1.6.2)                          |
 | `hawn.command.itemframe`                     | `/itemframe` (since 1.6.2)                       |
 | `hawn.command.editsign`                      | `/editsign` (since 1.6.2)                        |
+| `hawn.command.launch` / `hawn.command.launch.other` | `/launch`, for yourself / for another player (since 1.7.1) |
+| `hawn.command.counter`                      | `/counter` (since 1.7.1)                         |
+| `hawn.command.sit`                          | `/sit` (since 1.7.1)                             |
+| `hawn.command.glow` / `hawn.command.glow.other` | `/glow`, for yourself / for another player (since 1.7.1) |
 | `hawn.command.bypass.kickall`                | Not kicked by `/kickall`                         |
 | `hawn.command.cleargrounditems`              | `/cleargrounditems`                              |
 | `hawn.command.clearmobs`                     | `/clearmobs`                                     |
@@ -196,6 +200,7 @@ hawn.warp.<warp>                       # each warp
 | `hawn.use.cji.item.helmet` / `.chestplate` / `.leggings` / `.boots` | The join armour (when `Use_Permission_Per_Item: true`) |
 | `hawn.fun.doublejump.double`        | Double jump (when `Use_Permission: true`)                    |
 | `hawn.fun.jumppads`                 | Jump pads (when `Use_Permission: true`)                      |
+| `hawn.fun.sit`                      | Sit on stairs and slabs with a right click (when `Sit.Stairs-And-Slabs.Use-Permission: true`, since 1.7.1) |
 | `hawn.fun.boots.flying`             | Diamond boots while flying                                   |
 | `hawn.sign.color`                   | Colours on signs                                             |
 | `hawn.sign.emoji`                   | Emojis on signs                                              |

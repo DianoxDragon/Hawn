@@ -22,11 +22,13 @@ Use the names of the [Bukkit Material list](https://hub.spigotmc.org/javadocs/sp
 
 Old names also work: `SKULL_ITEM` → player head, `GOLD_PLATE` → light weighted pressure plate, `WOOL:14` → red wool...
 
+The blocks and items of the newest versions work too, as your server names them (since Hawn 1.7.1): the poplar wood, the cushions and the wool and concrete stairs of 26.x, the packed ice bricks, snow bricks and calcite blocks of 26.4...
+
 If a material is not recognised, Hawn writes a warning in the console and uses a `BARRIER` instead.
 
 ## Potion effects
 
-For the `[effect[<amplifier>]]: <effect>` action: `SPEED`, `SLOWNESS`, `HASTE`, `JUMP_BOOST`, `NIGHT_VISION`, `INVISIBILITY`, `GLOWING`, `LEVITATION`, `REGENERATION`, `RESISTANCE`, `FIRE_RESISTANCE`, `WATER_BREATHING`, `SATURATION`, `BLINDNESS`, `SLOW_FALLING`... Old names (`JUMP`, `SLOW`, `FAST_DIGGING`...) work too. An unknown effect is replaced by `HUNGER`.
+For the `[effect[<amplifier>]]: <effect>` action: `SPEED`, `SLOWNESS`, `HASTE`, `JUMP_BOOST`, `NIGHT_VISION`, `INVISIBILITY`, `GLOWING`, `LEVITATION`, `REGENERATION`, `RESISTANCE`, `FIRE_RESISTANCE`, `WATER_BREATHING`, `SATURATION`, `BLINDNESS`, `SLOW_FALLING`... Old names (`JUMP`, `SLOW`, `FAST_DIGGING`...) work too, and the effects of the newest versions as your server names them (`FREEZING` of 26.4, since Hawn 1.7.1). An unknown effect is replaced by `HUNGER`.
 
 The amplifier starts at `0` (level I).
 
@@ -62,6 +64,7 @@ For `Events/ProtectionPlayer.yml` → `AntiDamage-Custom.Entity.Options.Damage-T
 | `ENTITY_ATTACK`, `ENTITY_SWEEP_ATTACK`   | Hits from players and mobs (PvP)  |
 | `PROJECTILE`                             | Arrows, snowballs, tridents...    |
 | `FIRE`, `FIRE_TICK`, `LAVA`, `HOT_FLOOR` | Fire, lava, magma blocks          |
+| `FREEZE`                                 | Powder snow, and the Freezing effect of 26.4 (frostbites, potions); since 1.17, in the default list of new files since Hawn 1.7.1 |
 | `DROWNING`                               | Drowning                          |
 | `SUFFOCATION`                            | Being inside a block              |
 | `BLOCK_EXPLOSION`, `ENTITY_EXPLOSION`    | Explosions                        |

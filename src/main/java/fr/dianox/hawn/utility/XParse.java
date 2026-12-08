@@ -21,14 +21,28 @@ public final class XParse {
 	private XParse() {}
 
 	public static Material material(String name, String additionalMessage) {
-		Optional<XMaterial> xMaterial = name == null ? Optional.empty() : XMaterial.matchXMaterial(name);
-		Material material = xMaterial.map(XMaterial::parseMaterial).orElse(null);
+		Material material = parseMaterial(name);
 
 		if (material == null) {
 			warn("material", name, additionalMessage);
 			return Material.BARRIER;
 		}
 
+		return material;
+	}
+
+	/**
+	 * The material of that name, null when the server has none. XMaterial knows the old names (legacy ones too), but its
+	 * list stops at the version it was made for: the blocks and items of the newer versions (26.x) come from the server.
+	 */
+	public static Material parseMaterial(String name) {
+		if (name == null) {
+			return null;
+		}
+		Material material = XMaterial.matchXMaterial(name).map(XMaterial::parseMaterial).orElse(null);
+		if (material == null) {
+			material = Material.matchMaterial(name.trim());
+		}
 		return material;
 	}
 
@@ -45,14 +59,37 @@ public final class XParse {
 	}
 
 	public static PotionEffectType potion(String name, String additionalMessage) {
-		Optional<XPotion> xPotion = name == null ? Optional.empty() : XPotion.matchXPotion(name);
-		PotionEffectType type = xPotion.map(XPotion::get).orElse(null);
+		PotionEffectType type = parsePotion(name);
 
 		if (type == null) {
 			warn("potion type", name, additionalMessage);
 			return XPotion.HUNGER.get();
 		}
 
+		return type;
+	}
+
+	/**
+	 * The potion effect of that name, null when the server has none. Like the materials, XPotion does not know the
+	 * effects of the newer versions (FREEZING of 26.4): they come from the server.
+	 */
+	@SuppressWarnings("deprecation")
+	public static PotionEffectType parsePotion(String name) {
+		if (name == null) {
+			return null;
+		}
+		PotionEffectType type = XPotion.matchXPotion(name).map(XPotion::get).orElse(null);
+		if (type == null) {
+			String plain = name.trim();
+			if (plain.regionMatches(true, 0, "minecraft:", 0, 10)) {
+				plain = plain.substring(10);
+			}
+			try {
+				type = PotionEffectType.getByName(plain.toUpperCase(java.util.Locale.ROOT));
+			} catch (RuntimeException ignored) {
+				// Not a name the server knows
+			}
+		}
 		return type;
 	}
 

@@ -1,5 +1,5 @@
 ---
-description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 1.3, from 1.3 to 1.4, within 1.4 (1.4.1 to 1.4.9), from 1.4 to 1.5, within 1.5 (1.5.1 to 1.5.7), from 1.5 to 1.6, within 1.6 (1.6.1, 1.6.2), and from 1.6 to 1.7.
+description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 1.3, from 1.3 to 1.4, within 1.4 (1.4.1 to 1.4.9), from 1.4 to 1.5, within 1.5 (1.5.1 to 1.5.7), from 1.5 to 1.6, within 1.6 (1.6.1, 1.6.2), from 1.6 to 1.7, and within 1.7 (1.7.1).
 ---
 
 # Updating from an older version
@@ -12,6 +12,16 @@ description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 
 4. Start the server.
 
 Your configuration files are kept: Hawn creates the files that don't exist yet and, since 1.3, adds the options missing from your files (the console lists them). Your values are never changed.
+
+## Within 1.7 (1.7.1)
+
+1.7.1 keeps your files and adds the new options. Check these points:
+
+* **A new file**, `Commands/Lobby-Fun.yml`, for `/launch`, `/counter`, `/sit` and `/glow`. They need their permission `hawn.command.<command>`; a command that another plugin also has (`/sit`, `/glow`...) is left to it, see [Commands that another plugin also has](../basics/commands-management.md#commands-that-another-plugin-also-has).
+* **Sitting on stairs and slabs** is on by default, for the players with `hawn.fun.sit` only (`Sit.Stairs-And-Slabs.Use-Permission: true`).
+* **The messages** of the four commands are added to `Messages/<language>/Messages.yml` (`Launch`, `Counter`, `Sit`, `Glow`), in the seven languages.
+* **The blocks of 26.x**: an item that showed as a `BARRIER` because Hawn didn't know its name (poplar, cushions...) now shows as itself. The poplar doors, gates and trapdoors are now protected: set `POPLAR_DOOR`, `POPLAR_FENCE_GATE` or `POPLAR_TRAPDOOR` to `false` in `Events/ProtectionWorld.yml` to allow them.
+* **`FREEZE`** is only added to the `Damage-Type-List` of new files: add it to yours if you use `Anti-Damage.Custom` and want no damage from the cold (Freezing effect of 26.4).
 
 ## From 1.6 to 1.7
 
