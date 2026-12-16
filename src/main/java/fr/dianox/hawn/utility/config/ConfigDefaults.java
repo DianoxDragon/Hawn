@@ -31,6 +31,8 @@ public final class ConfigDefaults {
         PAGES.put("command-aliases.yml", "configuration-basics/commands-management");
         PAGES.put("CustomCommand.yml", "features/custom-commands");
         PAGES.put("AutoBroadcast.yml", "features/autobroadcast");
+        PAGES.put("Schedules.yml", "features/schedules");
+        PAGES.put("Commands/Announcements.yml", "features/announcements");
         PAGES.put("ServerList.yml", "features/server-list");
         PAGES.put("Player-Option-General.yml", "features/player-options");
         PAGES.put("Scoreboard-General.yml", "features/scoreboards");

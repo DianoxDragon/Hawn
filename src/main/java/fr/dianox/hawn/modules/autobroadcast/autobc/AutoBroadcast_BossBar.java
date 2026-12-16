@@ -48,7 +48,7 @@ public class AutoBroadcast_BossBar implements Runnable {
 	}
 	
 	private void SendBossBar(String msg) {
-		String message = AutoBroadcastConfig.getConfig().getString("Config.BossBar.messages."+msg+".Message");
+		String text = AutoBroadcastConfig.getConfig().getString("Config.BossBar.messages."+msg+".Message");
 		
 		for (Player p : Bukkit.getServer().getOnlinePlayers()) {
 			// Permission
@@ -73,7 +73,8 @@ public class AutoBroadcast_BossBar implements Runnable {
 			
 			// Event
 			// >> Format
-			message = PlaceHolders.ReplaceMainplaceholderP(message, p);
+			// From the text of the file for each player (since 1.7.2): everybody got the placeholders of the first one
+			String message = PlaceHolders.ReplaceMainplaceholderP(text, p);
 			
 			if (HooksManager.papi()) {
 				message = PlaceholderAPI.setPlaceholders(p, message);

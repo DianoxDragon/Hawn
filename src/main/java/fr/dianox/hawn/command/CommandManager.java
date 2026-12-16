@@ -738,6 +738,11 @@ public class CommandManager {
 		registerTool(cm, fun, "Counter", "counter", fr.dianox.hawn.command.commands.tools.CounterCommand::new);
 		registerTool(cm, fun, "Sit", "sit", fr.dianox.hawn.command.commands.tools.SitCommand::new);
 		registerTool(cm, fun, "Glow", "glow", fr.dianox.hawn.command.commands.tools.GlowCommand::new);
+
+		// >> The announcements of Commands/Announcements.yml (since 1.7.2)
+		org.bukkit.configuration.file.YamlConfiguration announcements = fr.dianox.hawn.utility.config.configs.commands.AnnouncementsCommandConfig.getConfig();
+		registerTool(cm, announcements, "BossBarAnnouncer", "bossbarannouncer", fr.dianox.hawn.command.commands.tools.BossBarAnnouncerCommand::new);
+		registerTool(cm, announcements, "Toast", "toast", fr.dianox.hawn.command.commands.tools.ToastCommand::new);
 	}
 
 	// A command of Server-Tools.yml and its aliases of command-aliases.yml (the section has the same name in both)

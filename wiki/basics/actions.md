@@ -24,7 +24,7 @@ Everywhere Hawn sends a list of lines, in particular:
 * the `Command-List` of [custom join items](../features/custom-join-items.md);
 * the [join and quit actions](../features/join-and-quit.md#join-and-quit-actions) (`Events/JoinQuitCommand.yml`);
 * the [sign system](../features/lobby-fun.md#sign-system), [void TP](../features/void-tp.md) and [world change](../features/world-change.md) commands;
-* the [auto broadcast](../features/autobroadcast.md) messages;
+* the [auto broadcast](../features/autobroadcast.md) messages and the [schedules](../features/schedules.md) (since 1.7.2);
 * the clicks of the [menus](../features/menus.md) and of the [NPCs](../features/npcs.md) (since 1.7);
 * the [portals](../features/portals.md) and the end of the [parkours](../features/parkour.md) (since 1.7);
 * almost every message of the `Messages/` folder.
@@ -72,8 +72,9 @@ Respect the syntax exactly: the tag, then **`: `** (colon + one space), then the
 | `[close]`        | Since Hawn 1.5. Closes the menu of Hawn that is open. |
 | `[refresh]`      | Since Hawn 1.5. Builds the open menu again. |
 | `[back]`         | Since Hawn 1.5. Opens the menu that was open before this one (or closes it). |
+| `[language]: <code>` | Since Hawn 1.6. Gives this language to the player (`fr_FR`...), or the one of their game with `client`. See [Menus](../features/menus.md). |
 
-### Titles and action bar
+### Titles, action bar, boss bar and toast
 
 | Action                               | What it does                                                                            |
 | ------------------------------------ | --------------------------------------------------------------------------------------- |
@@ -83,6 +84,10 @@ Respect the syntax exactly: the tag, then **`: `** (colon + one space), then the
 | `[send-actionbar[<ticks>]]: <message>` | Same, but keeps it `<ticks>` ticks on the screen (60 when the number is wrong).       |
 | `[title]: <title>//n<subtitle>`      | Since Hawn 1.4. Sends a title with the fades of Minecraft: fade in 10 ticks, stay 70 ticks, fade out 20 ticks. |
 | `[title[<in>,<stay>,<out>]]: <title>//n<subtitle>` | Since Hawn 1.4. Sends a title with your fade in, stay and fade out, in ticks. |
+| `[bossbar]: <message>`               | Since Hawn 1.7.2. Shows a boss bar for a moment, with the look of `Commands/Announcements.yml`. |
+| `[bossbar[<options>]]: <message>`    | Since Hawn 1.7.2. The same with your options, separated by commas, in any order: a colour (`RED`), a style (`SEGMENTED_10`), a number of ticks (`200`), how full it is (`50%`), `countdown` (it empties) or `fixed`. |
+| `[toast]: <message>`                 | Since Hawn 1.7.2. Shows a toast, the window of the advancements, with the look of `Commands/Announcements.yml`. Needs PacketEvents, see [Announcements](../features/announcements.md#toast). |
+| `[toast[<icon>,<frame>]]: <message>` | Since Hawn 1.7.2. The same with your icon (a material, `head:<player>`, `nexo:<id>`) and your frame (`TASK`, `GOAL`, `CHALLENGE`). |
 
 20 ticks = 1 second.
 
@@ -91,6 +96,8 @@ Respect the syntax exactly: the tag, then **`: `** (colon + one space), then the
 - '[send-title[60]]: &cOnly 3 seconds'
 - '[send-actionbar[100]]: &eThis stays 5 seconds'
 - '[title[5,40,10]]: &a&lGO! //n &7Fast fade in, 2 seconds on the screen'
+- '[bossbar[RED,SEGMENTED_10,200]]: &cA red bar for 10 seconds'
+- '[toast[DIAMOND,CHALLENGE]]: &bParkour finished!'
 ```
 
 ### Sounds, effects and fireworks

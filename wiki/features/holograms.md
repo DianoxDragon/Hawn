@@ -7,7 +7,7 @@ description: Text floating at a place, in the language and with the placeholders
 Since Hawn 1.6, a hologram shows lines of text at a place of a world. It is sent in packets to each player near it: there is no entity on the server (nothing to clean after a crash, nothing that ticks), and every player sees their own text, with their placeholders and their [language](../help/translating.md).
 
 {% hint style="warning" %}
-The holograms need the plugin [PacketEvents](https://modrinth.com/plugin/packetevents) (2.14 or newer for 26.x). Without it, Hawn writes a warning in the console when `Holograms/` has holograms, and `/hawn hologram` tells you to install it.
+The holograms need the plugin [PacketEvents](https://modrinth.com/plugin/packetevents) (2.14 or newer for 26.x, 2.15 for 26.4). Without it, Hawn writes a warning in the console when `Holograms/` has holograms, and `/hawn hologram` tells you to install it.
 {% endhint %}
 
 On 1.19.4 and newer, a hologram is one text display: its lines can have a background, a shadow, a scale, and turn to face the player. Before 1.19.4, each line is an invisible armor stand with a name.

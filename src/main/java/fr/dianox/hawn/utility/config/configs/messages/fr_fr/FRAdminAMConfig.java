@@ -506,6 +506,17 @@ public class FRAdminAMConfig {
         Config.set("Command.Help.Hawn-Parkour", "Des parcours avec un chrono, des checkpoints et des records");
         Config.set("Command.Help.Hawn-Npc", "Des PNJ avec un skin qui lancent des actions au clic");
 
+        // Since 1.7.2: /hawn schedule
+        Config.set("Schedules.List", java.util.Arrays.asList("%prefix% &7Actions programmées, il est &e%arg 1% &7(%arg 2%) :"));
+        Config.set("Schedules.Next", java.util.Arrays.asList(" &8- &e%arg 1%&7, prochaine : &e%arg 2%"));
+        Config.set("Schedules.Never", java.util.Arrays.asList(" &8- &e%arg 1%&7, jamais"));
+        Config.set("Schedules.None", java.util.Arrays.asList("%prefix% &7Aucune action programmée dans Schedules.yml"));
+        Config.set("Schedules.Off", java.util.Arrays.asList("%prefix% &cSchedules.Enable est à false dans Schedules.yml : rien ne se lance tout seul"));
+        Config.set("Schedules.Run", java.util.Arrays.asList("%prefix% &7L'action programmée &e%arg 1% &7vient d'être lancée"));
+        Config.set("Schedules.Unknown", java.util.Arrays.asList("%prefix% &cAucune action programmée ne s'appelle &e%arg 1%"));
+        Config.set("Schedules.Usage", java.util.Arrays.asList("%prefix% &7/hawn schedule list &8| &7run <nom>"));
+        Config.set("Command.Help.Hawn-Schedule", "Des actions à heure fixe");
+
         Config = ConfigDefaults.apply(file, loaded, Config);
         // The French corrected in 1.4, in the files that still have the old texts
         ConfigDefaults.replaceOldDefaults(file, Config, defaults, FrenchFixes.ADMINAMCONFIG);

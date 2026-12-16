@@ -85,4 +85,4 @@ Not a hook strictly speaking: WorldEdit is needed by the `/1`, `/2`, `/c` and `/
 
 ## PacketEvents
 
-Not a hook either: [PacketEvents](https://modrinth.com/plugin/packetevents) (2.14 or newer for 26.x) is needed by the [holograms](../features/holograms.md) (since 1.6) and the [NPCs](../features/npcs.md) (since 1.7), which are sent in packets. Without it, the rest of Hawn works, and the console says so when `Holograms/` or `NPCs/` has something to show.
+Not a hook either: [PacketEvents](https://modrinth.com/plugin/packetevents) (2.14 or newer for 26.x, 2.15 for 26.4) is needed by the [holograms](../features/holograms.md) (since 1.6), the [NPCs](../features/npcs.md) (since 1.7) and the [toasts](../features/announcements.md#toast) (since 1.7.2), which are sent in packets. Without it, the rest of Hawn works, and the console says so when `Holograms/` or `NPCs/` has something to show, or at the first toast (its text is then in the action bar).

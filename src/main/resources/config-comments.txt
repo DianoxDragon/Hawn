@@ -183,6 +183,8 @@ updater.title = Ticks between two frames of the title
 
 # Written for the files
 Config.Messages.Broadcast-To-Console = true: the messages are also written in the console
+Config.Toasts.Options-Default.Icon = The icon of the toasts without an Icon: a material, head:<player> or nexo:<id>
+Config.Toasts.Options-Default.Frame = TASK (Advancement Made!), GOAL (Goal Reached!) or CHALLENGE (Challenge Complete!, with a sound)
 Config.Messages.Options.Auto-Center = true: every line is centred
 Config.Messages.messages.specialworldmessahe.world_list = Optional: only the players in these worlds get this message
 Plugin.Update.Check-Update = true: Hawn looks for a new version at startup, then every 6 hours
@@ -349,3 +351,20 @@ Sit.Stairs-And-Slabs.Enable = true: a right click with an empty hand on a stair 
 Sit.Stairs-And-Slabs.Use-Permission = true: hawn.fun.sit is needed to sit on stairs and slabs
 Sit.Stairs-And-Slabs.All-Worlds = true: in every world. false: only in the worlds of Worlds
 Sit.Height-Offset = Moves the seated players up (0.1) or down (-0.1) if they look too high or too low
+
+[Commands/Announcements.yml]
+BossBarAnnouncer.Bar.Color = The colour of /bossbarannouncer and [bossbar] when the line gives none: PINK, BLUE, RED, GREEN, YELLOW, PURPLE or WHITE
+BossBarAnnouncer.Bar.Style = SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12 or SEGMENTED_20
+BossBarAnnouncer.Bar.Stay = How long the bar stays, in ticks (20 = 1 second)
+BossBarAnnouncer.Bar.Progress = How full the bar is, from 0.0 to 1.0
+BossBarAnnouncer.Bar.Countdown = true: the bar empties until the end of its time. false: it doesn't move
+Toast.Look.Icon = The icon of /toast and [toast] when the line gives none: a material, head:<player> or nexo:<id>
+Toast.Look.Frame = TASK (Advancement Made!), GOAL (Goal Reached!) or CHALLENGE (Challenge Complete!, with a sound). The game writes this title itself, in the language of the player
+
+[Schedules.yml]
+Schedules.Enable = true: the schedules of List run at their times
+Schedules.Timezone = The timezone of the times, like Europe/Paris. Empty: the one of the machine. /hawn schedule list shows the time Hawn reads
+Schedules.List.evening-event.Time = One or several times, 00:00 to 23:59. "*:30" is every hour, at half past
+Schedules.List.evening-event.Days = ALL, WEEKDAYS, WEEKEND, or MONDAY, TUESDAY...
+Schedules.List.evening-event.Actions = Run for each online player: messages and actions ([bossbar], [toast], [title], [sound], [bungee]...)
+Schedules.List.evening-event.Commands = Run once by the console, even when nobody is online (without the /)

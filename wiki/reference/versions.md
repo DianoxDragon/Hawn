@@ -10,16 +10,16 @@ Since Hawn 1.2, a single jar runs on every supported version of Minecraft: take 
 
 ## Hawn × Minecraft
 
-| Minecraft          | Hawn 1.0.0 → 1.0.5 | Hawn 1.0.6 → 1.1.6 | Hawn 1.2 → 1.5.7 | Hawn 1.6.0 → 1.7.0 | Hawn 1.7.1 |
-| ------------------ | :----------------: | :----------------: | :--------------: | :----------------: | :--------: |
-| 1.8 → 1.12.2       | ✅                 | ✅                 | ❌               | ❌                 | ❌         |
-| 1.13 → 1.15.2      | ✅                 | ✅                 | ❌               | ❌                 | ❌         |
-| 1.16 → 1.16.4      | —                  | ✅                 | ❌               | ❌                 | ❌         |
-| 1.16.5             | —                  | —                  | ✅               | ✅                 | ✅         |
-| 1.17 → 1.20.6      | —                  | —                  | ✅               | ✅                 | ✅         |
-| 1.21 → 1.21.11     | —                  | —                  | ✅               | ✅                 | ✅         |
-| 26.1 → 26.3        | —                  | —                  | ✅               | ✅                 | ✅         |
-| 26.4               | —                  | —                  | ⚠️               | ⚠️                 | ✅         |
+| Minecraft          | Hawn 1.0.0 → 1.0.5 | Hawn 1.0.6 → 1.1.6 | Hawn 1.2 → 1.5.7 | Hawn 1.6.0 → 1.7.0 | Hawn 1.7.1 → 1.7.2 |
+| ------------------ | :----------------: | :----------------: | :--------------: | :----------------: | :----------------: |
+| 1.8 → 1.12.2       | ✅                 | ✅                 | ❌               | ❌                 | ❌                 |
+| 1.13 → 1.15.2      | ✅                 | ✅                 | ❌               | ❌                 | ❌                 |
+| 1.16 → 1.16.4      | —                  | ✅                 | ❌               | ❌                 | ❌                 |
+| 1.16.5             | —                  | —                  | ✅               | ✅                 | ✅                 |
+| 1.17 → 1.20.6      | —                  | —                  | ✅               | ✅                 | ✅                 |
+| 1.21 → 1.21.11     | —                  | —                  | ✅               | ✅                 | ✅                 |
+| 26.1 → 26.3        | —                  | —                  | ✅               | ✅                 | ✅                 |
+| 26.4               | —                  | —                  | ⚠️               | ⚠️                 | ✅                 |
 
 * ✅ Made for this version.
 * ⚠️ Runs, with limits (see the notes below).
@@ -54,6 +54,7 @@ Each version of Hawn is tested before it comes out, with bots. The details are i
 
 | Hawn          | Tested on |
 | ------------- | --------- |
+| 1.7.2         | Spigot and Paper 26.4, Folia 26.3 and Paper 1.16.5 (Java 8), all with bots |
 | 1.7.1         | Paper 1.16.5 (Java 8) and Spigot 26.3 with bots; Spigot 26.4 and Paper 26.4 from the console (no bot for 26.4 yet) |
 | 1.7.0         | Paper 26.3 and Paper 1.16.5 (Java 8) |
 | 1.6.1 → 1.6.2 | Spigot and Paper 26.3 (with EssentialsX for 1.6.1), Paper 1.16.5 (Java 8) |

@@ -34,6 +34,8 @@
 * [Server list (MOTD and slots)](features/server-list.md)
 * [Chat](features/chat.md)
 * [Auto broadcast](features/autobroadcast.md)
+* [Announcements](features/announcements.md)
+* [Schedules](features/schedules.md)
 * [Custom commands and /help](features/custom-commands.md)
 * [Protections](features/protections.md)
 * [World events](features/world-events.md)

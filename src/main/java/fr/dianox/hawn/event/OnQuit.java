@@ -206,6 +206,7 @@ public class OnQuit implements Listener {
 
 		// Free everything kept per player (avoids memory leaks with Player keys)
 		BossBarApi.deletebar(p);
+		fr.dianox.hawn.modules.announce.Announce.hideBar(p);
 		BossBarApi.BBBlock.remove(p);
 		Integer bossBarTask = BossBarApi.ptaskbb.remove(p);
 		if (bossBarTask != null) {

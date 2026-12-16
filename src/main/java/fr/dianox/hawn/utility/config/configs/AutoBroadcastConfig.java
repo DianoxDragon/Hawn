@@ -174,6 +174,29 @@ public class AutoBroadcastConfig {
         Config.set("Config.BossBar.messages.vote.Color", "YELLOW");
         Config.set("Config.BossBar.messages.vote.Progress", 0.1D);
 
-        Config = ConfigDefaults.apply(file, loaded, Config, "Config.Messages.messages", "Config.Titles.messages", "Config.Action-Bar.messages", "Config.BossBar.messages");
+        /*
+         * Auto broadcast
+         * Toasts (since 1.7.2)
+         */
+        Config.set("Config.Toasts.Enable", false);
+        Config.set("Config.Toasts.Random", false);
+        Config.set("Config.Toasts.Interval", 2400);
+        Config.set("Config.Toasts.Use-Permission-To-Get-Messages", false);
+        Config.set("Config.Toasts.Options-Default.Icon", "PAPER");
+        Config.set("Config.Toasts.Options-Default.Frame", "TASK");
+        Config.set("Config.Toasts.World.All_World", false);
+        Config.set("Config.Toasts.World.Worlds", java.util.Arrays.asList("world",
+                "world_nether"));
+
+        // Messages
+
+        Config.set("Config.Toasts.messages.discord.Message", "{lang_text.discord}");
+
+        // Its own icon and frame
+        Config.set("Config.Toasts.messages.vote.Message", "{lang_text.vote}");
+        Config.set("Config.Toasts.messages.vote.Icon", "DIAMOND");
+        Config.set("Config.Toasts.messages.vote.Frame", "GOAL");
+
+        Config = ConfigDefaults.apply(file, loaded, Config, "Config.Messages.messages", "Config.Titles.messages", "Config.Action-Bar.messages", "Config.BossBar.messages", "Config.Toasts.messages");
     }
 }

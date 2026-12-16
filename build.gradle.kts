@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "fr.dianox"
-version = "1.7.1-Beta"
+version = "1.7.2-Beta"
 
 repositories {
     mavenCentral()
@@ -52,7 +52,7 @@ dependencies {
     compileOnly("net.luckperms:api:5.4")
 
     // Shaded & relocated
-    implementation("com.github.cryptomorin:XSeries:13.7.1")
+    implementation("com.github.cryptomorin:XSeries:14.1.0")
     implementation("fr.mrmicky:fastboard:2.2.2")
     implementation("org.bstats:bstats-bukkit:3.2.1")
 }

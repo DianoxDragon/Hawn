@@ -651,6 +651,14 @@ public class NLConfigMMsg {
         Config.set("Glow.Other-Off.Enable", true);
         Config.set("Glow.Other-Off.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7gloeit niet meer"}));
 
+        // Since 1.7.2: /bossbarannouncer and /toast
+        Config.set("Announcements.Sent.Enable", true);
+        Config.set("Announcements.Sent.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Aankondiging verzonden naar &e%players% &7speler(s)"}));
+        Config.set("Announcements.Stopped.Enable", true);
+        Config.set("Announcements.Stopped.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7De aankondiging is van het scherm van &e%players% &7speler(s) gehaald"}));
+        Config.set("Announcements.Bad-Option.Enable", true);
+        Config.set("Announcements.Bad-Option.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cOnbekende optie &e%option%"}));
+
         Config = ConfigDefaults.apply(file, loaded, Config);
     }
 

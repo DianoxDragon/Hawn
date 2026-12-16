@@ -104,6 +104,13 @@ public final class Debug {
 				errors.addAll(fr.dianox.hawn.modules.menus.Menus.check(name, c));
 			}
 
+			// The times, days and timezone (since 1.7.2)
+			if (name.equals("Schedules.yml")) {
+				for (String problem : fr.dianox.hawn.modules.schedules.Schedules.check(c)) {
+					errors.add(name + ": " + problem);
+				}
+			}
+
 			for (String key : c.getKeys(true)) {
 				if (c.isConfigurationSection(key)) continue;
 				String last = key.substring(key.lastIndexOf('.') + 1);
@@ -119,6 +126,10 @@ public final class Debug {
 						errors.add(name + ": " + key + " = " + value + " (unknown material)");
 					} else if (last.equals("Sound") && !sound(value)) {
 						errors.add(name + ": " + key + " = " + value + " (unknown sound)");
+					} else if (last.equals("Icon") && (name.equals("AutoBroadcast.yml") || name.equals("Commands/Announcements.yml"))) {
+						// The icon of a toast (since 1.7.2)
+						String problem = fr.dianox.hawn.modules.announce.ToastLook.problem(value);
+						if (problem != null) errors.add(name + ": " + key + " = " + value + " (" + problem + ")");
 					}
 				} else if (c.isList(key) && last.equals("Materials")) {
 					for (String value : c.getStringList(key)) {
@@ -217,6 +228,10 @@ public final class Debug {
 			return "unknown action [" + m.group(1) + "], shown as a text";
 		}
 
+		String announce = fr.dianox.hawn.modules.announce.Announce.problem(l);
+		if (announce != null) {
+			return announce;
+		}
 		if (l.startsWith("[sound]: ") || l.startsWith("[sounds]: ")) {
 			String sound = l.substring(l.indexOf("]: ") + 3).trim();
 			return sound(sound) ? null : "unknown sound " + sound;

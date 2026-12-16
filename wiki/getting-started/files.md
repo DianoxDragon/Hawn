@@ -9,7 +9,7 @@ Hawn splits its configuration into many small files: one per feature, one per co
 {% hint style="info" %}
 Missing files are recreated with their default values at startup. To reset a file, stop the server, delete it and start the server again.
 
-Missing **options** are added too, at startup and on `/hawn reload`: the new options of an update, or an option deleted by mistake, come back with their default value (the console lists them). Your values are never changed, and the lists you fill yourself (custom commands, auto broadcast messages, join items, emojis, books, signs, fireworks, help pages, animations, per-world and per-group messages...) are never refilled: a deleted example stays deleted. A file with a YAML error is left as it is (the console says so).
+Missing **options** are added too, at startup and on `/hawn reload`: the new options of an update, or an option deleted by mistake, come back with their default value (the console lists them). Your values are never changed, and the lists you fill yourself (custom commands, auto broadcast messages, schedules, join items, emojis, books, signs, fireworks, help pages, animations, per-world and per-group messages...) are never refilled: a deleted example stays deleted. A file with a YAML error is left as it is (the console says so).
 
 Each file starts with a comment that gives the page of this wiki that explains it. Since Hawn 1.4, on servers 1.18.1 and newer, each option also has a comment above it that says what it does (added to your files at the first start; your own comments are kept). On 1.16 and 1.17, Minecraft can't write comments: only the first one is there.
 {% endhint %}
@@ -24,9 +24,10 @@ plugins/Hawn/
 ├── World-List.yml              Worlds created or imported with the world manager
 ├── command-aliases.yml         Extra aliases of every command
 ├── CustomCommand.yml           Your own commands (/rules, /discord...)
-├── AutoBroadcast.yml           Automatic messages, titles, action bars, boss bars
+├── AutoBroadcast.yml           Automatic messages, titles, action bars, boss bars, toasts
 ├── ServerList.yml              MOTD, slots, full server
 ├── ServerLinks.yml             Links of the pause menu (1.21+, since 1.6.2)
+├── Schedules.yml               Actions at a fixed time (since 1.7.2)
 ├── Player-Option-General.yml   What is kept between sessions / lobbies
 ├── Scoreboard-General.yml      Internal scoreboard settings
 ├── Ranks.yml                   The ranks: prefix, suffix and order of the tab list
@@ -61,9 +62,10 @@ plugins/Hawn/
 | `World-List.yml`            | Worlds created/imported with `/hw`, loaded again at every start.                                                 | [World manager](../features/world-manager.md)          |
 | `command-aliases.yml`       | Aliases of every command (`/hub`, `/lobby`, `/gm`...).                                                           | [Commands management](../basics/commands-management.md) |
 | `CustomCommand.yml`         | Your own information commands.                                                                                  | [Custom commands](../features/custom-commands.md)      |
-| `AutoBroadcast.yml`         | The four auto broadcasts.                                                                                       | [Auto broadcast](../features/autobroadcast.md)         |
+| `AutoBroadcast.yml`         | The five auto broadcasts.                                                                                       | [Auto broadcast](../features/autobroadcast.md)         |
 | `ServerList.yml`            | MOTD, fake slots, joining a full server, anti world downloader kick message.                                    | [Server list](../features/server-list.md)              |
 | `ServerLinks.yml`           | The links of the pause menu of the clients 1.21+ (since 1.6.2).                                                   | [Server list](../features/server-list.md#links-of-the-pause-menu) |
+| `Schedules.yml`             | The actions at a fixed time (since 1.7.2).                                                                       | [Schedules](../features/schedules.md) |
 | `Player-Option-General.yml` | Options kept when a player reconnects (gamemode, vanish, speed, fly...), last position, flying boots.            | [Player options](../features/player-options.md)        |
 | `Scoreboard-General.yml`    | `Scoreboard.Enable: false` turns off every scoreboard (restart needed). Also remembers that the default scoreboards were generated. | [Scoreboards](../features/scoreboards.md)              |
 
@@ -78,7 +80,7 @@ One file per command. Every file has at least:
 DISABLE_THE_COMMAND_COMPLETELY: false   # true = the command doesn't exist at all (restart needed)
 ```
 
-Some files have more options: `Spawn.yml` (teleport delay, custom spawn), `Warp-SetWarp.yml` (delay), `Help.yml` (the whole `/help`), `Hawn.yml` (maintenance and emergency mode), `Gamemode.yml` (quick gamemode, build mode), `ClearChat.yml`, `TitleAnnouncer.yml`... They are described on the page of each feature and in [Commands](../reference/commands.md). `Server-Tools.yml` (since 1.6.2) holds six commands, each with its own `Enable`, `Disable-Message` and `DISABLE_THE_COMMAND_COMPLETELY`: `/lag`, `/maxplayers`, `/setmotd`, `/colors`, `/itemframe`, `/editsign`. `Lobby-Fun.yml` (since 1.7.1) does the same for `/launch`, `/counter`, `/sit` and `/glow`, with their options (the power of a launch, the radius of a countdown, sitting on stairs).
+Some files have more options: `Spawn.yml` (teleport delay, custom spawn), `Warp-SetWarp.yml` (delay), `Help.yml` (the whole `/help`), `Hawn.yml` (maintenance and emergency mode), `Gamemode.yml` (quick gamemode, build mode), `ClearChat.yml`, `TitleAnnouncer.yml`... They are described on the page of each feature and in [Commands](../reference/commands.md). `Server-Tools.yml` (since 1.6.2) holds six commands, each with its own `Enable`, `Disable-Message` and `DISABLE_THE_COMMAND_COMPLETELY`: `/lag`, `/maxplayers`, `/setmotd`, `/colors`, `/itemframe`, `/editsign`. `Lobby-Fun.yml` (since 1.7.1) does the same for `/launch`, `/counter`, `/sit` and `/glow`, with their options (the power of a launch, the radius of a countdown, sitting on stairs). `Announcements.yml` (since 1.7.2) holds `/bossbarannouncer` and `/toast`, and the look of the actions `[bossbar]` and `[toast]`.
 
 ## Events/
 

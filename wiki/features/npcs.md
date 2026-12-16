@@ -7,7 +7,7 @@ description: NPCs with the skin of a player, a name above them, and actions on a
 Since Hawn 1.7, an NPC is a player that stands at a place of the lobby, with a skin and a name above it. Each player near it sees it look at them, and it runs [actions](../basics/actions.md) on a left or a right click: open the server selector, send to a server, give a message...
 
 {% hint style="warning" %}
-The NPCs need the plugin [PacketEvents](https://modrinth.com/plugin/packetevents) (2.14 or newer for 26.x), like the [holograms](holograms.md). Without it, Hawn writes a warning in the console when `NPCs/` has NPCs, and `/hawn npc` tells you to install it.
+The NPCs need the plugin [PacketEvents](https://modrinth.com/plugin/packetevents) (2.14 or newer for 26.x, 2.15 for 26.4), like the [holograms](holograms.md). Without it, Hawn writes a warning in the console when `NPCs/` has NPCs, and `/hawn npc` tells you to install it.
 {% endhint %}
 
 The NPCs are sent in packets to each player near them: there is no entity on the server (nothing to clean after a crash, nothing that ticks or that a plugin can kill), and every player sees their own name, with their placeholders and their [language](../help/translating.md). They aren't in the tab list.

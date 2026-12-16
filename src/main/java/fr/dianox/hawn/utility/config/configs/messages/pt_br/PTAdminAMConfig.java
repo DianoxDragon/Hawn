@@ -511,6 +511,17 @@ public class PTAdminAMConfig {
         Config.set("Command.Help.Hawn-Parkour", "Parkours com cronômetro, checkpoints e recordes");
         Config.set("Command.Help.Hawn-Npc", "NPCs com skin que executam ações com um clique");
 
+        // Since 1.7.2: /hawn schedule
+        Config.set("Schedules.List", java.util.Arrays.asList("%prefix% &7Ações agendadas, são &e%arg 1% &7(%arg 2%):"));
+        Config.set("Schedules.Next", java.util.Arrays.asList(" &8- &e%arg 1%&7, próxima: &e%arg 2%"));
+        Config.set("Schedules.Never", java.util.Arrays.asList(" &8- &e%arg 1%&7, nunca"));
+        Config.set("Schedules.None", java.util.Arrays.asList("%prefix% &7Nenhuma ação agendada em Schedules.yml"));
+        Config.set("Schedules.Off", java.util.Arrays.asList("%prefix% &cSchedules.Enable está false em Schedules.yml: nada é executado sozinho"));
+        Config.set("Schedules.Run", java.util.Arrays.asList("%prefix% &7A ação agendada &e%arg 1% &7acabou de ser executada"));
+        Config.set("Schedules.Unknown", java.util.Arrays.asList("%prefix% &cNenhuma ação agendada se chama &e%arg 1%"));
+        Config.set("Schedules.Usage", java.util.Arrays.asList("%prefix% &7/hawn schedule list &8| &7run <nome>"));
+        Config.set("Command.Help.Hawn-Schedule", "Ações em um horário fixo");
+
         Config = ConfigDefaults.apply(file, loaded, Config);
     }
 }

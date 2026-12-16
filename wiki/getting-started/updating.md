@@ -1,5 +1,5 @@
 ---
-description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 1.3, from 1.3 to 1.4, within 1.4 (1.4.1 to 1.4.9), from 1.4 to 1.5, within 1.5 (1.5.1 to 1.5.7), from 1.5 to 1.6, within 1.6 (1.6.1, 1.6.2), from 1.6 to 1.7, and within 1.7 (1.7.1).
+description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 1.3, from 1.3 to 1.4, within 1.4 (1.4.1 to 1.4.9), from 1.4 to 1.5, within 1.5 (1.5.1 to 1.5.7), from 1.5 to 1.6, within 1.6 (1.6.1, 1.6.2), from 1.6 to 1.7, and within 1.7 (1.7.1, 1.7.2).
 ---
 
 # Updating from an older version
@@ -13,7 +13,13 @@ description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 
 
 Your configuration files are kept: Hawn creates the files that don't exist yet and, since 1.3, adds the options missing from your files (the console lists them). Your values are never changed.
 
-## Within 1.7 (1.7.1)
+## Within 1.7 (1.7.1, 1.7.2)
+
+1.7.2 keeps your files and adds the new options. Check these points:
+
+* **Two new files**: `Commands/Announcements.yml` for `/bossbarannouncer` and `/toast`, and `Schedules.yml` for the actions at a fixed time. The schedules are off until you set `Schedules.Enable: true`.
+* **The toasts** need the plugin [PacketEvents](https://modrinth.com/plugin/packetevents), like the holograms and the NPCs. Without it, their text is shown in the action bar.
+* **`AutoBroadcast.yml`** gets a `Toasts` section, off by default. A chat announcement made of actions only (`[title]`...) is now sent without the header and footer.
 
 1.7.1 keeps your files and adds the new options. Check these points:
 

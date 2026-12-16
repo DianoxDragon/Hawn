@@ -97,6 +97,7 @@ public class Reload {
 		SuicideCommandConfig.reloadConfig();
 		fr.dianox.hawn.utility.config.configs.commands.ServerToolsCommandConfig.reloadConfig();
 		fr.dianox.hawn.utility.config.configs.commands.LobbyFunCommandConfig.reloadConfig();
+		fr.dianox.hawn.utility.config.configs.commands.AnnouncementsCommandConfig.reloadConfig();
 		EnderChestCommandConfig.reloadConfig();
 		InvSeeCommandConfig.reloadConfig();
 		RepairCommandConfig.reloadConfig();
@@ -171,6 +172,8 @@ public class Reload {
 		Main.getInstance().getServerListManager().load();
 		fr.dianox.hawn.utility.config.configs.ServerLinksConfig.reloadConfig();
 		fr.dianox.hawn.modules.ServerLinks.load();
+		fr.dianox.hawn.utility.config.configs.SchedulesConfig.reloadConfig();
+		fr.dianox.hawn.modules.schedules.Schedules.load();
 
 		FunFeatures.incooldownjumppads.clear();
 		Main.avoidtitles.clear();

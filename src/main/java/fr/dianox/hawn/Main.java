@@ -310,6 +310,8 @@ public class Main extends JavaPlugin implements Listener {
 	    fr.dianox.hawn.modules.portals.Portals.load();
 	    fr.dianox.hawn.modules.parkour.Parkours.load();
 	    fr.dianox.hawn.modules.npcs.Npcs.load();
+	    // The actions at a fixed time (since 1.7.2)
+	    fr.dianox.hawn.modules.schedules.Schedules.load();
 	    fr.dianox.hawn.hook.CustomItems.load();
 	    Tasks.next(fr.dianox.hawn.hook.CustomItems::load);
 
@@ -340,6 +342,11 @@ public class Main extends JavaPlugin implements Listener {
 		} catch (Throwable ignored) {}
 		try {
 			fr.dianox.hawn.modules.npcs.Npcs.stop();
+		} catch (Throwable ignored) {}
+		// No announcement stays on a screen (since 1.7.2)
+		try {
+			fr.dianox.hawn.modules.schedules.Schedules.stop();
+			fr.dianox.hawn.modules.announce.Announce.hideBars();
 		} catch (Throwable ignored) {}
 		// The seats of /sit go away, the countdowns stop (since 1.7.1)
 		try {

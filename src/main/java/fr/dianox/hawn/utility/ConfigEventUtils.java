@@ -196,8 +196,23 @@ public class ConfigEventUtils {
 		"[gamemode-spectator]", "[customcommand-player]: ", "[ping]", "[spawn]: ", "[warp]: ", "[bungee]: ", "[effect[", "[effectclear]: ",
 		"[effectclearall]", "[send-title]: ", "[send-title[", "[send-actionbar]: ", "[send-actionbar[", "[broadcast]: ", "[sound]: ",
 		"[sounds]: ", "[title]: ", "[title[", "[delay[", "[chance[", "[menu]: ", "[close]", "[refresh]", "[back]", "[language]: ",
-		"[launch]", "[counter]: "
+		"[launch]", "[counter]: ", "[bossbar]: ", "[bossbar[", "[toast]: ", "[toast["
 	};
+
+	/**
+	 * True for a line shown in the chat: a text or a [broadcast], not another action (since 1.7.2).
+	 */
+	public static boolean isChat(String line) {
+		// <world>...</world>, <perm>...</perm>, [delay[..]]: and [chance[..]]: in front of the line
+		String l = line.replaceFirst("^(<world>.*?</world>\\s*|<perm>.*?</perm>\\s*|\\[(delay|chance)\\[[^\\]]*\\]\\]: )+", "");
+		if (l.startsWith("[broadcast]: ")) {
+			return true;
+		}
+		for (String action : ACTIONS) {
+			if (l.startsWith(action)) return false;
+		}
+		return true;
+	}
 
 	public static void ExecuteEventAllPlayers(String event, String Informatif, String AdditionalMessageError, Player target, Boolean targetbool) {
 		if (targetbool) {

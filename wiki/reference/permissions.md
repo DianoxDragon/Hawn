@@ -53,6 +53,7 @@ hawn.warp.<warp>                       # each warp
 | `hawn.admin.command.hologram`         | `/hawn hologram` (since 1.6)                               |
 | `hawn.admin.command.npc`              | `/hawn npc` (since 1.7)                                    |
 | `hawn.admin.command.parkour`          | `/hawn parkour` (since 1.7)                                |
+| `hawn.admin.command.schedule`         | `/hawn schedule` (since 1.7.2)                             |
 | `hawn.admin.command.portal`           | `/hawn portal` (since 1.7)                                 |
 | `hawn.admin.command.maintenance`      | `/hawn maintenance`                                        |
 | `hawn.maintenance.bypass`             | Join during the maintenance without being in its whitelist (operators by default) |
@@ -100,6 +101,8 @@ hawn.warp.<warp>                       # each warp
 | `hawn.command.warning`                       | `/warning`                                       |
 | `hawn.command.titleannouncer`                | `/titleannouncer`                                |
 | `hawn.command.actionbarannouncer`            | `/actionbarannouncer`                            |
+| `hawn.command.bossbarannouncer`              | `/bossbarannouncer` (since 1.7.2)                |
+| `hawn.command.toast`                         | `/toast` (since 1.7.2)                           |
 | `hawn.command.clearchat.help`                | `/cc`                                            |
 | `hawn.command.clearchat.normal`              | `/cc c`                                          |
 | `hawn.command.clearchat.anonymous`           | `/cc a`                                          |
@@ -238,6 +241,7 @@ Only when `Use-Permission-To-Get-Messages: true`:
 | `hawn.get.autobroadcast_titles`  | Title announcements         |
 | `hawn.get.autobroadcast_ab`      | Action bar announcements    |
 | `hawn.get.autobroadcastbb`       | Boss bar announcements      |
+| `hawn.get.autobroadcast_toasts`  | Toast announcements (since 1.7.2) |
 
 ## Protections (bypass)
 

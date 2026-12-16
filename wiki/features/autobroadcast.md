@@ -1,12 +1,12 @@
 ---
 description: >-
   Automatic announcements at regular intervals, in the chat, as titles, in the
-  action bar and in a boss bar.
+  action bar, in a boss bar and as toasts.
 ---
 
 # Auto broadcast
 
-Hawn has four independent auto broadcasts, all configured in `AutoBroadcast.yml`:
+Hawn has five independent auto broadcasts, all configured in `AutoBroadcast.yml`:
 
 | Section      | Shows the messages...  | Permission (when `Use-Permission-To-Get-Messages: true`) |
 | ------------ | ---------------------- | -------------------------------------------------------- |
@@ -14,8 +14,11 @@ Hawn has four independent auto broadcasts, all configured in `AutoBroadcast.yml`
 | `Titles`     | as titles              | `hawn.get.autobroadcast_titles`                          |
 | `Action-Bar` | in the action bar      | `hawn.get.autobroadcast_ab`                              |
 | `BossBar`    | in a boss bar          | `hawn.get.autobroadcastbb`                               |
+| `Toasts`     | as toasts (since 1.7.2) | `hawn.get.autobroadcast_toasts`                         |
 
 Players can hide all of them with [`/option autobc`](player-options.md).
+
+For an announcement right now, see [Announcements](announcements.md). At a fixed time (every day at 21:00), see [Schedules](schedules.md).
 
 ## Common options
 
@@ -36,7 +39,7 @@ Config:
 
 `/hawn reload` applies the changes of `AutoBroadcast.yml` (a section turned on or off, new messages, a new interval) without a restart.
 
-In a new configuration, the chat messages are on and the titles, the action bar and the boss bar are off.
+In a new configuration, the chat messages are on and the titles, the action bar, the boss bar and the toasts are off.
 
 ## Chat messages
 
@@ -82,8 +85,8 @@ In a new configuration, the chat messages are on and the titles, the action bar 
 ```
 
 * Each entry of `messages` is one announcement, with any key name.
-* The header and footer are added around every announcement.
-* Each line supports colours, placeholders, JSON, `<perm>`, `<world>` and [actions](../basics/actions.md) like `[sounds]:`.
+* The header and footer are added around every announcement with a text. Since 1.7.2, an announcement made of actions only (`[bossbar]`, `[toast]`, `[title]`...) has none.
+* Each line supports colours, placeholders, JSON, `<perm>`, `<world>` and [actions](../basics/actions.md) like `[sounds]:`, `[bossbar]:` or `[toast]:`.
 * `Sound` (since Hawn 1.5.2): a sound played with this announcement, like the titles, the action bar and the boss bar.
 * `world_list` sends this announcement only to players in one of the listed worlds. The whole name counts: `world` is not `world_nether`. A `*` stands for any text: `world*` is `world`, `world_nether` and `world_the_end`. (Before Hawn 1.4.6, a part of the name was enough: write `world*` to keep that.)
 
@@ -171,3 +174,27 @@ The boss bar stays until the next message replaces it. Colours, styles and progr
 {% hint style="info" %}
 The join boss bar of `Events/OnJoin.yml` and the auto broadcast boss bar use the same bar: if you enable both, the auto broadcast replaces the join bar.
 {% endhint %}
+
+## Toasts
+
+Since Hawn 1.7.2. They need the plugin PacketEvents, see [Toast](announcements.md#toast).
+
+```yaml
+  Toasts:
+    Enable: false
+    Random: false
+    Interval: 2400
+    Use-Permission-To-Get-Messages: false
+    Options-Default:
+      Icon: PAPER                          # a material, head:<player> or nexo:<id>
+      Frame: TASK                          # TASK, GOAL or CHALLENGE
+    World: ...
+    messages:
+      discord:
+        Message: '&7Join our Discord: &ediscord.gg/yourserver'
+      vote:
+        Message: '&7Vote for the server: &eyourserver.net/vote'
+        Icon: DIAMOND                      # overrides Options-Default
+        Frame: GOAL
+        Sound: BLOCK_NOTE_BLOCK_PLING      # optional
+```

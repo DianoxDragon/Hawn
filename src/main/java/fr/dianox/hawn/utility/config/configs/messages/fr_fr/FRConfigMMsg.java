@@ -643,6 +643,14 @@ public class FRConfigMMsg {
         Config.set("Glow.Other-Off.Enable", true);
         Config.set("Glow.Other-Off.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7ne brille plus"}));
 
+        // Since 1.7.2: /bossbarannouncer and /toast
+        Config.set("Announcements.Sent.Enable", true);
+        Config.set("Announcements.Sent.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Annonce envoyée à &e%players% &7joueur(s)"}));
+        Config.set("Announcements.Stopped.Enable", true);
+        Config.set("Announcements.Stopped.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7L'annonce a été retirée de l'écran de &e%players% &7joueur(s)"}));
+        Config.set("Announcements.Bad-Option.Enable", true);
+        Config.set("Announcements.Bad-Option.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cOption inconnue &e%option%"}));
+
         Config = ConfigDefaults.apply(file, loaded, Config);
         // The French corrected in 1.4, in the files that still have the old texts
         ConfigDefaults.replaceOldDefaults(file, Config, defaults, FrenchFixes.CONFIGMMSG);

@@ -22,6 +22,7 @@ description: >-
 | `/hawn menu open <menu> [player]`, `/hawn menu list` | `hawn.admin.command.menu`  | Opens a [menu](menus.md) for you or a player, or lists them (since 1.5). |
 | `/hawn hologram ...` (`holo`)               | `hawn.admin.command.hologram`       | The [holograms](holograms.md) (since 1.6).                       |
 | `/hawn npc ...` (`npcs`)                    | `hawn.admin.command.npc`            | The [NPCs](npcs.md) (since 1.7).                                 |
+| `/hawn schedule list`, `/hawn schedule run <name>` | `hawn.admin.command.schedule` | The [schedules](schedules.md): their next time, or one of them now (since 1.7.2). |
 | `/hawn parkour ...` (`parkours`)            | `hawn.admin.command.parkour`        | The [parkours](parkour.md) (since 1.7).                          |
 | `/hawn portal ...` (`portals`)              | `hawn.admin.command.portal`         | The [portals](portals.md) (since 1.7).                           |
 | `/hawn parse <player\|me> <text>`           | `hawn.admin.command.parseholders`   | Tests placeholders, for example `/hawn parse me %player_world%`. The text can have spaces; it is only shown (an action like `[gamemode-creative]` is not run). |

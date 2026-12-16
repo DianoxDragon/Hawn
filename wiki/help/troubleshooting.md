@@ -69,9 +69,19 @@ That's the lobby protection. Type `/hawn build` to toggle a build bypass for you
 
 ### The holograms or the NPCs of Hawn don't show
 
-* Install [PacketEvents](https://modrinth.com/plugin/packetevents) (2.14 or newer for 26.x): the console warns when it is missing.
+* Install [PacketEvents](https://modrinth.com/plugin/packetevents) (2.14 or newer for 26.x, 2.15 for 26.4): the console warns when it is missing.
 * Check `Enable: true`, the `Permission` (empty: everyone) and the `View-Distance` in the file, then `/hawn reload`.
 * An NPC without its skin: Mojang didn't answer when it was created, type `/hawn npc skin <name> <player>` again.
+
+### A toast shows in the action bar
+
+The [toasts](../features/announcements.md#toast) need the same plugin, PacketEvents. Without it, their text goes in the action bar.
+
+### A schedule doesn't run
+
+* `Schedules.Enable` is `false` in a new `Schedules.yml`: set it to `true`, then `/hawn reload`.
+* `/hawn schedule list` shows the next time of each one, with the time and the timezone Hawn reads. If that time is not yours, write your `Timezone`.
+* `/hawn debug` shows a time, a day or a timezone that can't be read. `/hawn schedule run <name>` tries one now.
 
 ### A parkour doesn't start
 
@@ -105,7 +115,7 @@ Save your files in **UTF-8** (the default of Notepad++, VS Code, Sublime Text...
 
 ### My changes are not applied
 
-`/hawn reload` doesn't reload everything. Restart the server after changing commands, aliases, scoreboard files, the auto broadcast or the always day/night. See [Applying your changes](../getting-started/files.md#applying-your-changes).
+`/hawn reload` doesn't reload everything. Restart the server after changing commands, aliases, scoreboard files or the always day/night. See [Applying your changes](../getting-started/files.md#applying-your-changes).
 
 ### "The material X is not recognized" / "The sound X is not recognized"
 

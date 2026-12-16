@@ -24,7 +24,7 @@ Yes, since Hawn 1.6: every task runs on the thread of the region, the entity or 
 
 <summary>Do I need other plugins?</summary>
 
-No. PlaceholderAPI, LuckPerms, WorldGuard, WorldEdit and Nexo are optional. The [holograms](../features/holograms.md) and the [NPCs](../features/npcs.md) need [PacketEvents](https://modrinth.com/plugin/packetevents). See [Hooks](../integrations/hooks.md).
+No. PlaceholderAPI, LuckPerms, WorldGuard, WorldEdit and Nexo are optional. The [holograms](../features/holograms.md), the [NPCs](../features/npcs.md) and the [toasts](../features/announcements.md#toast) need [PacketEvents](https://modrinth.com/plugin/packetevents). See [Hooks](../integrations/hooks.md).
 
 </details>
 

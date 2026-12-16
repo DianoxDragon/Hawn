@@ -44,6 +44,7 @@ public class ConfigManager {
 		configfilereverse.put(plugin.getDataFolder() + "/" + "World-List.yml", "G-World-List");
 		ServerListConfig.loadConfig(plugin);
 		fr.dianox.hawn.utility.config.configs.ServerLinksConfig.loadConfig(plugin);
+		fr.dianox.hawn.utility.config.configs.SchedulesConfig.loadConfig(plugin);
 		configfile.put("G-ServerList", "ServerList.yml");
 		configfilereverse.put(plugin.getDataFolder() + "/" + "ServerList.yml", "G-ServerList");
 		AutoBroadcastConfig.loadConfig(plugin);
@@ -170,6 +171,7 @@ public class ConfigManager {
 		SuicideCommandConfig.loadConfig(plugin);
 		fr.dianox.hawn.utility.config.configs.commands.ServerToolsCommandConfig.loadConfig(plugin);
 		fr.dianox.hawn.utility.config.configs.commands.LobbyFunCommandConfig.loadConfig(plugin);
+		fr.dianox.hawn.utility.config.configs.commands.AnnouncementsCommandConfig.loadConfig(plugin);
 		configfile.put("C-Suicide", "Commands/Suicide.yml");
 		configfilereverse.put(plugin.getDataFolder() + "/" + "Commands/Suicide.yml", "C-Suicide");
 		EnderChestCommandConfig.loadConfig(plugin);

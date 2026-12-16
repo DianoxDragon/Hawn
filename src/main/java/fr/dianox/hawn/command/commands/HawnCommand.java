@@ -281,6 +281,8 @@ public class HawnCommand implements CommandExecutor {
 				fr.dianox.hawn.modules.parkour.ParkourCommand.run(sender, args);
 			} else if (args[0].equalsIgnoreCase("npc") || args[0].equalsIgnoreCase("npcs")) {
 				fr.dianox.hawn.modules.npcs.NpcCommand.run(sender, args);
+			} else if (args[0].equalsIgnoreCase("schedule") || args[0].equalsIgnoreCase("schedules")) {
+				fr.dianox.hawn.modules.schedules.ScheduleCommand.run(sender, args);
 			} else if (args[0].equalsIgnoreCase("build") || args[0].equalsIgnoreCase("editplayer")
 					|| args[0].equalsIgnoreCase("nightvision") || args[0].equalsIgnoreCase("noclip")
 					|| args[0].equalsIgnoreCase("slotview") || args[0].equalsIgnoreCase("setup")) {
@@ -685,6 +687,13 @@ public class HawnCommand implements CommandExecutor {
 				return true;
 			}
 			fr.dianox.hawn.modules.npcs.NpcCommand.run(p, args);
+		// schedule: the actions of Schedules.yml (since 1.7.2)
+		} else if (args[0].equalsIgnoreCase("schedule") || args[0].equalsIgnoreCase("schedules")) {
+			if (!p.hasPermission("hawn.admin.command.schedule") && !permissionunlocked) {
+				MessageUtils.MessageNoPermission(p, "hawn.admin.command.schedule");
+				return true;
+			}
+			fr.dianox.hawn.modules.schedules.ScheduleCommand.run(p, args);
 		// info
 		} else if (args[0].equalsIgnoreCase("info")) {
 			if (!p.hasPermission("hawn.admin.command.info") && !permissionunlocked) {
@@ -940,6 +949,7 @@ public class HawnCommand implements CommandExecutor {
 			page.add("§8>> §7/hawn portal <pos1/pos2/create/delete/list/info/addaction/removeaction/fill/clear> - §e" + ConfigMAdmin.getConfig(to).getString("Command.Help.Hawn-Portal"));
 			page.add("§8>> §7/hawn parkour <create/setstart/setend/addcheckpoint/list/info/top/reset> - §e" + ConfigMAdmin.getConfig(to).getString("Command.Help.Hawn-Parkour"));
 			page.add("§8>> §7/hawn npc <create/delete/list/info/movehere/rename/skin/addaction> - §e" + ConfigMAdmin.getConfig(to).getString("Command.Help.Hawn-Npc"));
+			page.add("§8>> §7/hawn schedule <list/run> - §e" + ConfigMAdmin.getConfig(to).getString("Command.Help.Hawn-Schedule"));
 		}
 
 		return page;

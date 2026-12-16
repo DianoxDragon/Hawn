@@ -651,6 +651,14 @@ public class ESConfigMMsg {
         Config.set("Glow.Other-Off.Enable", true);
         Config.set("Glow.Other-Off.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7ya no brilla"}));
 
+        // Since 1.7.2: /bossbarannouncer and /toast
+        Config.set("Announcements.Sent.Enable", true);
+        Config.set("Announcements.Sent.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Anuncio enviado a &e%players% &7jugador(es)"}));
+        Config.set("Announcements.Stopped.Enable", true);
+        Config.set("Announcements.Stopped.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7El anuncio se quitó de la pantalla de &e%players% &7jugador(es)"}));
+        Config.set("Announcements.Bad-Option.Enable", true);
+        Config.set("Announcements.Bad-Option.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cOpción desconocida &e%option%"}));
+
         Config = ConfigDefaults.apply(file, loaded, Config);
     }
 

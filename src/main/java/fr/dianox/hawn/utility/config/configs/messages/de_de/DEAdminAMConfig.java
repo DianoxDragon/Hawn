@@ -510,6 +510,17 @@ public class DEAdminAMConfig {
         Config.set("Command.Help.Hawn-Parkour", "Parkours mit Uhr, Checkpoints und Rekorden");
         Config.set("Command.Help.Hawn-Npc", "NPCs mit Skin, die bei einem Klick Aktionen ausführen");
 
+        // Since 1.7.2: /hawn schedule
+        Config.set("Schedules.List", java.util.Arrays.asList("%prefix% &7Zeitpläne, es ist &e%arg 1% &7(%arg 2%):"));
+        Config.set("Schedules.Next", java.util.Arrays.asList(" &8- &e%arg 1%&7, nächster: &e%arg 2%"));
+        Config.set("Schedules.Never", java.util.Arrays.asList(" &8- &e%arg 1%&7, nie"));
+        Config.set("Schedules.None", java.util.Arrays.asList("%prefix% &7Kein Zeitplan in Schedules.yml"));
+        Config.set("Schedules.Off", java.util.Arrays.asList("%prefix% &cSchedules.Enable ist false in Schedules.yml: Nichts startet von selbst"));
+        Config.set("Schedules.Run", java.util.Arrays.asList("%prefix% &7Der Zeitplan &e%arg 1% &7wurde gerade ausgeführt"));
+        Config.set("Schedules.Unknown", java.util.Arrays.asList("%prefix% &cKein Zeitplan heißt &e%arg 1%"));
+        Config.set("Schedules.Usage", java.util.Arrays.asList("%prefix% &7/hawn schedule list &8| &7run <Name>"));
+        Config.set("Command.Help.Hawn-Schedule", "Aktionen zu einer festen Uhrzeit");
+
         Config = ConfigDefaults.apply(file, loaded, Config);
     }
 }

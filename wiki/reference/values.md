@@ -49,6 +49,15 @@ The amplifier starts at `0` (level I).
 | `Style`    | `SOLID`, `SEGMENTED_6`, `SEGMENTED_10`, `SEGMENTED_12`, `SEGMENTED_20` |
 | `Progress` | From `0.0` (empty) to `1.0` (full)                              |
 
+## Toast
+
+| Option  | Values                                                          |
+| ------- | --------------------------------------------------------------- |
+| `Icon`  | A [material](#materials) that is an item, `head:<player>` or `nexo:<id>` |
+| `Frame` | `TASK`, `GOAL`, `CHALLENGE`                                     |
+
+See [Toast](../features/announcements.md#toast).
+
 ## Titles and durations
 
 Durations are in **ticks**: 20 ticks = 1 second. A title with `FadeIn: 20`, `Stay: 60`, `FadeOut: 20` appears in 1 s, stays 3 s and disappears in 1 s.
@@ -79,6 +88,12 @@ For `Events/ProtectionPlayer.yml` → `AntiDamage-Custom.Entity.Options.Damage-T
 | `DRAGON_BREATH`, `MELTING`, `DRYOUT`, `SUICIDE`, `CUSTOM` | Other causes     |
 
 Unknown names are ignored.
+
+## Particles
+
+For the [portals](../features/portals.md) (`Particles`) and the [special join items](../features/custom-join-items.md) (`Particle`): `PORTAL`, `END_ROD`, `FLAME`, `CRIT`, `HAPPY_VILLAGER`... Use the names of the [Bukkit Particle list](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Particle.html) of your server version; the older names work too. A particle that your version doesn't have is not shown.
+
+`DUST` takes a colour in the join items. The particles that need a block or an item (`BLOCK`, `ITEM`...) can't be used.
 
 ## Jump pad effect
 

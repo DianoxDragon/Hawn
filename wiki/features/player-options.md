@@ -19,7 +19,7 @@ Player options are personal settings that each player can turn on and off. They 
 | `/option speed`                | `hawn.command.optionplayer.speed`                                  | Turns the speed boost on / off.                                |
 | `/option flyspeed` (`fs`)      | `hawn.command.optionplayer.flyspeed`                               | Turns the fly speed boost on / off.                            |
 | `/option jumpboost`            | `hawn.command.optionplayer.jumpboost`                              | Turns a permanent jump boost on / off.                         |
-| `/option autobc`               | `hawn.command.optionplayer.autobc`                                 | Hides / shows the [auto broadcast](autobroadcast.md) (chat, titles, action bar, boss bar). |
+| `/option autobc`               | `hawn.command.optionplayer.autobc`                                 | Hides / shows the [auto broadcast](autobroadcast.md) (chat, titles, action bar, boss bar, toasts). |
 
 Fly and double jump are mutually exclusive: turning one on turns the other off.
 

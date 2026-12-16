@@ -54,14 +54,18 @@ public class AutoBroadcast implements Runnable {
 
     private void SendBroadcast(String msg) {
     	newmessage.clear();
-		
-    	if (AutoBroadcastConfig.getConfig().getBoolean("Config.Messages.Custom-Header-Footer.Header.Enable")) {
+
+    	// Only actions ([bossbar], [toast], [title]...): no header and footer around nothing in the chat (since 1.7.2)
+    	List<String> lines = AutoBroadcastConfig.getConfig().getStringList("Config.Messages.messages." + msg + ".message");
+    	boolean chat = lines.isEmpty() || lines.stream().anyMatch(ConfigEventUtils::isChat);
+
+    	if (chat && AutoBroadcastConfig.getConfig().getBoolean("Config.Messages.Custom-Header-Footer.Header.Enable")) {
 		    newmessage.addAll(AutoBroadcastConfig.getConfig().getStringList("Config.Messages.Custom-Header-Footer.Header.messages"));
     	}
 
-	    newmessage.addAll(AutoBroadcastConfig.getConfig().getStringList("Config.Messages.messages." + msg + ".message"));
+	    newmessage.addAll(lines);
 
-    	if (AutoBroadcastConfig.getConfig().getBoolean("Config.Messages.Custom-Header-Footer.Footer.Enable")) {
+    	if (chat && AutoBroadcastConfig.getConfig().getBoolean("Config.Messages.Custom-Header-Footer.Footer.Enable")) {
 		    newmessage.addAll(AutoBroadcastConfig.getConfig().getStringList("Config.Messages.Custom-Header-Footer.Footer.messages"));
     	}
     	

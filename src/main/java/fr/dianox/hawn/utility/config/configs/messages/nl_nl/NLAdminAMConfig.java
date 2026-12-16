@@ -510,6 +510,17 @@ public class NLAdminAMConfig {
         Config.set("Command.Help.Hawn-Parkour", "Parkours met een klok, checkpoints en records");
         Config.set("Command.Help.Hawn-Npc", "NPC's met een skin die acties uitvoeren bij een klik");
 
+        // Since 1.7.2: /hawn schedule
+        Config.set("Schedules.List", java.util.Arrays.asList("%prefix% &7Geplande acties, het is &e%arg 1% &7(%arg 2%):"));
+        Config.set("Schedules.Next", java.util.Arrays.asList(" &8- &e%arg 1%&7, volgende: &e%arg 2%"));
+        Config.set("Schedules.Never", java.util.Arrays.asList(" &8- &e%arg 1%&7, nooit"));
+        Config.set("Schedules.None", java.util.Arrays.asList("%prefix% &7Geen geplande actie in Schedules.yml"));
+        Config.set("Schedules.Off", java.util.Arrays.asList("%prefix% &cSchedules.Enable is false in Schedules.yml: niets start vanzelf"));
+        Config.set("Schedules.Run", java.util.Arrays.asList("%prefix% &7De geplande actie &e%arg 1% &7is net uitgevoerd"));
+        Config.set("Schedules.Unknown", java.util.Arrays.asList("%prefix% &cGeen geplande actie heet &e%arg 1%"));
+        Config.set("Schedules.Usage", java.util.Arrays.asList("%prefix% &7/hawn schedule list &8| &7run <naam>"));
+        Config.set("Command.Help.Hawn-Schedule", "Acties op een vast tijdstip");
+
         Config = ConfigDefaults.apply(file, loaded, Config);
     }
 }

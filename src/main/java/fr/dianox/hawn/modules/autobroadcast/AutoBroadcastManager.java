@@ -6,6 +6,7 @@ import fr.dianox.hawn.modules.autobroadcast.autobc.AutoBroadcast;
 import fr.dianox.hawn.modules.autobroadcast.autobc.AutoBroadcast_AB;
 import fr.dianox.hawn.modules.autobroadcast.autobc.AutoBroadcast_BossBar;
 import fr.dianox.hawn.modules.autobroadcast.autobc.AutoBroadcast_Title;
+import fr.dianox.hawn.modules.autobroadcast.autobc.AutoBroadcast_Toast;
 import fr.dianox.hawn.utility.BossBarApi;
 import fr.dianox.hawn.utility.config.configs.AutoBroadcastConfig;
 import org.bukkit.Bukkit;
@@ -34,13 +35,18 @@ public class AutoBroadcastManager {
 		if (AutoBroadcastConfig.getConfig().getBoolean("Config.BossBar.Enable") && hasMessages("Config.BossBar")) {
 			StartBossAB();
 		}
+
+		// Since 1.7.2
+		if (AutoBroadcastConfig.getConfig().getBoolean("Config.Toasts.Enable") && hasMessages("Config.Toasts")) {
+			StartToastAB();
+		}
 	}
 
 	private static boolean hasMessages(String path) {
 		return AutoBroadcastConfig.getConfig().getConfigurationSection(path + ".messages") != null;
 	}
 
-	private static final String[] TASKS = {"B_AB", "AB_AB", "T_AB", "BB_AB"};
+	private static final String[] TASKS = {"B_AB", "AB_AB", "T_AB", "BB_AB", "TO_AB"};
 
 	/**
 	 * /hawn reload: the auto broadcast is started again with the new AutoBroadcast.yml
@@ -178,6 +184,12 @@ public class AutoBroadcastManager {
 	    
 		Task TaskName = Tasks.timer(new AutoBroadcast_BossBar(Main.getInstance()), 0, interval_bb);
 		Main.tasklist.put("BB_AB", TaskName.getTaskId());
+	}
+
+	public void StartToastAB() {
+		int interval = Math.max(1, AutoBroadcastConfig.getConfig().getInt("Config.Toasts.Interval", 2400));
+		AutoBroadcast_Toast toasts = new AutoBroadcast_Toast(AutoBroadcastConfig.getConfig().getConfigurationSection("Config.Toasts.messages"));
+		Main.tasklist.put("TO_AB", Tasks.timer(toasts, 0, interval).getTaskId());
 	}
 
 }

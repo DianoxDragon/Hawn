@@ -4,6 +4,38 @@ description: What changed in the recent versions of Hawn.
 
 # Changelog
 
+## 1.7.2 BETA
+
+Announcements: in a boss bar, in a toast, and at a fixed time.
+
+### New
+
+* **`/bossbarannouncer <message>`** and the action **`[bossbar]`**: an announcement in a boss bar that empties until its end. The colour, the notches and the time go before the message (`color:RED style:SEGMENTED_10 time:60`), or between brackets in the action (`[bossbar[RED,SEGMENTED_10,200]]: ...`). It has its own bar: the one of the join or of the auto broadcast stays. See [Boss bar](../features/announcements.md#boss-bar).
+* **`/toast <player/all> <message>`** and the action **`[toast]`**: your text and your icon in the window of the advancements, at the top right of the screen (`[toast[DIAMOND,CHALLENGE]]: ...`). Nothing is left in the advancements of the player. Needs the plugin PacketEvents; without it, the text is shown in the action bar. See [Toast](../features/announcements.md#toast).
+* **`Schedules.yml`**: actions and commands at a fixed time, every day at 21:00, the weekend at 10:00 or every hour, in the timezone you want. `/hawn schedule list` shows the next time of each one, `/hawn schedule run <name>` tries one now. Off by default. See [Schedules](../features/schedules.md).
+* **Auto broadcast in toasts**: a fifth type, `Toasts`, in `AutoBroadcast.yml`, off by default. `[bossbar]` and `[toast]` also work in the chat announcements. See [Toasts](../features/autobroadcast.md#toasts).
+
+The two commands are in the new file `Commands/Announcements.yml`, each with `Enable`, `Disable-Message` and `DISABLE_THE_COMMAND_COMPLETELY`, and their aliases in `command-aliases.yml`. The messages are in the seven languages.
+
+### Changed
+
+* A chat announcement of the auto broadcast made of actions only (`[title]`, `[bossbar]`...) no longer shows the header and the footer around nothing.
+* `/hawn debug` also checks the options of `[bossbar]` and `[toast]`, the icons of the toasts, and the times, days and timezone of `Schedules.yml`.
+* [XSeries](https://github.com/CryptoMorin/XSeries) 14.1.0 (13.7.1 before), the library that reads the names of the materials, sounds, effects and particles: it knows the ones of 26.4.
+
+### Fixed
+
+* In the action bar and the boss bar of the auto broadcast, every player saw the placeholders of the first one (`%player%` showed the same name to everybody).
+* On 26.4, the particles `SNOWBALL` and `FREEZING` and the poplar leaves (`RED_POPLAR_LEAVES`...) were not recognised: nothing was shown.
+
+### Tested
+
+With bots on Spigot 26.4, Paper 26.4, Folia 26.3 and Paper 1.16.5 (Java 8): `/bossbarannouncer` (each player sees their own name, the colour and the notches, the bar goes down then leaves, a new one takes its place, `stop`), `/toast` for a player and for everyone, with ten icons of which the blocks of 26.x, a head and the default one; wrong options, `WATER` and `AIR`, an unknown player and a player without permission refused; a toast without PacketEvents (in the action bar); the schedules (once at their minute, every hour, another day, turned off, a time without quotes, the command of the console once, `/hawn reload` in the same minute, wrong values in the console and in `/hawn debug`); the auto broadcast in the chat, the action bar, the boss bar and the toasts, with two players. The update from 1.7.1: only new lines in the files.
+
+What 1.7.1 could not test with a player on 26.4 now is, on Spigot and Paper 26.4: the scoreboard, the join items, `/launch`, `/counter`, `/sit`, `/glow`, the NPCs and the holograms. They work without any change.
+
+The new XSeries was compared with the old one on Spigot 26.4, Paper 26.4 and Paper 1.16.5: no name of a material, sound, effect, particle or enchantment is lost or read differently.
+
 ## 1.7.1 BETA
 
 Small pleasures of the lobby: four commands, and two actions for your menus, NPCs and portals.

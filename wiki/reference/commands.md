@@ -20,6 +20,7 @@ Every command can be disabled or aliased, see [Commands management](../basics/co
 | `/hawn hologram <create/delete/movehere/addline/setline/removeline/list/enable/disable>` · `/hawn holo` | `hawn.admin.command.hologram` | The [holograms](../features/holograms.md) (since 1.6). |
 | `/hawn npc <create/delete/list/info/movehere/rename/skin/addaction/removeaction/enable/disable>` · `/hawn npcs` | `hawn.admin.command.npc` | The [NPCs](../features/npcs.md) (since 1.7). |
 | `/hawn parkour <create/setstart/setend/addcheckpoint/removecheckpoint/delete/list/info/top/reset/enable/disable>` · `/hawn parkours` | `hawn.admin.command.parkour` | The [parkours](../features/parkour.md) (since 1.7). |
+| `/hawn schedule <list/run>` · `/hawn schedules` | `hawn.admin.command.schedule` | The [schedules](../features/schedules.md) (since 1.7.2). |
 | `/hawn portal <pos1/pos2/create/delete/list/info/addaction/removeaction/fill/clear/enable/disable>` · `/hawn portals` | `hawn.admin.command.portal` | The [portals](../features/portals.md) (since 1.7). |
 | `/checkaccount <player>` · `/checka`       | `hawn.command.checkaccount`                       | Shows the stored information of a player.          |
 | `/kickall`                                 | `hawn.command.kickall`                            | Kicks every player (except `hawn.command.bypass.kickall`). |
@@ -61,6 +62,8 @@ Details: [Spawns](../features/spawns.md), [Warps](../features/warps.md). Files: 
 | `/warning <message>` · `/warn`                            | `hawn.command.warning`              | Warning message to everyone.                                       |
 | `/titleannouncer <message>` · `/ta` `/titlea` `/btcast`   | `hawn.command.titleannouncer`       | Title to everyone. `//n` separates the title and the subtitle.     |
 | `/actionbarannouncer <message>` · `/bacast` `/aba`        | `hawn.command.actionbarannouncer`   | Action bar to everyone.                                            |
+| `/bossbarannouncer [color:] [style:] [time:] <message>` · `/bossbarannouncer stop` | `hawn.command.bossbarannouncer` | Boss bar to everyone (since 1.7.2). See [Boss bar](../features/announcements.md#boss-bar). |
+| `/toast <player/all> [icon:] [frame:] <message>` | `hawn.command.toast` | Toast to a player or to everyone (since 1.7.2). See [Toast](../features/announcements.md#toast). |
 
 Options (sounds, fireworks, title durations, "also write it in the chat"): `Commands/Broadcast.yml`, `Warning.yml`, `TitleAnnouncer.yml`, `ActionBarAnnouncer.yml`. The prefixes and formats are in `Messages.yml` → `Broadcast` and `Warning`.
 

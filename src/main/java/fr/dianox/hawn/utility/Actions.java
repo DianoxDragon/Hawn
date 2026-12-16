@@ -12,6 +12,7 @@ import java.util.function.Consumer;
  * The actions added in 1.4, read by ConfigEventUtils:
  * [delay[ticks]]: line, [chance[percent]]: line, [broadcast]: text, [sound]: SOUND volume pitch, [title[in,stay,out]]: title //n subtitle.
  * Since 1.7.1: [launch] or [launch]: power height, [counter]: seconds [radius].
+ * Since 1.7.2: [bossbar]: text and [bossbar[colour,style,ticks]]: text, [toast]: text and [toast[icon,frame]]: text.
  */
 public final class Actions {
 
@@ -83,7 +84,8 @@ public final class Actions {
 			return true;
 		}
 
-		return false;
+		// Since 1.7.2: [bossbar] and [toast]
+		return fr.dianox.hawn.modules.announce.Announce.action(p, line);
 	}
 
 	// [broadcast]: the text, with the placeholders of the player who runs it, to everybody

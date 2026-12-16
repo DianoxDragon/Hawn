@@ -9,7 +9,7 @@ description: Hawn is an all-in-one hub / lobby plugin for Spigot, Paper, Purpur 
 Hawn turns a fresh server into a ready-to-use lobby: spawns, join messages, items in the hotbar, menus, scoreboards, tab list, holograms, NPCs, parkours, portals, protections, jump pads, a world manager and much more. Almost everything is optional and can be configured per world.
 
 {% hint style="info" %}
-This wiki documents **Hawn 1.7.1 BETA**: [`/launch`, `/counter`, `/sit` and `/glow`](features/lobby-fun.md#launch) are new, after the [NPCs](features/npcs.md), the [parkours](features/parkour.md) and the [portals](features/portals.md) of 1.7.0. If you update from an older version, read [Updating from an older version](getting-started/updating.md) first: a few behaviours change (since 1.6.1, a command that another plugin also has is left to it).
+This wiki documents **Hawn 1.7.2 BETA**: the [announcements](features/announcements.md) in a boss bar and in a toast, and the [schedules](features/schedules.md) are new, after the [NPCs](features/npcs.md), the [parkours](features/parkour.md) and the [portals](features/portals.md) of 1.7.0. If you update from an older version, read [Updating from an older version](getting-started/updating.md) first: a few behaviours change (since 1.6.1, a command that another plugin also has is left to it).
 {% endhint %}
 
 ## Download
@@ -25,7 +25,7 @@ Hawn is available on [Spigot](https://www.spigotmc.org/resources/hawn-all-in-one
 
 Hawn does not use NMS code anymore, everything goes through the Bukkit/Spigot API, so the same jar works on every supported version. Which Hawn for which Minecraft, since Hawn 1.0.0: see [Minecraft versions](reference/versions.md).
 
-Optional integrations: [PlaceholderAPI, LuckPerms, WorldGuard 7+, WorldEdit, Nexo and MVdWPlaceholderAPI](integrations/hooks.md), [PacketEvents](https://modrinth.com/plugin/packetevents) for the [holograms](features/holograms.md) and the [NPCs](features/npcs.md), plus [BungeeCord/Velocity](integrations/bungeecord.md) for server switching.
+Optional integrations: [PlaceholderAPI, LuckPerms, WorldGuard 7+, WorldEdit, Nexo and MVdWPlaceholderAPI](integrations/hooks.md), [PacketEvents](https://modrinth.com/plugin/packetevents) for the [holograms](features/holograms.md), the [NPCs](features/npcs.md) and the [toasts](features/announcements.md#toast), plus [BungeeCord/Velocity](integrations/bungeecord.md) for server switching.
 
 ## What Hawn can do
 
@@ -46,7 +46,7 @@ Optional integrations: [PlaceholderAPI, LuckPerms, WorldGuard 7+, WorldEdit, Nex
 <tr><td><strong>Admin tools</strong></td><td>Admin panel, player editor, maintenance mode, emergency mode, build bypass, no-clip, /hawn debug, /lag, /maxplayers, /setmotd, /itemframe, /editsign.</td><td><a href="features/admin-tools.md">admin-tools.md</a></td></tr>
 </tbody></table>
 
-And also: [custom commands](features/custom-commands.md) with a fully custom `/help`, [auto broadcast](features/autobroadcast.md) (chat, titles, action bar, boss bar), a [server list MOTD](features/server-list.md) and the [links of the pause menu](features/server-list.md#links-of-the-pause-menu), [void teleportation](features/void-tp.md), [player options](features/player-options.md) (visibility, speed, fly, double jump...), around [65 commands](reference/commands.md) that you can disable one by one (and that give way to the same commands of your other plugins), a [MySQL storage](features/database.md) shared between lobbies, and every message in seven languages (English, French, German, Dutch, Spanish, Italian, Portuguese of Brazil), each player in the language of their game.
+And also: [custom commands](features/custom-commands.md) with a fully custom `/help`, [auto broadcast](features/autobroadcast.md) (chat, titles, action bar, boss bar, toasts), [actions at a fixed time](features/schedules.md), a [server list MOTD](features/server-list.md) and the [links of the pause menu](features/server-list.md#links-of-the-pause-menu), [void teleportation](features/void-tp.md), [player options](features/player-options.md) (visibility, speed, fly, double jump...), around [65 commands](reference/commands.md) that you can disable one by one (and that give way to the same commands of your other plugins), a [MySQL storage](features/database.md) shared between lobbies, and every message in seven languages (English, French, German, Dutch, Spanish, Italian, Portuguese of Brazil), each player in the language of their game.
 
 ## Where to start?
 
