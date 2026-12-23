@@ -1,5 +1,5 @@
 ---
-description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 1.3, from 1.3 to 1.4, within 1.4 (1.4.1 to 1.4.9), from 1.4 to 1.5, within 1.5 (1.5.1 to 1.5.7), from 1.5 to 1.6, within 1.6 (1.6.1, 1.6.2), from 1.6 to 1.7, and within 1.7 (1.7.1, 1.7.2).
+description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 1.3, from 1.3 to 1.4, within 1.4 (1.4.1 to 1.4.9), from 1.4 to 1.5, within 1.5 (1.5.1 to 1.5.7), from 1.5 to 1.6, within 1.6 (1.6.1, 1.6.2), from 1.6 to 1.7, within 1.7 (1.7.1, 1.7.2), and from 1.7 to 1.8.
 ---
 
 # Updating from an older version
@@ -12,6 +12,17 @@ description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 
 4. Start the server.
 
 Your configuration files are kept: Hawn creates the files that don't exist yet and, since 1.3, adds the options missing from your files (the console lists them). Your values are never changed.
+
+## From 1.7 to 1.8
+
+1.8.0 keeps your files and adds the new options. Check these points:
+
+* **`/warn` is another command now**: it was the alias of `/warning` (a message to everyone), it gives a warning to one player with the new [moderation](../features/moderation.md). `/warning` doesn't change. To keep the old `/warn`, set `Warn.DISABLE_THE_COMMAND_COMPLETELY: true` in `Moderation/Moderation.yml`.
+* **`/kick` is the one of Hawn**: it keeps a history and speaks the language of the player. The moderators need `hawn.command.kick`. The one of the server stays at `/minecraft:kick`.
+* **The [staff tools](../features/staff-tools.md)** need their permissions: give `hawn.command.helpop` to your players, and the others to your staff. `/tp` stays the one of the game for the coordinates, the selectors, the console and the command blocks. A command that another plugin also has (`/back` of EssentialsX...) is left to it.
+* **You already have a moderation plugin?** Set `Moderation.Enable: false` in `Moderation/Moderation.yml` and restart.
+* **The [cosmetics](../features/cosmetics.md)** are on, but nobody has them without a permission: `hawn.command.cosmetics` for the menu, `hawn.cosmetic.trail.<name>` and `hawn.cosmetic.hat.<name>` for each one. `Cosmetics.Enable: false` in `Cosmetics/Cosmetics.yml` turns everything off.
+* **The [PvP mode](../features/pvp-mode.md)** does nothing until you add its sword to your join items.
 
 ## Within 1.7 (1.7.1, 1.7.2)
 

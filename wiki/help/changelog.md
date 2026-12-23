@@ -4,6 +4,42 @@ description: What changed in the recent versions of Hawn.
 
 # Changelog
 
+## 1.8.0 BETA
+
+The moderation, the staff tools, the PvP mode and the cosmetics of the lobby. Each one can be turned off.
+
+### New
+
+* **Moderation**: `/mute <player> [duration] [reason]`, `/unmute`, `/kick`, `/warn` and `/warnings`, with the history of each player, in YAML or in MySQL. With MySQL, a mute given on one lobby reaches the others in 30 seconds at most, and the warnings are counted together. A muted player is told why and for how long, and can't use `/msg`, `/me`... either. `Warn.Actions` runs console commands after a number of warnings (off by default). See [Moderation](../features/moderation.md).
+* **Staff teleports**: `/tp <player>`, `/tphere`, `/tpall`, `/tppos` and `/back` (the place before the last teleport or death). `/tp` stays the one of the game for the coordinates, the selectors, the console and the command blocks. See [Staff tools](../features/staff-tools.md).
+* **`/sendall <server>`** sends every player of the lobby to another server of BungeeCord or Velocity, 20 a second by default. The console can use it: a [schedule](../features/schedules.md) can empty the lobby at a fixed time.
+* **`/staffchat`** (`/sc`), a chat for the staff, and **`/helpop`**, a message of a player to the staff. With MySQL, both reach the staff of every lobby in about two seconds.
+* These eight commands are in the new file `Commands/Staff-Tools.yml`, each with `Enable`, `Disable-Message` and `DISABLE_THE_COMMAND_COMPLETELY`, and their aliases in `command-aliases.yml`.
+* **PvP mode**: a sword in the hotbar, as a join item (`Special-Items: Special-PvPMode`). Held for 3 seconds, it gives an armour and lets the player fight the others who hold it too, and only them, without changing your protections. The last blow is not a real death: no death screen, nothing dropped, back to the spawn. See [PvP mode](../features/pvp-mode.md).
+* **Cosmetics**: `/cosmetics` opens a menu with 12 trails of particles and 12 hats (blocks and heads). One permission per cosmetic, and yours to add in two files. The trails are hidden with the player hider and `/vanish`, and everything is taken off in the PvP mode and in the worlds you want. See [Cosmetics](../features/cosmetics.md).
+* **The action `[cosmetics]`** opens this menu from a join item, an NPC or a menu. See [Actions](../basics/actions.md#cosmetics).
+* **Placeholders**: `%player_muted%`, `%player_mute_left%`, `%player_warnings%`, `%pvp_kills%`, `%pvp_deaths%`, `%pvp_ratio%`, `%pvp_streak%`, `%pvp_mode_state%`, `%pvp_players%`, `%cosmetic_trail%` and `%cosmetic_hat%`.
+
+The messages are in the seven languages.
+
+### Changed
+
+* `/warn` was the alias of `/warning` (a message to everyone): with the moderation on, it warns one player. `/kick` is the one of Hawn too. See [Updating from an older version](../getting-started/updating.md).
+* No double jump and no parkour during the PvP mode.
+* The startup report shows the state of the moderation, the number of cosmetics and a `Warn.Expire-After` that can't be read.
+
+### Fixed
+
+* On Spigot 26.4, a player respawned without the death screen (`Death.Respawn` of `Events/PlayerEvents.yml`, on by default) could not be hurt any more until they left the server.
+* `%player_health%` shows one decimal (`14.5`, not `14.473334312438965`).
+* With MySQL, a player who went from one lobby to another could leave an error `Duplicate entry` in the console.
+
+### Tested
+
+With bots on Spigot 26.4, Paper 26.4, Folia 26.3 and Paper 1.16.5 (Java 8): the five commands of the moderation (durations, wrong duration, reason, permissions, a player who is away, a protected player with LuckPerms, the languages); the PvP mode (the countdown, the armour, who can hit who, the last blow, a quit during a fight, a change of world, the player hider); the cosmetics (each category, the permissions, a real helmet, the player hider, the PvP mode). On Spigot and Paper 26.4 with one MariaDB database: a mute and an unmute from the other server, the warnings counted together, a cosmetic chosen on one server and found on the other. On Paper 26.4: the server killed in the middle of a fight, the player finds their own armour. On Spigot 26.4 and Folia 26.3: the warnings that expire and the worlds without cosmetics. With a real client of 26.4: the 12 trails, the 12 hats, the menu, a fight until the last blow, the kick screen, and a player who can be hurt again after an automatic respawn. On Paper 1.16.5: the modules turned off. The update from 1.7.2: only new lines in the files.
+
+The staff tools, with bots on the same four servers: each teleport (another world, `~`, a wrong place, another player, a vanished player, without permission), `/back` after a teleport, twice and after a death, the staff chat (on, off, from the console), `/helpop` (its delay, colours, placeholders and actions not read). On Paper 26.4: `/tp` in a command block and with `/execute`. With Spigot 26.4, Paper 26.4 and Folia 26.3 on one MariaDB database: the staff chat and `/helpop` on every server, 15 messages at the same time received once each, `/hawn reload`. Behind Velocity 4.4: `/sendall` by a player and by the console, an unknown server, round trips of six players. Not tested behind BungeeCord.
+
 ## 1.7.2 BETA
 
 Announcements: in a boss bar, in a toast, and at a fixed time.

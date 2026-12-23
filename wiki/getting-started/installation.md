@@ -11,7 +11,7 @@ description: Install Hawn on your server and check that it runs correctly.
 * No other plugin is required. Hawn is a "core" lobby plugin and works on its own. The [holograms](../features/holograms.md), the [NPCs](../features/npcs.md) and the [toasts](../features/announcements.md#toast) need [PacketEvents](https://modrinth.com/plugin/packetevents).
 
 {% hint style="info" %}
-On **Folia** (since Hawn 1.6), every task of Hawn runs on the thread of the region, the entity or the player it touches. The [world manager](../features/world-manager.md) is off there: Folia can neither create nor unload a world while the server runs.
+On **Folia** (since Hawn 1.6), every task of Hawn runs on the thread of the region, the entity or the player it touches. The [world manager](../features/world-manager.md) is off there: Folia can neither create nor unload a world while the server runs. It doesn't tell the plugins when a player changes world either: the [world change events](../features/world-change.md) don't run there.
 {% endhint %}
 
 {% hint style="warning" %}

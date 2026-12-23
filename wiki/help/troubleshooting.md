@@ -83,6 +83,32 @@ The [toasts](../features/announcements.md#toast) need the same plugin, PacketEve
 * `/hawn schedule list` shows the next time of each one, with the time and the timezone Hawn reads. If that time is not yours, write your `Timezone`.
 * `/hawn debug` shows a time, a day or a timezone that can't be read. `/hawn schedule run <name>` tries one now.
 
+### The PvP sword isn't given, or nobody can be hit
+
+* The sword needs a join item with `Special-Items: Special-PvPMode` in `CustomJoinItem/General.yml`, and the player needs `hawn.use.customjoinitem`.
+* The two players must be in the PvP mode: each one holds their sword for 3 seconds, in survival or in adventure.
+* Another plugin (WorldGuard...) may block the PvP there: allow it in that region, or set `Over-Other-Plugins: true` in `CustomJoinItem/Special-PvPMode.yml`.
+
+### A cosmetic is chosen but doesn't show
+
+* A hat never takes the place of a real helmet: take it off.
+* The cosmetics are off in the worlds of `Cosmetics.Disabled-Worlds`, in spectator and in the [PvP mode](../features/pvp-mode.md).
+* A trail only shows when the player moves (`Trails.Only-When-Moving`).
+
+### /warn or /kick doesn't do what it did before
+
+Since 1.8.0, they belong to the [moderation](../features/moderation.md) of Hawn. See [From 1.7 to 1.8](../getting-started/updating.md).
+
+### /helpop or the staff chat doesn't reach the other lobbies
+
+* It goes through MySQL: every lobby needs `Plugin.Use.MYSQL.Enable: true` with the same database, see [Player data and MySQL](../features/database.md).
+* `Network.Enable` must be `true` in `Commands/Staff-Tools.yml` on each server.
+* The staff needs `hawn.helpop.receive` for `/helpop`, and `hawn.command.staffchat` for the staff chat, on each server.
+
+### /sendall says that my server is not one of the proxy
+
+Use its name in the configuration of the proxy (`config.yml` of BungeeCord, `velocity.toml` of Velocity): the message lists the ones the proxy gave. See [BungeeCord / Velocity](../integrations/bungeecord.md).
+
 ### A parkour doesn't start
 
 * Walk onto the start block, don't teleport on it: the run starts with a step.

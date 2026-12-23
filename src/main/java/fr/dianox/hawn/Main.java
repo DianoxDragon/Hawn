@@ -312,6 +312,11 @@ public class Main extends JavaPlugin implements Listener {
 	    fr.dianox.hawn.modules.npcs.Npcs.load();
 	    // The actions at a fixed time (since 1.7.2)
 	    fr.dianox.hawn.modules.schedules.Schedules.load();
+	    // Since 1.8.0
+	    fr.dianox.hawn.modules.moderation.Moderation.load();
+	    fr.dianox.hawn.modules.staff.StaffNetwork.load();
+	    fr.dianox.hawn.modules.pvp.PvPMode.load();
+	    fr.dianox.hawn.modules.cosmetics.Cosmetics.load();
 	    fr.dianox.hawn.hook.CustomItems.load();
 	    Tasks.next(fr.dianox.hawn.hook.CustomItems::load);
 
@@ -352,6 +357,16 @@ public class Main extends JavaPlugin implements Listener {
 		try {
 			fr.dianox.hawn.modules.fun.Seats.standAll();
 			fr.dianox.hawn.modules.fun.Countdown.stopAll();
+		} catch (Throwable ignored) {}
+		// Since 1.8.0: the players get their own armour back, the hats go, the history is written
+		try {
+			fr.dianox.hawn.modules.pvp.PvPMode.stop();
+		} catch (Throwable ignored) {}
+		try {
+			fr.dianox.hawn.modules.cosmetics.Cosmetics.stop();
+		} catch (Throwable ignored) {}
+		try {
+			fr.dianox.hawn.modules.moderation.Moderation.stop();
 		} catch (Throwable ignored) {}
 		// The tasks planned by Hawn: Folia does not cancel them all by itself (since 1.6)
 		Tasks.cancelAll();

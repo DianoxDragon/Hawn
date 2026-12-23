@@ -492,6 +492,14 @@ public class SQL {
      * @param values the values as written in SQL: 'text', with '' for a quote inside
      */
     public static void insertData(String columns, String values, String table) {
+        insertData(columns, values, table, false);
+    }
+
+    /**
+     * Since 1.8.0, a player who changes of server: the other server may have written the row in the meantime.
+     * @param replace true: the values written here replace its values, false: the ones of the other server stay
+     */
+    public static void insertData(String columns, String values, String table, boolean replace) {
         List<String> names = new ArrayList<>();
         for (String column : columns.split(",")) {
             names.add(column.trim());
@@ -507,7 +515,6 @@ public class SQL {
         for (int i = 0; i < names.size(); i++) {
             marks.append(i == 0 ? "?" : ", ?");
         }
-        String command = "INSERT INTO " + table + " (" + columns + ") VALUES (" + marks + ");";
         Object[] params = data.toArray();
 
         int uuidIndex = -1;
@@ -516,6 +523,15 @@ public class SQL {
                 uuidIndex = i;
             }
         }
+
+        StringBuilder twice = new StringBuilder();
+        for (int i = 0; replace && i < names.size(); i++) {
+            if (i != uuidIndex) {
+                twice.append(twice.length() == 0 ? "" : ", ").append(names.get(i)).append(" = VALUES(").append(names.get(i)).append(")");
+            }
+        }
+        String command = "INSERT INTO " + table + " (" + columns + ") VALUES (" + marks + ")" + (uuidIndex == -1 ? ""
+                : " ON DUPLICATE KEY UPDATE " + (replace ? twice : names.get(uuidIndex) + " = " + names.get(uuidIndex))) + ";";
 
         Optional<Map<String, Object>> row = uuidIndex == -1 ? null : cached(table, "player_UUID", data.get(uuidIndex));
         if (row == null) {

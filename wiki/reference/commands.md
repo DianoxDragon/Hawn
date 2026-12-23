@@ -59,7 +59,7 @@ Details: [Spawns](../features/spawns.md), [Warps](../features/warps.md). Files: 
 | Command                                                   | Permission                          | Description                                                        |
 | --------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------ |
 | `/broadcast <message>` · `/bc`                            | `hawn.command.broadcast`            | Message to everyone. `//n` starts a new line.                      |
-| `/warning <message>` · `/warn`                            | `hawn.command.warning`              | Warning message to everyone.                                       |
+| `/warning <message>`                                      | `hawn.command.warning`              | Warning message to everyone. Since 1.8.0, `/warn` is its alias only when the [moderation](../features/moderation.md) is off. |
 | `/titleannouncer <message>` · `/ta` `/titlea` `/btcast`   | `hawn.command.titleannouncer`       | Title to everyone. `//n` separates the title and the subtitle.     |
 | `/actionbarannouncer <message>` · `/bacast` `/aba`        | `hawn.command.actionbarannouncer`   | Action bar to everyone.                                            |
 | `/bossbarannouncer [color:] [style:] [time:] <message>` · `/bossbarannouncer stop` | `hawn.command.bossbarannouncer` | Boss bar to everyone (since 1.7.2). See [Boss bar](../features/announcements.md#boss-bar). |
@@ -76,6 +76,35 @@ Options (sounds, fireworks, title durations, "also write it in the chat"): `Comm
 | `/delaychat <seconds>` · `/dchat`       | `hawn.command.delaychat`          | Sets a delay between two messages.       |
 | `/emoji`                                | `hawn.command.emoji` (optional)   | Opens the emoji list.                    |
 
+## Moderation
+
+Since Hawn 1.8.0, see [Moderation](../features/moderation.md).
+
+| Command                                 | Permission                        | Description                              |
+| --------------------------------------- | --------------------------------- | ---------------------------------------- |
+| `/mute <player> [duration] [reason]`    | `hawn.command.mute`               | Mutes a player (`10m`, `1h30m`, `7d`, `permanent`...). |
+| `/unmute <player>`                      | `hawn.command.unmute`             | Lets them talk again.                    |
+| `/kick <player> [reason]`               | `hawn.command.kick`               | Kicks a player.                          |
+| `/warn <player> [reason]`               | `hawn.command.warn`               | Warns a player.                          |
+| `/warnings [player] [page]`             | `hawn.command.warnings`, and `hawn.command.warnings.other` for another player | Your warnings, or the ones of a player. |
+| `/warnings <player> history [page]`     | + `hawn.command.warnings.other`   | Their mutes, kicks and warnings.         |
+| `/warnings <player> remove <number>` · `clear` | + `hawn.command.warnings.other` and `hawn.command.warnings.remove` | Takes one warning back, or all of them. |
+
+## Staff tools
+
+Since Hawn 1.8.0, see [Staff tools](../features/staff-tools.md).
+
+| Command                                 | Permission                        | Description                              |
+| --------------------------------------- | --------------------------------- | ---------------------------------------- |
+| `/tp <player> [player]`                 | `hawn.command.tp`, and `hawn.command.tp.others` for two players | Teleports to a player. The other forms are the `/tp` of the game. |
+| `/tphere <player>`                      | `hawn.command.tphere`             | Brings a player.                         |
+| `/tpall`                                | `hawn.command.tpall`              | Brings everybody.                        |
+| `/tppos <x> <y> <z> [yaw pitch] [world] [player]` | `hawn.command.tppos`, and `hawn.command.tppos.others` for another player | Goes to a place. |
+| `/back`                                 | `hawn.command.back`               | Goes back to the place before the last teleport or death. |
+| `/sendall <server>`                     | `hawn.command.sendall`            | Sends every player to another server of the proxy. |
+| `/staffchat [message]` · `/sc`          | `hawn.command.staffchat`          | The chat of the staff.                   |
+| `/helpop <message>`                     | `hawn.command.helpop`             | A message to the staff.                  |
+
 ## Player options
 
 | Command                                    | Permission                               | Description                                      |
@@ -84,6 +113,7 @@ Options (sounds, fireworks, title durations, "also write it in the chat"): `Comm
 | `/speed [0-10]`                            | `hawn.command.optionplayer.speed`        | Toggles or sets your walk speed.                 |
 | `/flyspeed [0-10]` · `/fs`                 | `hawn.command.optionplayer.flyspeed`     | Toggles or sets your fly speed.                  |
 | `/scoreboard [set/keep/list] [scoreboard]` | `hawn.command.scoreboard.toggle` (see [Scoreboards](../features/scoreboards.md#scoreboard)) | Manages your scoreboard. |
+| `/cosmetics [trails/hats/off]`             | `hawn.command.cosmetics`                 | The menu of the [cosmetics](../features/cosmetics.md) (since 1.8.0). |
 | `/help [category] [page]` · `/?`           | `hawn.command.help` + `hawn.command.help.<category>` | [Custom help](../features/custom-commands.md#help). |
 
 ## Gamemode

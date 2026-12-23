@@ -12,6 +12,7 @@ import java.util.function.Consumer;
  * The actions added in 1.4, read by ConfigEventUtils:
  * [delay[ticks]]: line, [chance[percent]]: line, [broadcast]: text, [sound]: SOUND volume pitch, [title[in,stay,out]]: title //n subtitle.
  * Since 1.7.1: [launch] or [launch]: power height, [counter]: seconds [radius].
+ * Since 1.8.0: [cosmetics] and [cosmetics]: hats.
  * Since 1.7.2: [bossbar]: text and [bossbar[colour,style,ticks]]: text, [toast]: text and [toast[icon,frame]]: text.
  */
 public final class Actions {
@@ -75,6 +76,13 @@ public final class Actions {
 		}
 		if (line.startsWith("[counter]: ")) {
 			fr.dianox.hawn.modules.fun.Countdown.action(p, line.substring("[counter]: ".length()));
+			return true;
+		}
+
+		// Since 1.8.0: [cosmetics], or [cosmetics]: trails | hats | off
+		if (line.startsWith("[cosmetics]")) {
+			String rest = line.substring("[cosmetics]".length());
+			fr.dianox.hawn.modules.cosmetics.Cosmetics.action(p, rest.startsWith(":") ? rest.substring(1) : "");
 			return true;
 		}
 

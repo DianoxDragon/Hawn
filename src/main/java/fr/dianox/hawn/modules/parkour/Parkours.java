@@ -185,6 +185,10 @@ public final class Parkours implements Listener {
 	}
 
 	private static void start(Player p, Parkour pk, Location at) {
+		// Since 1.8.0: not in the PvP mode
+		if (fr.dianox.hawn.modules.pvp.PvPMode.in(p)) {
+			return;
+		}
 		if (!pk.permission.isEmpty() && !p.hasPermission(pk.permission)) {
 			return;
 		}

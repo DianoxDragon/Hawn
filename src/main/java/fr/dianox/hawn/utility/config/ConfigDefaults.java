@@ -33,6 +33,7 @@ public final class ConfigDefaults {
         PAGES.put("AutoBroadcast.yml", "features/autobroadcast");
         PAGES.put("Schedules.yml", "features/schedules");
         PAGES.put("Commands/Announcements.yml", "features/announcements");
+        PAGES.put("Commands/Staff-Tools.yml", "features/staff-tools");
         PAGES.put("ServerList.yml", "features/server-list");
         PAGES.put("Player-Option-General.yml", "features/player-options");
         PAGES.put("Scoreboard-General.yml", "features/scoreboards");
@@ -53,6 +54,9 @@ public final class ConfigDefaults {
         PAGES.put("Cosmetics-Fun/Utility/Book-List.yml", "features/custom-join-items");
         PAGES.put("Cosmetics-Fun/Utility/Emojis-List.yml", "features/chat");
         PAGES.put("Cosmetics-Fun/", "features/lobby-fun");
+        PAGES.put("CustomJoinItem/Special-PvPMode.yml", "features/pvp-mode");
+        PAGES.put("Moderation/", "features/moderation");
+        PAGES.put("Cosmetics/", "features/cosmetics");
         PAGES.put("CustomJoinItem/", "features/custom-join-items");
         PAGES.put("Tablist/", "features/tablist");
         PAGES.put("Messages/", "help/translating");

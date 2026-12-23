@@ -83,7 +83,7 @@ Custom-Join-Item:
 | `Skull-Name`   | no       | With a player head material: the owner of the head. `%player%` = the player's own head.                     |
 | `Data-value`   | no       | Legacy data value. Ignored on recent versions: use the full material name (`RED_WOOL`).                     |
 | `Command-List` | no       | [Actions](../basics/actions.md) run on right click.                                                          |
-| `Special-Items`| \*       | Replaces `Material` to give a special item: `Special-HidePlayers`, `Special-LobbyBow`, `Special-FunGun`, `Special-Grappling` (since Hawn 1.5.5), `Special-PearlMount` (since Hawn 1.5.6) or `Special-Book:<book>`. |
+| `Special-Items`| \*       | Replaces `Material` to give a special item: `Special-HidePlayers`, `Special-LobbyBow`, `Special-FunGun`, `Special-Grappling` (since Hawn 1.5.5), `Special-PearlMount` (since Hawn 1.5.6), `Special-PvPMode` (since Hawn 1.8.0) or `Special-Book:<book>`. |
 | `Worlds`       | no       | Since Hawn 1.5. The worlds of this item, instead of the worlds of `General-Option.World` (they don't have to be in that list). With `Change-World`, it is given and removed when the player changes world. Two items of two different worlds can use the same `Slot` (since Hawn 1.5.1, each one runs its own actions). |
 | `Item-Model`   | no       | Since Hawn 1.5, Minecraft 1.21.4+. The model of the item (`namespace:key`), from your resource pack. |
 | `Custom-Model-Data` | no  | Since Hawn 1.5. The custom model data of the item. |
@@ -335,6 +335,10 @@ Give it with a join item of `CustomJoinItem/General.yml`:
 ```
 
 The messages are in `Messages/<language>/Messages.yml`: `Custom-Join-Item.Error.PearlMount.Time` (the delay is not over) and `Custom-Join-Item.Error.PearlMount.Height` (out of the `Height` range, `%arg1%` and `%arg2%` are `Min-Y` and `Max-Y`).
+
+### PvP sword (`Special-PvPMode`)
+
+Since Hawn 1.8.0. Held for 3 seconds, it lets the player fight the others who hold it too. Give it with `Special-Items: Special-PvPMode`, see [PvP mode](pvp-mode.md).
 
 ## They stay with their player
 

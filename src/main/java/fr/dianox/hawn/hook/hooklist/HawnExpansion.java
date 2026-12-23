@@ -82,6 +82,8 @@ public class HawnExpansion extends PlaceholderExpansion {
 	private static boolean needsPlayer(String placeholder) {
 		String name = placeholder.replace("%", "").toLowerCase();
 		return name.startsWith("player") || name.startsWith("hawn_player") || name.equals("target") || name.equals("ping")
-				|| name.startsWith("timedelay");
+				|| name.startsWith("timedelay")
+				// Since 1.8.0
+				|| name.startsWith("cosmetic_") || name.startsWith("pvp_") && !name.equals("pvp_players");
 	}
 }

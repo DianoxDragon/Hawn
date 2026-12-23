@@ -34,12 +34,59 @@ public class PlayerOptionSQLClass {
         // The language chosen in the language menu (since 1.6)
         Lang.syncFromMySQL(uuid);
 
+        // Since 1.8.0: the kills and deaths of the PvP mode, the cosmetics chosen
+        syncInt(uuid, "player_pvp", "Kills");
+        syncInt(uuid, "player_pvp", "Deaths");
+        String cosmetics = SQL.cachedValue("player_cosmetics", "Choices", uuid);
+        if (cosmetics != null) {
+            ConfigPlayerGet.writeString(uuid, "player_cosmetics.Choices", cosmetics);
+        }
+
         // TRUE, FALSE or STAFF (the third state of the player visibility)
         String pv = SQL.cachedValue("player_option_pv", "Activate", uuid);
         if (pv != null) {
             ConfigPlayerGet.writeBoolean(uuid, "player_option_pv.Activate", !pv.equalsIgnoreCase("FALSE"));
             ConfigPlayerGet.writeString(uuid, "player_option_pv.Mode", PlayerVisibility.fromValue(pv).name());
         }
+    }
+
+    /**
+     * Values of a player in their file (table.column) and, with MySQL, in the row of the table (since 1.8.0). With MySQL,
+     * the file gets the values of the row at each join (syncFromMySQL): it can always be the one that is read.
+     * @param columns the columns of the table, after player and player_UUID: "Kills INT, Deaths INT"
+     * @param values  column, value, column, value...
+     */
+    public static void saveRow(Player p, String table, String columns, Object... values) {
+        String uuid = p.getUniqueId().toString();
+        for (int i = 0; i + 1 < values.length; i += 2) {
+            String path = table + "." + values[i];
+            if (values[i + 1] instanceof Integer) {
+                ConfigPlayerGet.writeInt(uuid, path, (Integer) values[i + 1]);
+            } else {
+                ConfigPlayerGet.writeString(uuid, path, String.valueOf(values[i + 1]));
+            }
+        }
+
+        if (Main.getInstance().getSql().useyamllistplayer) {
+            return;
+        }
+        if (!SQL.tableExists(table)) {
+            SQL.createTable(table, "player TEXT, player_UUID TEXT, " + columns);
+        }
+        if (SQL.exists("player_UUID", uuid, table)) {
+            for (int i = 0; i + 1 < values.length; i += 2) {
+                SQL.set(table, String.valueOf(values[i]), String.valueOf(values[i + 1]), "player_UUID", uuid);
+            }
+            SQL.set(table, "player", p.getName(), "player_UUID", uuid);
+            return;
+        }
+        StringBuilder names = new StringBuilder("player, player_UUID");
+        StringBuilder data = new StringBuilder(" '" + SQL.q(p.getName()) + "', '" + SQL.q(uuid) + "'");
+        for (int i = 0; i + 1 < values.length; i += 2) {
+            names.append(", ").append(values[i]);
+            data.append(", '").append(SQL.q(values[i + 1])).append("'");
+        }
+        SQL.insertData(names.toString(), data.append(" ").toString(), table);
     }
 
     // onlyTrue: TRUE is on (the speeds), else anything but FALSE is on (as their Save methods write it)

@@ -290,6 +290,10 @@ public final class Tasks {
 
 	@SuppressWarnings("unchecked")
 	private static CompletableFuture<Boolean> callTeleportAsync(Entity entity, Location to) {
+		// Folia has no teleport event: the place of /back (since 1.8.0)
+		if (FOLIA && entity instanceof Player) {
+			fr.dianox.hawn.modules.staff.StaffTeleports.remember((Player) entity, entity.getLocation());
+		}
 		if (TELEPORT_ASYNC != null) {
 			try {
 				return (CompletableFuture<Boolean>) TELEPORT_ASYNC.invoke(entity, to);

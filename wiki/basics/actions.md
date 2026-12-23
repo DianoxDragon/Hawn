@@ -64,6 +64,13 @@ Respect the syntax exactly: the tag, then **`: `** (colon + one space), then the
 | `[launch]` · `[launch]: <power> <height>` | Since Hawn 1.7.1. Throws the player where they look, with the values of `Commands/Lobby-Fun.yml` or yours (10 at most). See [Launch](../features/lobby-fun.md#launch). |
 | `[counter]: <seconds>` · `[counter]: <seconds> <radius>` | Since Hawn 1.7.1. A countdown for the player, or for the players at `radius` blocks or closer. See [Countdown](../features/lobby-fun.md#countdown). |
 
+### Cosmetics
+
+| Action                          | What it does |
+| ------------------------------- | ------------ |
+| `[cosmetics]` · `[cosmetics]: trails` · `[cosmetics]: hats` | Since Hawn 1.8.0. Opens the menu of the [cosmetics](../features/cosmetics.md), or one category. |
+| `[cosmetics]: off` | Since Hawn 1.8.0. Takes off the trail and the hat of the player. |
+
 ### Menus
 
 | Action           | What it does |

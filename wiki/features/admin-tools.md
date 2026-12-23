@@ -255,7 +255,7 @@ The message is `Update.Notify-Admins.Messages` in `Messages/<language>/General.y
 
 ## Other staff commands
 
-`/checkaccount`, `/invsee`, `/ec`, `/ip`, `/getpos`, `/kickall`, `/clearinv`, `/cleargrounditems`, `/clearmobs`, `/broadcast`, `/warning`... see the full list in [Commands](../reference/commands.md).
+`/checkaccount`, `/invsee`, `/ec`, `/ip`, `/getpos`, `/kickall`, `/clearinv`, `/cleargrounditems`, `/clearmobs`, `/broadcast`, `/warning`, the [moderation](moderation.md) (`/mute`, `/kick`, `/warn`) and the [staff tools](staff-tools.md) (`/tp`, `/back`, `/sendall`, `/staffchat`)... see the full list in [Commands](../reference/commands.md).
 
 Since 1.6.2, `Commands/Server-Tools.yml` adds:
 

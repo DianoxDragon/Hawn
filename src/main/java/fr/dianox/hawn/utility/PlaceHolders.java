@@ -228,6 +228,10 @@ public class PlaceHolders {
 		str = Translations.apply(str, p);
 		// Since 1.7: %parkour_...%
 		str = fr.dianox.hawn.modules.parkour.Parkours.placeholders(str, p);
+		// Since 1.8.0
+		str = fr.dianox.hawn.modules.pvp.PvPMode.placeholders(str, p);
+		str = fr.dianox.hawn.modules.cosmetics.Cosmetics.placeholders(str, p);
+		str = fr.dianox.hawn.modules.moderation.Moderation.placeholders(str, p);
 
 	    if (str.contains("%bungee_total%")) {
 	        if (Main.getInstance().getBungApi().PlayerCountVar.containsKey("ALL")) {
@@ -393,7 +397,7 @@ public class PlaceHolders {
         }
         
         if (str.contains("%player_health%")) {
-            str = str.replace("%player_health%", String.valueOf(p.getHealth()));
+            str = str.replace("%player_health%", String.format(java.util.Locale.ROOT, "%.1f", p.getHealth()));
         }
         
         if (str.contains("%player_health_scale%")) {
@@ -465,6 +469,7 @@ public class PlaceHolders {
         str = Translations.apply(str, null);
         // Since 1.7: %parkour_top_...% (no player)
         str = fr.dianox.hawn.modules.parkour.Parkours.placeholders(str, null);
+        str = fr.dianox.hawn.modules.pvp.PvPMode.placeholders(str, null);
 
         if (str.contains("%bungee_total%")) {
             if (Main.getInstance().getBungApi().PlayerCountVar.containsKey("ALL")) {

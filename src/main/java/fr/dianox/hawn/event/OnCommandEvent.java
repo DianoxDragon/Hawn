@@ -190,7 +190,7 @@ public class OnCommandEvent implements Listener {
         return !CommandEventConfig.getConfig().getBoolean("Block-Commands.Bypass") || !p.hasPermission("hawn.event.bypass.blockcommands");
     }
 
-    private static boolean isBlocked(Player p, String message) {
+    public static boolean isBlocked(Player p, String message) {
         return blockerAppliesTo(p) && matchesBlockList(message);
     }
 

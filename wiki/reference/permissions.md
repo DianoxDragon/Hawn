@@ -30,6 +30,11 @@ hawn.chat.can.mention                  # @mentions
 hawn.sign.interact.<sign>              # action signs
 hawn.command.warp                      # /warp
 hawn.warp.<warp>                       # each warp
+hawn.command.helpop                    # /helpop, to write to the staff
+hawn.command.warnings                  # /warnings, their own warnings
+hawn.command.cosmetics                 # /cosmetics
+hawn.cosmetic.trail.<trail>            # each trail of particles
+hawn.cosmetic.hat.<hat>                # each hat
 ```
 
 ## Administration
@@ -103,6 +108,11 @@ hawn.warp.<warp>                       # each warp
 | `hawn.command.actionbarannouncer`            | `/actionbarannouncer`                            |
 | `hawn.command.bossbarannouncer`              | `/bossbarannouncer` (since 1.7.2)                |
 | `hawn.command.toast`                         | `/toast` (since 1.7.2)                           |
+| `hawn.command.mute` / `.unmute` / `.kick` / `.warn` | `/mute`, `/unmute`, `/kick`, `/warn` (since 1.8.0) |
+| `hawn.command.warnings`                      | `/warnings`: your own warnings (since 1.8.0)     |
+| `hawn.command.warnings.other`                | `/warnings <player>` and their history           |
+| `hawn.command.warnings.remove`               | `/warnings <player> remove` and `clear`          |
+| `hawn.command.cosmetics`                     | `/cosmetics` (since 1.8.0)                       |
 | `hawn.command.clearchat.help`                | `/cc`                                            |
 | `hawn.command.clearchat.normal`              | `/cc c`                                          |
 | `hawn.command.clearchat.anonymous`           | `/cc a`                                          |
@@ -204,6 +214,8 @@ hawn.warp.<warp>                       # each warp
 | `hawn.fun.doublejump.double`        | Double jump (when `Use_Permission: true`)                    |
 | `hawn.fun.jumppads`                 | Jump pads (when `Use_Permission: true`)                      |
 | `hawn.fun.sit`                      | Sit on stairs and slabs with a right click (when `Sit.Stairs-And-Slabs.Use-Permission: true`, since 1.7.1) |
+| `hawn.cosmetic.trail.<name>`        | One trail of the [cosmetics](../features/cosmetics.md) (since 1.8.0) |
+| `hawn.cosmetic.hat.<name>`          | One hat (since 1.8.0)                                        |
 | `hawn.fun.boots.flying`             | Diamond boots while flying                                   |
 | `hawn.sign.color`                   | Colours on signs                                             |
 | `hawn.sign.emoji`                   | Emojis on signs                                              |
@@ -230,6 +242,20 @@ hawn.warp.<warp>                       # each warp
 | `hawn.event.chat.bypass.mutechat`            | Can talk when the chat is muted                     |
 | `hawn.event.chat.bypass.chatdelay`           | No chat delay                                       |
 | `hawn.event.bypass.blockcommands`            | Can use blocked commands                            |
+
+## Moderation
+
+| Permission                 | Description                                                  |
+| -------------------------- | ------------------------------------------------------------ |
+| `hawn.moderation.notify`   | Told of each mute, kick and warning (since 1.8.0)            |
+| `hawn.moderation.exempt`   | Can't be muted, kicked nor warned by another player (since 1.8.0) |
+
+## Staff tools
+
+| Permission                    | Description                                                  |
+| ----------------------------- | ------------------------------------------------------------ |
+| `hawn.helpop.receive`         | Receives the messages of `/helpop` (since 1.8.0)             |
+| `hawn.command.sendall.bypass` | Not sent by `/sendall` (since 1.8.0)                         |
 
 ## Auto broadcast
 

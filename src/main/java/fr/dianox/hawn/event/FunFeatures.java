@@ -293,6 +293,11 @@ public class FunFeatures implements Listener {
 				return false;
 			}
 
+			// Since 1.8.0: nor in the PvP mode
+			if (fr.dianox.hawn.modules.pvp.PvPMode.grounded(p)) {
+				return false;
+			}
+
 			if (!ConfigFDoubleJump.getConfig().getBoolean("DoubleJump.Enable")) {
 				return false;
 			}

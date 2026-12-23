@@ -35,6 +35,8 @@ plugins/Hawn/
 ├── Events/                     Join, chat, protections, void TP, world events...
 ├── Cosmetics-Fun/              Join fireworks, jump pads, double jump
 │   └── Utility/                Lists: fireworks, books, emojis, signs
+├── Moderation/                 Moderation.yml: /mute, /kick, /warn (since 1.8.0)
+├── Cosmetics/                  Trails and hats of /cosmetics (since 1.8.0)
 ├── CustomJoinItem/             Items given on join and the special items
 ├── Menus/                      One file per menu (since 1.5): servers.yml, the server selector
 ├── Holograms/                  One file per hologram (since 1.6)
@@ -80,7 +82,7 @@ One file per command. Every file has at least:
 DISABLE_THE_COMMAND_COMPLETELY: false   # true = the command doesn't exist at all (restart needed)
 ```
 
-Some files have more options: `Spawn.yml` (teleport delay, custom spawn), `Warp-SetWarp.yml` (delay), `Help.yml` (the whole `/help`), `Hawn.yml` (maintenance and emergency mode), `Gamemode.yml` (quick gamemode, build mode), `ClearChat.yml`, `TitleAnnouncer.yml`... They are described on the page of each feature and in [Commands](../reference/commands.md). `Server-Tools.yml` (since 1.6.2) holds six commands, each with its own `Enable`, `Disable-Message` and `DISABLE_THE_COMMAND_COMPLETELY`: `/lag`, `/maxplayers`, `/setmotd`, `/colors`, `/itemframe`, `/editsign`. `Lobby-Fun.yml` (since 1.7.1) does the same for `/launch`, `/counter`, `/sit` and `/glow`, with their options (the power of a launch, the radius of a countdown, sitting on stairs). `Announcements.yml` (since 1.7.2) holds `/bossbarannouncer` and `/toast`, and the look of the actions `[bossbar]` and `[toast]`.
+Some files have more options: `Spawn.yml` (teleport delay, custom spawn), `Warp-SetWarp.yml` (delay), `Help.yml` (the whole `/help`), `Hawn.yml` (maintenance and emergency mode), `Gamemode.yml` (quick gamemode, build mode), `ClearChat.yml`, `TitleAnnouncer.yml`... They are described on the page of each feature and in [Commands](../reference/commands.md). `Server-Tools.yml` (since 1.6.2) holds six commands, each with its own `Enable`, `Disable-Message` and `DISABLE_THE_COMMAND_COMPLETELY`: `/lag`, `/maxplayers`, `/setmotd`, `/colors`, `/itemframe`, `/editsign`. `Lobby-Fun.yml` (since 1.7.1) does the same for `/launch`, `/counter`, `/sit` and `/glow`, with their options (the power of a launch, the radius of a countdown, sitting on stairs). `Announcements.yml` (since 1.7.2) holds `/bossbarannouncer` and `/toast`, and the look of the actions `[bossbar]` and `[toast]`. `Staff-Tools.yml` (since 1.8.0) holds the eight [staff tools](../features/staff-tools.md): `/tp`, `/tphere`, `/tpall`, `/tppos`, `/back`, `/sendall`, `/staffchat` and `/helpop`.
 
 ## Events/
 
@@ -112,6 +114,17 @@ Some files have more options: `Spawn.yml` (teleport delay, custom spawn), `Warp-
 
 See [Join and quit](../features/join-and-quit.md), [Lobby fun](../features/lobby-fun.md), [Chat](../features/chat.md) and [Custom join items](../features/custom-join-items.md).
 
+## Moderation/ and Cosmetics/
+
+Since Hawn 1.8.0. Each folder is a module that one option turns off.
+
+| File                        | Content                                                       |
+| --------------------------- | ------------------------------------------------------------- |
+| `Moderation/Moderation.yml` | `Moderation.Enable`, and the options of `/mute`, `/unmute`, `/kick`, `/warn` and `/warnings`. See [Moderation](../features/moderation.md). |
+| `Cosmetics/Cosmetics.yml`   | `Cosmetics.Enable`, the worlds without cosmetics, the menu and the command. See [Cosmetics](../features/cosmetics.md). |
+| `Cosmetics/Trails.yml`      | The trails of particles.                                      |
+| `Cosmetics/Hats.yml`        | The hats.                                                     |
+
 ## CustomJoinItem/
 
 | File                      | Content                                                   |
@@ -122,6 +135,7 @@ See [Join and quit](../features/join-and-quit.md), [Lobby fun](../features/lobby
 | `Special-FunGun.yml`      | The fun gun.                                              |
 | `Special-Grappling.yml`   | The grappling hook (since 1.5.5).                         |
 | `Special-PearlMount.yml`  | The pearl mount (since 1.5.6).                            |
+| `Special-PvPMode.yml`     | The sword of the [PvP mode](../features/pvp-mode.md) (since 1.8.0). |
 
 See [Custom join items](../features/custom-join-items.md).
 
@@ -156,6 +170,7 @@ Written by Hawn, you don't need to edit it.
 * `YamlPlayer/<uuid>.yml`: player data (name, join dates, options, last position, IP if `Save-IP` is on...) when MySQL is not used. See [Player data and MySQL](../features/database.md).
 * `join-order.txt`: the order of arrival of the players, for [`%player_join_number%`](../reference/placeholders.md#order-of-arrival) (without MySQL).
 * `Parkour-Records.yml`: the best time of each player on each [parkour](../features/parkour.md#records) (since 1.7, without MySQL).
+* `Moderation/<uuid>.yml`: the mutes, kicks and warnings of each player (since 1.8.0, without MySQL).
 * `Setup.lock`: created when the [welcome setup](welcome-setup.md) is finished. Delete it to run the setup again.
 
 ## Applying your changes

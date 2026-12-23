@@ -63,9 +63,11 @@ Schedules:
     tournament:                # everybody goes to another server of the network
       Time: ['21:00']
       Days: [FRIDAY]
-      Actions:
-      - '[bungee]: tournament'
+      Commands:
+      - sendall tournament
 ```
+
+`/sendall` is one of the [staff tools](staff-tools.md#sendall), since Hawn 1.8.0. Before, use the action `[bungee]: tournament`.
 
 ## The command
 

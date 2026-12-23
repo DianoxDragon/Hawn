@@ -77,7 +77,7 @@ public class OnQuit implements Listener {
 					} else {
 						SQL.insertData("player, player_UUID, World, X, Y, Z, YAW, PITCH",
 								" '" + SQL.q(name) + "', '" + SQL.q(id) + "', '" + world.replace("'", "''") + "', '" + SQL.q(x) + "', '" + SQL.q(y) + "', '" + SQL.q(z) + "', '" + SQL.q(yaw) + "', '" + SQL.q(pitch) + "' ",
-								"player_last_position");
+								"player_last_position", true);
 					}
 				});
 			} else {

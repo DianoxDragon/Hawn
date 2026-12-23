@@ -28,7 +28,9 @@ public final class HawnMenu implements InventoryHolder {
 		SETUP_MODULES, SETUP_CONFIRM,
 		WORLD_LIST, WORLD_CREATE, WORLD_DELETE, WORLD_SETTINGS, WORLD_TIME, WORLD_WEATHER, WORLD_DIFFICULTY,
 		// The menus of the Menus/ folder (since 1.5)
-		MENU;
+		MENU,
+		// Since 1.8.0: /cosmetics
+		COSMETICS;
 
 		public boolean isWorldManager() {
 			return name().startsWith("WORLD_");
@@ -62,6 +64,15 @@ public final class HawnMenu implements InventoryHolder {
 		holder.page = page;
 		holder.inventory = Bukkit.createInventory(holder, size, title);
 		return holder.inventory;
+	}
+
+	/**
+	 * A menu with what it needs while it is open (since 1.8.0).
+	 */
+	public static Inventory create(int size, String title, Type type, int page, Object data) {
+		Inventory inventory = create(size, title, type, page);
+		((HawnMenu) inventory.getHolder()).data = data;
+		return inventory;
 	}
 
 	/**

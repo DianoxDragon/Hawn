@@ -17,6 +17,10 @@ public final class JoinItemTag {
 	public static final String HIDEPLAYERS = "special-hideplayers";
 	public static final String GRAPPLING = "special-grappling";
 	public static final String PEARLMOUNT = "special-pearlmount";
+	// Since 1.8.0: the sword and the armour of the PvP mode, the hat of the cosmetics
+	public static final String PVPMODE = "special-pvpmode";
+	public static final String PVPARMOR = "special-pvpmode-armor";
+	public static final String HAT = "cosmetic-hat";
 
 	private static NamespacedKey key;
 

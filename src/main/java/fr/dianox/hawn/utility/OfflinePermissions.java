@@ -31,8 +31,26 @@ public final class OfflinePermissions {
 		return Bukkit.getOfflinePlayer(uuid).isOp();
 	}
 
+	/**
+	 * The same for a player who is not connecting: LuckPerms reads their data first. Never on the main thread (since 1.8.0).
+	 */
+	public static boolean load(UUID uuid, String permission) {
+		if (Bukkit.getPluginManager().isPluginEnabled("LuckPerms")) {
+			try {
+				LuckPerms.load(uuid);
+			} catch (Throwable ignored) {
+				// Too slow, or not ready: the operators
+			}
+		}
+		return has(uuid, permission);
+	}
+
 	// Its own class: the LuckPerms classes are only loaded when LuckPerms is there
 	private static final class LuckPerms {
+		static void load(UUID uuid) throws Exception {
+			LuckPermsProvider.get().getUserManager().loadUser(uuid).get(5, java.util.concurrent.TimeUnit.SECONDS);
+		}
+
 		static Boolean check(UUID uuid, String permission) {
 			User user = LuckPermsProvider.get().getUserManager().getUser(uuid);
 			if (user == null) {

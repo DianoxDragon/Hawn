@@ -145,6 +145,10 @@ public final class StartupReport {
 		parts.add(count(keys(CustomCommandConfig.getConfig().getConfigurationSection("commands")), "custom command"));
 		parts.add(count(ChatEmojisLoad.emojislist.size(), "emoji"));
 		parts.add(count(fr.dianox.hawn.modules.menus.Menus.all().size(), "menu"));
+		// Since 1.8.0
+		parts.add("moderation " + (fr.dianox.hawn.modules.moderation.Moderation.enabled() ? "on" : "off"));
+		parts.add(!fr.dianox.hawn.modules.cosmetics.Cosmetics.enabled() ? "cosmetics off" : count(fr.dianox.hawn.modules.cosmetics.Cosmetics.count(), "cosmetic"));
+		if (fr.dianox.hawn.modules.pvp.PvPMode.enabled()) parts.add("PvP mode");
 		parts.add(!Ranks.enabled() ? "ranks off" : count(Ranks.count(), "rank") + (Ranks.tablist() ? "" : " (tab list: " + Ranks.tabPlugin() + ")"));
 		return parts;
 	}
@@ -184,6 +188,12 @@ public final class StartupReport {
 		// The default world, written in place of the old one in the files when it changes
 		if (!DefaultWorld.exists(DefaultWorld.get())) {
 			warnings.add("The default world '" + DefaultWorld.get() + "' doesn't exist (general.yml, Plugin.Default-World): choose another one in the world manager (/hw, right click on a world)");
+		}
+
+		// Since 1.8.0: a warning that should end and never does
+		String expire = fr.dianox.hawn.utility.config.configs.ModerationConfig.getConfig().getString("Warn.Expire-After", "").trim();
+		if (!expire.isEmpty() && fr.dianox.hawn.modules.moderation.Durations.parse(expire) < 0) {
+			warnings.add("Warn.Expire-After: '" + expire + "' is not a duration, like 30d (Moderation/Moderation.yml): the warnings don't expire");
 		}
 
 		// Fly and double jump

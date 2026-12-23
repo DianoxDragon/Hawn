@@ -285,8 +285,8 @@ Custom-Join-Item.General-Option.Use_Permission_Per_Item = true: each item needs 
 Custom-Join-Item.General-Option.Use_In_Creative_Mode_In_Any_Case = true: the items stay locked and usable in creative too
 Custom-Join-Item.General-Option.Inventory-Click = true: clicking the item in the inventory also runs its actions
 Custom-Join-Item.General-Option.Block-Drop = In the worlds of the join items: ALL (no item can be dropped), JOIN-ITEMS (only the join items) or NONE (Items.Drop.Disable in Events/PlayerEvents.yml blocks the drops too)
-Custom-Join-Item.Items.Inventory.Items.Player-LobbyBow.Special-Items = The special item: Special-LobbyBow, Special-HidePlayers, Special-FunGun, Special-Grappling or Special-PearlMount
-Custom-Join-Item.Items.Inventory.Items.Player-Visibility.Special-Items = The special item: Special-LobbyBow, Special-HidePlayers, Special-FunGun, Special-Grappling or Special-PearlMount
+Custom-Join-Item.Items.Inventory.Items.Player-LobbyBow.Special-Items = The special item: Special-LobbyBow, Special-HidePlayers, Special-FunGun, Special-Grappling, Special-PearlMount or Special-PvPMode
+Custom-Join-Item.Items.Inventory.Items.Player-Visibility.Special-Items = The special item: Special-LobbyBow, Special-HidePlayers, Special-FunGun, Special-Grappling, Special-PearlMount or Special-PvPMode
 PV.Option.Inventory-Click.Show-Messages = true: a message says if the players are now hidden or shown
 Block-Commands.Message-Enable = true: the player who types a blocked command gets a message
 Block-Commands.List = The blocked commands (without the /)
@@ -368,3 +368,57 @@ Schedules.List.evening-event.Time = One or several times, 00:00 to 23:59. "*:30"
 Schedules.List.evening-event.Days = ALL, WEEKDAYS, WEEKEND, or MONDAY, TUESDAY...
 Schedules.List.evening-event.Actions = Run for each online player: messages and actions ([bossbar], [toast], [title], [sound], [bungee]...)
 Schedules.List.evening-event.Commands = Run once by the console, even when nobody is online (without the /)
+
+[Commands/Staff-Tools.yml]
+Tp.Enable = Only "/tp player" and "/tp player player" typed by the staff. The rest (coordinates, @a, the console, the command blocks) is the /tp of the game. false: always the one of the game
+Teleport.Tell-The-Player = true: a player teleported by the staff is told by whom
+Back.After-A-Death = true: /back also goes back to where the player died
+SendAll.Per-Second = How many players are sent each second. 0: all at once
+HelpOp.Delay-Seconds = The time between two /helpop of a player
+HelpOp.Sound = The sound for the staff who receive it (wiki page Values). Empty: no sound
+Network.Enable = With MySQL: the staff chat and /helpop also reach the staff of the other servers on the same database
+Network.Server-Name = The name of this server, shown on the other ones. Empty: its port
+Network.Interval-Seconds = The time between two readings of the database
+
+[Moderation/Moderation.yml]
+Moderation.Enable = false: the module is off at once, and after a restart /kick is the one of the server again. The bans are left to the plugins made for them
+Moderation.Notify-Staff = The players with hawn.moderation.notify are told of each mute, kick and warning
+Mute.Broadcast = true: everybody is told, not only the staff
+Mute.Blocked-Commands = The commands a muted player can't use (their aliases are to be added too)
+Kick.Broadcast = true: everybody is told, not only the staff
+Warn.Broadcast = true: everybody is told, not only the staff
+Warn.Expire-After = A warning no longer counts after this time, like 30d. Empty: it counts until it is removed
+Warn.Actions.Enable = true: the commands of List are run by the console when a player reaches a number of warnings
+Warn.Actions.List = A number of warnings, and the commands (without the /). %player% is the player, %warnings% the number
+
+[Cosmetics/Cosmetics.yml]
+Cosmetics.Enable = false: every cosmetic is off, and after a restart /cosmetics too
+Cosmetics.Disabled-Worlds = No trail and no hat in these worlds. The choice of the player is kept
+Cosmetics.Menu.Show-Locked = true: the cosmetics the player has no permission for are in the menu, as locked
+
+[Cosmetics/Trails.yml]
+Trails.Interval = In ticks, the time between two puffs of a trail (20 = 1 second)
+Trails.Only-When-Moving = false: the particles also come when the player doesn't move
+Trails.List = Each trail: its name in the menu, its icon (Material), its particle. The permission is hawn.cosmetic.trail.<name of the trail>
+Trails.List.flame.Particle = A particle of the Particle list (wiki page Values). One that this version of Minecraft doesn't have is left out of the menu
+Trails.List.flame.Amount = How many particles at each puff
+Trails.List.flame.Speed = How fast the particles go
+Trails.List.flame.Offset = How far from the feet the particles can be, in blocks
+Trails.List.redstone.Color = For the DUST particle: red,green,blue, or RAINBOW
+
+[Cosmetics/Hats.yml]
+Hats.List = Each hat: its name in the menu and its Material: a block, head:<player, %player% or texture>, or nexo:<id>. Item-Model, Custom-Model-Data and Glow work too. The permission is hawn.cosmetic.hat.<name of the hat>
+
+[CustomJoinItem/Special-PvPMode.yml]
+PvPMode.Enable = The sword also needs a join item with Special-Items: Special-PvPMode (CustomJoinItem/General.yml)
+PvPMode.Option.Hold-Seconds = How long the sword is held before the PvP starts
+PvPMode.Option.Leave-Seconds = How long the sword is put away before the PvP ends
+PvPMode.Option.Combat-Seconds = After a hit, the player stays in the PvP at least this long, even with the sword put away
+PvPMode.Option.Quit-In-Combat-Is-A-Death = true: who leaves the server during a fight gets a death, and the other one a kill
+PvPMode.Option.Open-World-PvP = true: the PvP of the world is turned on when needed. Hawn still blocks it between the players who don't hold the sword
+PvPMode.Option.Over-Other-Plugins = true: the hits go through the protections of the other plugins (WorldGuard...) between two players in the PvP mode
+PvPMode.Option.No-Fly = true: no fly and no double jump during the PvP, they come back after it
+PvPMode.Option.Back-To-Spawn = true: who loses a fight goes back to the spawn of Hawn (or of the world). false: they stay where they are. There is no death screen and nothing is dropped
+PvPMode.Item.Enchantments = Like SHARPNESS:2
+PvPMode.Armor.Enable = false: the players fight with what they wear
+PvPMode.Armor.Helmet.Material = NONE: no helmet

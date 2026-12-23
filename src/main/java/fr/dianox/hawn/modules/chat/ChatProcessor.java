@@ -88,7 +88,11 @@ public final class ChatProcessor {
 			return true;
 		}
 		// The new text of an option of the admin panel (since 1.5.2)
-		return GuiSystem.captureChat(p, text) || fr.dianox.hawn.utility.gui.ValueEditor.captureChat(p, text);
+		return GuiSystem.captureChat(p, text) || fr.dianox.hawn.utility.gui.ValueEditor.captureChat(p, text)
+				// Since 1.8.0: /mute
+				|| fr.dianox.hawn.modules.moderation.Moderation.blockChat(p)
+				// and /staffchat
+				|| fr.dianox.hawn.modules.staff.StaffChat.capture(p, text);
 	}
 
 	/**

@@ -38,6 +38,14 @@ Yes. Since Hawn 1.6.1, the commands that EssentialsX (or another plugin) also de
 
 <details>
 
+<summary>Can Hawn ban players?</summary>
+
+No. Since Hawn 1.8, the [moderation](../features/moderation.md) mutes, kicks and warns. The bans are left to the plugins made for them, and `Warn.Actions` can run their command after a number of warnings.
+
+</details>
+
+<details>
+
 <summary>Can I use Hawn on a server that is not a lobby?</summary>
 
 Yes. Every feature can be turned off and limited to some worlds, so Hawn can manage the lobby world of a survival or minigame server. See [Per-world options](../basics/per-world-options.md).

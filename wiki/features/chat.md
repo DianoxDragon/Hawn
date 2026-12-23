@@ -6,7 +6,7 @@ description: >-
 
 # Chat
 
-Most chat options are in `Events/Chat.yml`. The chat commands have their own files in `Commands/`.
+Most chat options are in `Events/Chat.yml`. The chat commands have their own files in `Commands/`. To mute one player, see [Moderation](moderation.md); for a chat between the members of the staff, see [Staff tools](staff-tools.md#staff-chat).
 
 ## Chat format
 

@@ -196,7 +196,7 @@ public class ConfigEventUtils {
 		"[gamemode-spectator]", "[customcommand-player]: ", "[ping]", "[spawn]: ", "[warp]: ", "[bungee]: ", "[effect[", "[effectclear]: ",
 		"[effectclearall]", "[send-title]: ", "[send-title[", "[send-actionbar]: ", "[send-actionbar[", "[broadcast]: ", "[sound]: ",
 		"[sounds]: ", "[title]: ", "[title[", "[delay[", "[chance[", "[menu]: ", "[close]", "[refresh]", "[back]", "[language]: ",
-		"[launch]", "[counter]: ", "[bossbar]: ", "[bossbar[", "[toast]: ", "[toast["
+		"[launch]", "[counter]: ", "[bossbar]: ", "[bossbar[", "[toast]: ", "[toast[", "[cosmetics]"
 	};
 
 	/**

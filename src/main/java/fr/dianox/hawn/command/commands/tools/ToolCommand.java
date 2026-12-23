@@ -1,10 +1,8 @@
 package fr.dianox.hawn.command.commands.tools;
 
 import fr.dianox.hawn.command.commands.tab.Tab;
-import fr.dianox.hawn.utility.ConfigEventUtils;
 import fr.dianox.hawn.utility.MessageUtils;
 import fr.dianox.hawn.utility.config.configs.commands.ServerToolsCommandConfig;
-import fr.dianox.hawn.utility.config.configs.messages.ConfigMMsg;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.defaults.BukkitCommand;
 import org.bukkit.entity.Player;
@@ -44,7 +42,7 @@ abstract class ToolCommand extends BukkitCommand {
 			return true;
 		}
 
-		if (!config.get().getBoolean(section + ".Enable", true)) {
+		if (!moduleOn() || !config.get().getBoolean(section + ".Enable", true)) {
 			if (config.get().getBoolean(section + ".Disable-Message", true)) {
 				say(sender, "Error.Command-Disable");
 			}
@@ -61,6 +59,13 @@ abstract class ToolCommand extends BukkitCommand {
 	}
 
 	abstract void run(CommandSender sender, String[] args);
+
+	/**
+	 * false: the module of this command is off, like a command with Enable: false (since 1.8.0).
+	 */
+	boolean moduleOn() {
+		return true;
+	}
 
 	/**
 	 * A command typed wrongly (no argument, a word in place of a number...): its usage, nothing in the console.
@@ -85,21 +90,6 @@ abstract class ToolCommand extends BukkitCommand {
 	 * can't run actions.
 	 */
 	static void say(CommandSender to, String key, String... replacements) {
-		if (!ConfigMMsg.getConfig().getBoolean(key + ".Enable", true)) {
-			return;
-		}
-
-		java.util.List<String> lines = to instanceof Player ? ConfigMMsg.getConfig((Player) to).getStringList(key + ".Messages")
-				: ConfigMMsg.getConfig().getStringList(key + ".Messages");
-		for (String line : lines) {
-			for (int i = 0; i + 1 < replacements.length; i += 2) {
-				line = line.replace(replacements[i], ConfigEventUtils.noAction(replacements[i + 1]));
-			}
-			if (to instanceof Player) {
-				ConfigEventUtils.ExecuteEvent((Player) to, line, "", "", false);
-			} else {
-				MessageUtils.ConsoleMessages(line);
-			}
-		}
+		MessageUtils.say(to, key, replacements);
 	}
 }

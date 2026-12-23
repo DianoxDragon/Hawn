@@ -120,6 +120,24 @@ public class ConfigPlayerGet {
 		return write(file, link, asList);
 	}
 
+	/**
+	 * An item, with its name, its enchantments... (since 1.8.0).
+	 */
+	public static YamlConfiguration writeItem(String file, String link, org.bukkit.inventory.ItemStack item) {
+		return write(file, link, item);
+	}
+
+	public static void remove(String file, String link) {
+		write(file, link, null);
+	}
+
+	/**
+	 * The file written now (still outside the main thread), without waiting for the next save: what must survive a crash.
+	 */
+	public static void saveNow(String file) {
+		save(file);
+	}
+
 	private static YamlConfiguration write(String file, String link, Object value) {
 		YamlConfiguration cfg = getFile(file);
 		cfg.set(link, value);

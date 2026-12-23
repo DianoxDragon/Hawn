@@ -93,6 +93,11 @@ public class BasicFeatures implements Listener {
 
     @EventHandler
     public void EntityDamageEvent(EntityDamageEvent e) {
+        // Since 1.8.0: two players in the PvP mode hurt each other, whatever Anti-Damage says
+        if (fr.dianox.hawn.modules.pvp.PvPMode.isFight(e)) {
+            return;
+        }
+
         path_wg = "Anti-Damage.";
 
         if (ProtectionPlayerConfig.getConfig().getBoolean("Anti-Damage.Enable")) {
@@ -334,6 +339,10 @@ public class BasicFeatures implements Listener {
 
     @EventHandler
     public void onEntityDamage(EntityDamageByEntityEvent e) {
+        if (fr.dianox.hawn.modules.pvp.PvPMode.isFight(e)) {
+            return;
+        }
+
 
         if (e.getEntity() instanceof ArmorStand) {
             String player = String.valueOf(e.getDamager());

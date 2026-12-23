@@ -314,12 +314,19 @@ public class CommandAliasesConfig {
         // and since 1.7.1, the ones of Commands/Lobby-Fun.yml. Since 1.7.2, Commands/Announcements.yml
         String[][] tools = {{"Lag", "lag"}, {"MaxPlayers", "maxplayers"}, {"SetMotd", "setmotd"}, {"Colors", "colors"}, {"ItemFrame", "itemframe"}, {"EditSign", "editsign"},
                 {"Launch", "launch"}, {"Counter", "counter"}, {"Sit", "sit"}, {"Glow", "glow"},
-                {"BossBarAnnouncer", "bossbarannouncer"}, {"Toast", "toast"}};
+                {"BossBarAnnouncer", "bossbarannouncer"}, {"Toast", "toast"},
+                // Since 1.8.0
+                {"Mute", "mute"}, {"Unmute", "unmute"}, {"Kick", "kick"}, {"Warn", "warn"}, {"Warnings", "warnings"}, {"Cosmetics", "cosmetics"},
+                {"TpHere", "tphere"}, {"TpAll", "tpall"}, {"TpPos", "tppos"}, {"Back", "back"}, {"SendAll", "sendall"}, {"HelpOp", "helpop"}};
         for (String[] tool : tools) {
             Config.set(tool[0] + ".Enable", false);
             Config.set(tool[0] + ".Cannot-Be-changed.Main-Command-Is", tool[1]);
             Config.set(tool[0] + ".Aliases", Collections.emptyList());
         }
+        // On by default: nobody types /staffchat
+        Config.set("StaffChat.Enable", true);
+        Config.set("StaffChat.Cannot-Be-changed.Main-Command-Is", "staffchat");
+        Config.set("StaffChat.Aliases", Collections.singletonList("sc"));
 
         Config = ConfigDefaults.apply(file, loaded, Config);
     }

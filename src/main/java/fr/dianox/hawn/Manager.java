@@ -90,6 +90,12 @@ public class Manager {
 		pm.registerEvents(new SignSystem(), pl);
 		pm.registerEvents(new VoidTPEvent(), pl);
 		pm.registerEvents(new DisableOffHand(), pl);
+		// Since 1.8.0
+		pm.registerEvents(new fr.dianox.hawn.modules.moderation.Moderation(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.staff.StaffTeleports(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.staff.StaffChat(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.pvp.PvPMode(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.cosmetics.Cosmetics(), pl);
 		MountListener.register(pl);
 	}
 

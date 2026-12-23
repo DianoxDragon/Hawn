@@ -119,6 +119,10 @@ public class CommandManager {
 			cm.register("warning", new WarningCommand("warning"));
 			if (CommandAliasesConfig.getConfig().getBoolean("Warning.Enable")) {
 				for (String s : CommandAliasesConfig.getConfig().getStringList("Warning.Aliases")) {
+					// Since 1.8.0: /warn warns one player when the moderation is on, it is no longer /warning
+					if (s.equalsIgnoreCase("warn") && moderation("Warn")) {
+						continue;
+					}
 					cm.register(s, new WarningCommand(s));
 				}
 			}
@@ -743,6 +747,38 @@ public class CommandManager {
 		org.bukkit.configuration.file.YamlConfiguration announcements = fr.dianox.hawn.utility.config.configs.commands.AnnouncementsCommandConfig.getConfig();
 		registerTool(cm, announcements, "BossBarAnnouncer", "bossbarannouncer", fr.dianox.hawn.command.commands.tools.BossBarAnnouncerCommand::new);
 		registerTool(cm, announcements, "Toast", "toast", fr.dianox.hawn.command.commands.tools.ToastCommand::new);
+
+		// >> The moderation (since 1.8.0): with the module off, /kick is the one of the server again
+		if (moderation(null)) {
+			org.bukkit.configuration.file.YamlConfiguration moderation = fr.dianox.hawn.utility.config.configs.ModerationConfig.getConfig();
+			registerTool(cm, moderation, "Mute", "mute", fr.dianox.hawn.command.commands.tools.MuteCommand::new);
+			registerTool(cm, moderation, "Unmute", "unmute", fr.dianox.hawn.command.commands.tools.UnmuteCommand::new);
+			registerTool(cm, moderation, "Kick", "kick", fr.dianox.hawn.command.commands.tools.KickCommand::new);
+			registerTool(cm, moderation, "Warn", "warn", fr.dianox.hawn.command.commands.tools.WarnCommand::new);
+			registerTool(cm, moderation, "Warnings", "warnings", fr.dianox.hawn.command.commands.tools.WarningsCommand::new);
+		}
+
+		// >> The tools of the staff, Commands/Staff-Tools.yml (since 1.8.0). /tp stays the one of the game, see StaffTeleports
+		org.bukkit.configuration.file.YamlConfiguration staff = fr.dianox.hawn.utility.config.configs.StaffToolsConfig.getConfig();
+		registerTool(cm, staff, "TpHere", "tphere", fr.dianox.hawn.command.commands.tools.TpHereCommand::new);
+		registerTool(cm, staff, "TpAll", "tpall", fr.dianox.hawn.command.commands.tools.TpAllCommand::new);
+		registerTool(cm, staff, "TpPos", "tppos", fr.dianox.hawn.command.commands.tools.TpPosCommand::new);
+		registerTool(cm, staff, "Back", "back", fr.dianox.hawn.command.commands.tools.BackCommand::new);
+		registerTool(cm, staff, "SendAll", "sendall", fr.dianox.hawn.command.commands.tools.SendAllCommand::new);
+		registerTool(cm, staff, "StaffChat", "staffchat", fr.dianox.hawn.command.commands.tools.StaffChatCommand::new);
+		registerTool(cm, staff, "HelpOp", "helpop", fr.dianox.hawn.command.commands.tools.HelpOpCommand::new);
+
+		// >> The cosmetics (since 1.8.0)
+		org.bukkit.configuration.file.YamlConfiguration cosmetics = fr.dianox.hawn.utility.config.configs.CosmeticsConfig.getConfig();
+		if (cosmetics.getBoolean("Cosmetics.Enable") && !cosmetics.getBoolean("Cosmetics.Command.DISABLE_THE_COMMAND_COMPLETELY")) {
+			registerTool(cm, cosmetics, "Cosmetics", "cosmetics", fr.dianox.hawn.command.commands.tools.CosmeticsCommand::new);
+		}
+	}
+
+	// The moderation module is on (with this command, when a section is given)
+	private static boolean moderation(String section) {
+		org.bukkit.configuration.file.YamlConfiguration c = fr.dianox.hawn.utility.config.configs.ModerationConfig.getConfig();
+		return c.getBoolean("Moderation.Enable") && (section == null || c.getBoolean(section + ".Enable") && !c.getBoolean(section + ".DISABLE_THE_COMMAND_COMPLETELY"));
 	}
 
 	// A command of Server-Tools.yml and its aliases of command-aliases.yml (the section has the same name in both)

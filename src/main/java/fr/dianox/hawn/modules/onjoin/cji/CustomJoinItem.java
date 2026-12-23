@@ -206,6 +206,7 @@ public class CustomJoinItem {
 		if (JoinItemTag.LOBBYBOW.equals(id)) return "Special-LobbyBow";
 		if (JoinItemTag.GRAPPLING.equals(id)) return "Special-Grappling";
 		if (JoinItemTag.PEARLMOUNT.equals(id)) return "Special-PearlMount";
+		if (JoinItemTag.PVPMODE.equals(id)) return "Special-PvPMode";
 		return null;
 	}
 
@@ -356,6 +357,9 @@ public class CustomJoinItem {
 			return;
 		} else if (material.contains("Special-PearlMount")) {
 			SpecialItePearlMount.PlayerGivePearlMount(p, slot);
+			return;
+		} else if (material.contains(fr.dianox.hawn.modules.pvp.PvPMode.SPECIAL)) {
+			fr.dianox.hawn.modules.pvp.PvPMode.giveSword(p, slot);
 			return;
 		} else if (material.contains("Special-Book")) {
 			

@@ -168,6 +168,27 @@ public class MessageUtils {
     // Just for some messages
 
     // >> No permissions
+    /**
+     * A message of Messages.yml (its Enable and its Messages) in the language of who receives it, with "%name%", "value"
+     * pairs. The values typed by a player can't run actions.
+     */
+    public static void say(CommandSender to, String key, String... replacements) {
+        if (!ConfigMMsg.getConfig().getBoolean(key + ".Enable", true)) {
+            return;
+        }
+
+        for (String line : ConfigMMsg.getConfig(to).getStringList(key + ".Messages")) {
+            for (int i = 0; i + 1 < replacements.length; i += 2) {
+                line = line.replace(replacements[i], ConfigEventUtils.noAction(replacements[i + 1]));
+            }
+            if (to instanceof Player) {
+                ConfigEventUtils.ExecuteEvent((Player) to, line, "", "", false);
+            } else {
+                ConsoleMessages(line);
+            }
+        }
+    }
+
     public static void MessageNoPermission(Player player, String p) {
         if (ConfigMMsg.getConfig().getBoolean("Error.No-Permissions.Enable")) {
             for (String msg: ConfigMMsg.getConfig(player).getStringList("Error.No-Permissions.Messages")) {

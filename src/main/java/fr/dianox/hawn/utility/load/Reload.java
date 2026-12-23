@@ -98,6 +98,11 @@ public class Reload {
 		fr.dianox.hawn.utility.config.configs.commands.ServerToolsCommandConfig.reloadConfig();
 		fr.dianox.hawn.utility.config.configs.commands.LobbyFunCommandConfig.reloadConfig();
 		fr.dianox.hawn.utility.config.configs.commands.AnnouncementsCommandConfig.reloadConfig();
+		// Since 1.8.0
+		fr.dianox.hawn.utility.config.configs.StaffToolsConfig.load();
+		fr.dianox.hawn.utility.config.configs.ModerationConfig.load();
+		fr.dianox.hawn.utility.config.configs.CosmeticsConfig.load();
+		fr.dianox.hawn.utility.config.configs.customjoinitem.SpecialCjiPvPMode.load();
 		EnderChestCommandConfig.reloadConfig();
 		InvSeeCommandConfig.reloadConfig();
 		RepairCommandConfig.reloadConfig();
@@ -198,6 +203,11 @@ public class Reload {
 		fr.dianox.hawn.modules.ranks.Ranks.load();
 		fr.dianox.hawn.utility.Translations.load();
 		fr.dianox.hawn.modules.menus.Menus.load();
+		// Since 1.8.0: after the files, the join items and the translations
+		fr.dianox.hawn.modules.moderation.Moderation.load();
+		fr.dianox.hawn.modules.staff.StaffNetwork.load();
+		fr.dianox.hawn.modules.pvp.PvPMode.load();
+		fr.dianox.hawn.modules.cosmetics.Cosmetics.load();
 		fr.dianox.hawn.modules.holograms.Holograms.load();
 		fr.dianox.hawn.modules.portals.Portals.load();
 		fr.dianox.hawn.modules.parkour.Parkours.load();

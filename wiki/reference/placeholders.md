@@ -24,7 +24,7 @@ Test a placeholder in game with `/hawn parse me <placeholder>`, for example `/ha
 | `%player_world%`                  | Current world                                |
 | `%player_x%`, `%player_y%`, `%player_z%` | Position                              |
 | `%player_biome%`                  | Current biome                                |
-| `%player_health%`                 | Health                                       |
+| `%player_health%`                 | Health, with one decimal: `14.5` (since 1.8.0) |
 | `%player_max_health%`, `%player_max_health_rounded%` | Maximum health            |
 | `%player_health_scale%`           | Health scale                                 |
 | `%player_food_level%`             | Food level (0–20)                            |
@@ -92,6 +92,22 @@ Test a placeholder in game with `/hawn parse me <placeholder>`, for example `/ha
 | `%parkour_time%`         | The time of their run (since 1.7)                       |
 | `%parkour_best_<name>%`  | Their best time on a parkour, `-` if never finished (since 1.7) |
 | `%parkour_top_<name>_<n>_name%` · `_time%` | The player at rank `n` of a parkour and their time, for a hologram of the best times (since 1.7) |
+
+## Moderation, PvP and cosmetics
+
+Since Hawn 1.8.0.
+
+| Placeholder              | Value                                                   |
+| ------------------------ | ------------------------------------------------------- |
+| `%player_muted%`         | `true` when the player is [muted](../features/moderation.md), or `false` |
+| `%player_mute_left%`     | What is left of their mute, empty when they can talk    |
+| `%player_warnings%`      | Their number of warnings                                |
+| `%pvp_kills%` · `%pvp_deaths%` | Their kills and deaths in the [PvP mode](../features/pvp-mode.md) |
+| `%pvp_ratio%`            | Kills for one death                                     |
+| `%pvp_streak%`           | Kills in a row                                          |
+| `%pvp_mode_state%`       | `on` or `off`                                           |
+| `%pvp_players%`          | How many players are in the PvP mode                    |
+| `%cosmetic_trail%` · `%cosmetic_hat%` | The [cosmetics](../features/cosmetics.md) they wear, empty without one |
 
 {% hint style="info" %}
 The vanished players are not counted by `%online%`, `%online_<world>%`, `%player_world_online%` and `%staff_online%`: the number would give them away. A world that doesn't exist leaves `%online_<world>%` as it is written.

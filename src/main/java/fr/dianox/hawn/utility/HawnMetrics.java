@@ -52,6 +52,10 @@ public final class HawnMetrics {
 		add(modules, "Fun gun", joinItems && special("Special-FunGun") && on(SpecialCjiFunGun.getConfig(), "FunGun.Enable"));
 		add(modules, "Grappling hook", joinItems && special("Special-Grappling") && on(SpecialCjiGrappling.getConfig(), "Grappling.Enable"));
 		add(modules, "Pearl mount", joinItems && special("Special-PearlMount") && on(SpecialCjiPearlMount.getConfig(), "PearlMount.Enable"));
+		// Since 1.8.0
+		add(modules, "PvP mode", joinItems && fr.dianox.hawn.modules.pvp.PvPMode.enabled());
+		add(modules, "Moderation", fr.dianox.hawn.modules.moderation.Moderation.enabled());
+		add(modules, "Cosmetics", fr.dianox.hawn.modules.cosmetics.Cosmetics.enabled());
 
 		add(modules, "Scoreboard", on(ScoreboardMainConfig.getConfig(), "Scoreboard.Enable"));
 		add(modules, "Tab list", on(TablistConfig.getConfig(), "Tablist.enable"));

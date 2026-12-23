@@ -6,7 +6,7 @@ description: >-
 
 # Enabling, disabling and aliasing commands
 
-Hawn comes with around 60 commands. You decide which ones exist on your server.
+Hawn comes with around 80 commands. You decide which ones exist on your server.
 
 ## Disable a command
 
@@ -27,7 +27,7 @@ You have two ways to disable it:
 | `DISABLE_THE_COMMAND_COMPLETELY: true`  | Hawn does not register the command at all. Useful when another plugin provides the same command (`/fly`, `/spawn`, `/list`, `/help`...).      | **Restart**    |
 
 {% hint style="info" %}
-Some files contain several commands, each with its own options: `Spawn.yml` (`/spawn`, `/setspawn`, `/delspawn`, `/spawnlist`), `Warp-SetWarp.yml` (the five warp commands), `Gamemode.yml` (`/gamemode`, `/gms`, `/gmc`, `/gma`, `/gmsp`), `Weather-Time.yml` (`/sun`, `/rain`, `/thunder`, `/day`, `/night`).
+Some files contain several commands, each with its own options: `Spawn.yml` (`/spawn`, `/setspawn`, `/delspawn`, `/spawnlist`), `Warp-SetWarp.yml` (the five warp commands), `Gamemode.yml` (`/gamemode`, `/gms`, `/gmc`, `/gma`, `/gmsp`), `Weather-Time.yml` (`/sun`, `/rain`, `/thunder`, `/day`, `/night`), `Staff-Tools.yml` (the eight [staff tools](../features/staff-tools.md), since 1.8.0).
 {% endhint %}
 
 `/hawn`, `/adminpanel` (and its aliases) can't be disabled. `/hw` can be removed with `Commands/World.yml` → `DISABLE_THE_COMMAND_COMPLETELY`.
@@ -103,7 +103,7 @@ Aliases enabled by default:
 | `/broadcast`           | `/bc`                      |
 | `/titleannouncer`      | `/ta`, `/titlea`, `/btcast` |
 | `/actionbarannouncer`  | `/bacast`, `/aba`          |
-| `/warning`             | `/warn`                    |
+| `/warning`             | `/warn` (only when the [moderation](../features/moderation.md) is off, since 1.8.0) |
 | `/gamemode`            | `/gm`                      |
 | `/vanish`              | `/v`                       |
 | `/help`                | `/?`                       |
@@ -117,6 +117,7 @@ Aliases enabled by default:
 | `/checkaccount`        | `/checka`                  |
 | `/cleargrounditems`    | `/cleargi`                 |
 | `/clearmobs`           | `/clearm`                  |
+| `/staffchat`           | `/sc` (since 1.8.0)        |
 
 The other commands have aliasing disabled (`Enable: false`) with an empty list: fill the list and set `Enable: true` to add some.
 

@@ -7,7 +7,7 @@ description: Send players to other servers and show the player count of your net
 Hawn talks to your proxy with the standard `BungeeCord` plugin channel. Nothing has to be installed on the proxy.
 
 * **BungeeCord / Waterfall**: works out of the box.
-* **Velocity**: keep `bungee-plugin-message-channel = true` in `velocity.toml` (the default). Checked with Velocity 4.3 since Hawn 1.5.4.
+* **Velocity**: keep `bungee-plugin-message-channel = true` in `velocity.toml` (the default). Checked with Velocity 4.3 since Hawn 1.5.4, and 4.4 with Hawn 1.8.0.
 
 ## Send a player to another server
 
@@ -24,6 +24,10 @@ CompassSurvival:
 ```
 
 It works in custom commands, join items, signs, join actions...
+
+## Send everybody to another server
+
+Since Hawn 1.8.0, `/sendall <server>` sends every player of the lobby, a few at a time. See [Staff tools](../features/staff-tools.md#sendall).
 
 ## The server selector
 

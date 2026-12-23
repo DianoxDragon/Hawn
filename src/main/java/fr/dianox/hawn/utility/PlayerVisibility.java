@@ -85,6 +85,11 @@ public class PlayerVisibility {
 			return false;
 		}
 
+		// Since 1.8.0: the players of the PvP mode always see each other
+		if (fr.dianox.hawn.modules.pvp.PvPMode.in(viewer) && fr.dianox.hawn.modules.pvp.PvPMode.in(target)) {
+			return true;
+		}
+
 		switch (mode(viewer)) {
 			case NONE:
 				return false;
@@ -129,6 +134,15 @@ public class PlayerVisibility {
 
 		for (Player target : Bukkit.getOnlinePlayers()) {
 			apply(viewer, target);
+		}
+	}
+
+	/**
+	 * The players a viewer hides, shown or hidden again: the PvP mode changed (since 1.8.0).
+	 */
+	public static void refresh(Player viewer) {
+		if (hides(viewer)) {
+			setMode(viewer, mode(viewer));
 		}
 	}
 
