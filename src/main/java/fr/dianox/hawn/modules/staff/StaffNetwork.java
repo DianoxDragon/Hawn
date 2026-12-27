@@ -59,7 +59,10 @@ public final class StaffNetwork {
 				&& !Main.getInstance().getSql().useyamllistplayer;
 	}
 
-	private static String serverName() {
+	/**
+	 * The name of this server for the other ones: Network.Server-Name, or its port.
+	 */
+	public static String serverName() {
 		String name = StaffToolsConfig.getConfig().getString("Network.Server-Name", "").trim();
 		return name.isEmpty() ? ":" + Bukkit.getPort() : name;
 	}

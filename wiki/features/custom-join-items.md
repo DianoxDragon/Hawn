@@ -147,7 +147,7 @@ Then give it as a join item with `Special-Items: Special-Book:<book>`:
 ```yaml
         RulesBook:
           Special-Items: Special-Book:Rules
-          Slot: 4
+          Slot: 2
 ```
 
 ## Special items

@@ -1,5 +1,5 @@
 ---
-description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 1.3, from 1.3 to 1.4, within 1.4 (1.4.1 to 1.4.9), from 1.4 to 1.5, within 1.5 (1.5.1 to 1.5.7), from 1.5 to 1.6, within 1.6 (1.6.1, 1.6.2), from 1.6 to 1.7, within 1.7 (1.7.1, 1.7.2), and from 1.7 to 1.8.
+description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 1.3, from 1.3 to 1.4, within 1.4 (1.4.1 to 1.4.9), from 1.4 to 1.5, within 1.5 (1.5.1 to 1.5.7), from 1.5 to 1.6, within 1.6 (1.6.1, 1.6.2), from 1.6 to 1.7, within 1.7 (1.7.1, 1.7.2), from 1.7 to 1.8, and within 1.8 (1.8.1).
 ---
 
 # Updating from an older version
@@ -12,6 +12,17 @@ description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 
 4. Start the server.
 
 Your configuration files are kept: Hawn creates the files that don't exist yet and, since 1.3, adds the options missing from your files (the console lists them). Your values are never changed.
+
+## Within 1.8 (1.8.1)
+
+1.8.1 keeps your files and adds the new options. Check these points:
+
+* **`/msg`, `/tell`, `/w` and the new `/r` are the ones of Hawn**, open to everybody like before. A command that another plugin also has (EssentialsX...) is left to it. To keep the ones of the game, set `Msg.DISABLE_THE_COMMAND_COMPLETELY: true` and `Reply.DISABLE_THE_COMMAND_COMPLETELY: true` in the new file `Commands/Player-Tools.yml`, and restart. See [Private messages](../features/player-tools.md#private-messages).
+* **The players are AFK after 10 minutes without doing anything**: they are told so, and nothing else happens. `Afk.Auto.Enable: false` turns it off, `Afk.Long` sends them away from the lobby. See [AFK](../features/player-tools.md#afk).
+* **The other [player tools](../features/player-tools.md)** need their permissions: `hawn.command.afk`, `.playtime`, `.seen`, `.ptime`, `.pweather`.
+* **Outfits, auras and arrival effects** are new in the [cosmetics](../features/cosmetics.md), one permission for each: `hawn.cosmetic.outfit.<name>`, `hawn.cosmetic.aura.<name>`, `hawn.cosmetic.arrival.<name>`.
+* **A new menu, `Menus/sky.yml`**, for the time and the weather of a player: `/option time` opens it. See [The menu of the sky](../features/player-tools.md#the-menu-of-the-sky).
+* **Your join items and your menus don't change**: the shortcuts to the cosmetics (an item in the hotbar, a button in the profile) are only in the new installations. [Copy them](../features/cosmetics.md#shortcuts) to have them too.
 
 ## From 1.7 to 1.8
 

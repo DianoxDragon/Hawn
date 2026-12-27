@@ -1,10 +1,10 @@
 package fr.dianox.hawn.modules.cosmetics;
 
+import com.cryptomorin.xseries.XSound;
 import fr.dianox.hawn.modules.cosmetics.Cosmetic.Category;
 import fr.dianox.hawn.modules.menus.MenuItems;
 import fr.dianox.hawn.modules.pvp.PvPMode;
 import fr.dianox.hawn.utility.ConfigPlayerGet;
-import fr.dianox.hawn.utility.JoinItemTag;
 import fr.dianox.hawn.utility.MessageUtils;
 import fr.dianox.hawn.utility.ParticleUtils;
 import fr.dianox.hawn.utility.PlayerOptionSQLClass;
@@ -14,25 +14,15 @@ import fr.dianox.hawn.utility.config.configs.CosmeticsConfig;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.Action;
-import org.bukkit.event.entity.PlayerDeathEvent;
-import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryDragEvent;
-import org.bukkit.event.player.PlayerDropItemEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -45,33 +35,24 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The cosmetics of the lobby (since 1.8.0): a particle trail and a hat, chosen in /cosmetics. Only the Bukkit API: the
- * trail is sent to the players who see the one who wears it, so the player hider and the vanish hide it too.
+ * The cosmetics of the lobby (since 1.8.0): a particle trail and a hat, and since 1.8.1 an outfit, an aura and an arrival,
+ * chosen in /cosmetics. Only the Bukkit API: the particles are sent to the players who see the one who has them, so the
+ * player hider and the vanish hide them too. What is worn is in {@link Worn}.
  */
 public final class Cosmetics implements Listener {
 
 	private static final String TABLE = "player_cosmetics";
 	private static final double RANGE = 32 * 32;
 
-	// A hat on a head
-	private static final class Worn {
-		final String id;
-		// The join item that was there, null without one
-		final ItemStack under;
-		// The skin of a head is found in the background: looked at again a few times
-		int looks = 5;
-
-		Worn(String id, ItemStack under) {
-			this.id = id;
-			this.under = under;
-		}
-	}
-
 	private static volatile Map<Category, Map<String, Cosmetic>> all = Collections.emptyMap();
-	private static final Map<UUID, Worn> worn = new ConcurrentHashMap<>();
 	private static final Map<UUID, Location> lastPlace = new ConcurrentHashMap<>();
 	private static Task trails;
-	private static Task hats;
+	private static Task armour;
+	private static Task rainbow;
+	private static Task auras;
+	private static volatile int step;
+	// The last arrival of each player, for Arrivals.Cooldown-Seconds
+	private static final Map<UUID, Long> arrived = new ConcurrentHashMap<>();
 
 	/* ------------------------------------------------------------------ start and stop */
 
@@ -83,42 +64,52 @@ public final class Cosmetics implements Listener {
 	 * At startup and /hawn reload.
 	 */
 	public static void load() {
-		Tasks.cancel(trails);
-		Tasks.cancel(hats);
-		trails = null;
-		hats = null;
+		cancel();
 
 		Map<Category, Map<String, Cosmetic>> loaded = new LinkedHashMap<>();
 		if (enabled()) {
-			loaded.put(Category.TRAIL, read(Category.TRAIL, CosmeticsConfig.getTrails()));
-			loaded.put(Category.HAT, read(Category.HAT, CosmeticsConfig.getHats()));
+			for (Category category : Category.values()) loaded.put(category, read(category, CosmeticsConfig.get(category.plural)));
 		}
 		all = loaded;
 
 		if (!of(Category.TRAIL).isEmpty()) {
-			long interval = Math.max(1, CosmeticsConfig.getTrails().getLong("Trails.Interval", 2));
-			trails = Tasks.timer(Cosmetics::trails, 20L, interval);
+			trails = Tasks.timer(Cosmetics::trails, 20L, ticks("Trails", "Trails.Interval", 2));
 		}
-		if (!of(Category.HAT).isEmpty()) {
-			// A hat lost (/clear, a death, another plugin) comes back by itself
-			hats = Tasks.timer(() -> Tasks.forEachPlayer(Cosmetics::update), 40L, 40L);
+		if (!of(Category.AURA).isEmpty()) {
+			auras = Tasks.timer(Cosmetics::auras, 20L, ticks("Auras", "Auras.Interval", 3));
 		}
-		// The hats removed or changed by the reload
+		if (!of(Category.HAT).isEmpty() || !of(Category.OUTFIT).isEmpty()) {
+			// A piece lost (/clear, a death, another plugin) comes back by itself
+			armour = Tasks.timer(() -> Tasks.forEachPlayer(Cosmetics::update), 40L, 40L);
+		}
+		for (Cosmetic c : of(Category.OUTFIT).values()) {
+			if (!c.rainbow() || rainbow != null) continue;
+			rainbow = Tasks.timer(() -> Tasks.forEachPlayer(Worn::rainbow), 40L, ticks("Outfits", "Outfits.Rainbow-Interval", 4));
+		}
+		// The pieces removed or changed by the reload
 		Tasks.forEachPlayer(p -> {
-			takeOff(p);
+			Worn.takeOff(p);
 			update(p);
 		});
 	}
 
+	private static long ticks(String file, String path, int normal) {
+		return Math.max(1, CosmeticsConfig.get(file).getLong(path, normal));
+	}
+
+	private static void cancel() {
+		for (Task task : new Task[] {trails, armour, rainbow, auras}) Tasks.cancel(task);
+		trails = armour = rainbow = auras = null;
+	}
+
 	/**
-	 * Server stop: the hats don't stay in the inventories (nor in the ones saved by another plugin).
+	 * Server stop: the pieces don't stay in the inventories (nor in the ones saved by another plugin).
 	 */
 	public static void stop() {
-		Tasks.cancel(trails);
-		Tasks.cancel(hats);
+		cancel();
 		all = Collections.emptyMap();
 		for (Player p : Bukkit.getOnlinePlayers()) {
-			if (Tasks.owns(p)) takeOff(p);
+			if (Tasks.owns(p)) Worn.takeOff(p);
 		}
 	}
 
@@ -131,12 +122,18 @@ public final class Cosmetics implements Listener {
 			if (c == null || !c.getBoolean("Enable", true)) continue;
 			String id = key.toLowerCase(Locale.ROOT);
 			ParticleUtils.Effect effect = null;
-			if (category == Category.TRAIL) {
-				effect = ParticleUtils.effect(c, "Cosmetics/Trails.yml Trails.List." + key);
+			if (category == Category.TRAIL || category == Category.AURA || category == Category.ARRIVAL && c.isSet("Particle")) {
+				effect = ParticleUtils.effect(c, "Cosmetics/" + category.plural + ".yml " + category.plural + ".List." + key);
 				// A particle this version doesn't have: not in the menu
 				if (effect == null) continue;
 			}
-			found.put(id, new Cosmetic(category, id, c, effect));
+			Cosmetic cosmetic = new Cosmetic(category, id, c, effect);
+			ConfigurationSection second = c.getConfigurationSection("Second");
+			if (category == Category.AURA && second != null) {
+				ParticleUtils.Effect e = ParticleUtils.effect(second, "Cosmetics/Auras.yml Auras.List." + key + ".Second");
+				if (e != null) cosmetic.second = new Cosmetic(category, id, second, e);
+			}
+			found.put(id, cosmetic);
 		}
 		return found;
 	}
@@ -146,7 +143,9 @@ public final class Cosmetics implements Listener {
 	}
 
 	public static int count() {
-		return of(Category.TRAIL).size() + of(Category.HAT).size();
+		int count = 0;
+		for (Map<String, Cosmetic> list : all.values()) count += list.size();
+		return count;
 	}
 
 	/* ------------------------------------------------------------------ the choice: "trail=flame;hat=tnt" */
@@ -200,8 +199,13 @@ public final class Cosmetics implements Listener {
 		if (off) return;
 		if (!here(p)) {
 			MessageUtils.say(p, "Cosmetics.Not-Here");
-		} else if (c.category == Category.HAT && !worn.containsKey(p.getUniqueId())) {
+		} else if (c.category == Category.HAT && !Worn.wears(p, c)) {
 			MessageUtils.say(p, "Cosmetics.Helmet");
+		} else if (c.category == Category.OUTFIT && !Worn.wears(p, c)) {
+			MessageUtils.say(p, "Cosmetics.Armour");
+		} else if (c.category == Category.ARRIVAL) {
+			// Seen once now: the next time will be at the next join
+			arrive(p, c, Collections.singletonList(p));
 		}
 	}
 
@@ -216,7 +220,7 @@ public final class Cosmetics implements Listener {
 	}
 
 	/**
-	 * The trails and the hats are off in Disabled-Worlds, in the PvP mode and for the spectators.
+	 * The cosmetics are off in Disabled-Worlds, in the PvP mode and for the spectators.
 	 */
 	private static boolean here(Player p) {
 		return enabled() && p.getGameMode() != GameMode.SPECTATOR && !PvPMode.in(p)
@@ -227,22 +231,29 @@ public final class Cosmetics implements Listener {
 
 	public static void action(Player p, String what) {
 		if (!enabled()) return;
-		switch (what.trim().toLowerCase(Locale.ROOT)) {
-			case "hats":
-				CosmeticMenu.open(p, Category.HAT, 0);
-				break;
-			case "off":
-				allOff(p);
-				break;
-			default:
-				CosmeticMenu.open(p, of(Category.TRAIL).isEmpty() ? Category.HAT : Category.TRAIL, 0);
+		String word = what.trim();
+		if (word.equalsIgnoreCase("off")) {
+			allOff(p);
+			return;
 		}
+		Category category = Category.of(word);
+		if (category == null || of(category).isEmpty()) {
+			category = Category.TRAIL;
+			// The first category that has something
+			for (Category c : Category.values()) {
+				if (!of(c).isEmpty()) {
+					category = c;
+					break;
+				}
+			}
+		}
+		CosmeticMenu.open(p, category, 0);
 	}
 
 	/* ------------------------------------------------------------------ the trails */
 
 	private static void trails() {
-		boolean moving = CosmeticsConfig.getTrails().getBoolean("Trails.Only-When-Moving");
+		boolean moving = CosmeticsConfig.get("Trails").getBoolean("Trails.Only-When-Moving");
 		Collection<? extends Player> online = Bukkit.getOnlinePlayers();
 		Tasks.forEachPlayer(p -> {
 			Cosmetic trail = current(p, Category.TRAIL);
@@ -257,123 +268,108 @@ public final class Cosmetics implements Listener {
 			Location feet = at.clone().add(0, 0.2, 0);
 			Object data = trail.effect.data();
 			for (Player viewer : online) {
-				if (viewer != p && (viewer.getWorld() != at.getWorld() || !viewer.canSee(p) || viewer.getLocation().distanceSquared(at) > RANGE)) continue;
-				trail.effect.show(viewer, feet, data);
+				if (sees(viewer, p, at)) trail.effect.show(viewer, feet, data);
 			}
 		});
 	}
 
-	/* ------------------------------------------------------------------ the hats */
+	private static boolean sees(Player viewer, Player p, Location at) {
+		return viewer == p || viewer.getWorld() == at.getWorld() && viewer.canSee(p) && viewer.getLocation().distanceSquared(at) <= RANGE;
+	}
+
+	/* ------------------------------------------------------------------ the auras (since 1.8.1) */
+
+	private static void auras() {
+		int now = ++step;
+		boolean self = CosmeticsConfig.get("Auras").getBoolean("Auras.Show-To-Self");
+		Collection<? extends Player> online = Bukkit.getOnlinePlayers();
+		Tasks.forEachPlayer(p -> {
+			Cosmetic aura = current(p, Category.AURA);
+			if (aura == null || p.isDead() || !here(p)) return;
+			Location at = p.getLocation();
+			List<Player> viewers = new ArrayList<>();
+			for (Player viewer : online) {
+				if ((viewer != p || self) && sees(viewer, p, at)) viewers.add(viewer);
+			}
+			draw(aura, at, now, viewers);
+			if (aura.second != null) draw(aura.second, at, now, viewers);
+		});
+	}
+
+	private static void draw(Cosmetic c, Location at, int step, Collection<Player> viewers) {
+		if (viewers.isEmpty()) return;
+		Object data = c.effect.data();
+		c.shape.at(step, c.radius, point -> {
+			Location where = at.clone().add(point[0], point[1], point[2]);
+			for (Player viewer : viewers) c.effect.show(viewer, where, data);
+		});
+	}
+
+	/* ------------------------------------------------------------------ the arrivals (since 1.8.1) */
+
+	private static void arrive(Player p) {
+		Cosmetic c = current(p, Category.ARRIVAL);
+		if (c == null || !here(p)) return;
+		long now = System.currentTimeMillis();
+		long wait = CosmeticsConfig.get("Arrivals").getLong("Arrivals.Cooldown-Seconds", 30) * 1000L;
+		arrived.values().removeIf(at -> now - at > wait);
+		// Leaving and coming back again and again is not a firework show
+		if (arrived.putIfAbsent(p.getUniqueId(), now) != null) return;
+
+		List<Player> viewers = new ArrayList<>();
+		for (Player viewer : Bukkit.getOnlinePlayers()) {
+			if (sees(viewer, p, p.getLocation())) viewers.add(viewer);
+		}
+		arrive(p, c, viewers);
+	}
+
+	private static void arrive(Player p, Cosmetic c, List<Player> around) {
+		List<Player> viewers = new ArrayList<>(around);
+		Location at = p.getLocation();
+		if (!c.sound.isEmpty()) XSound.of(c.sound).map(XSound::parseSound).ifPresent(sound -> {
+			for (Player viewer : viewers) viewer.playSound(at, sound, c.volume, 1F);
+		});
+		if (c.effect == null) return;
+		draw(c, at, 0, viewers);
+		// A shape that goes on for a while, around the player
+		for (int tick = 1; tick < c.duration; tick++) {
+			int s = tick;
+			Tasks.later(p, () -> {
+				if (!p.isOnline()) return;
+				viewers.removeIf(v -> !v.isOnline() || v.getWorld() != p.getWorld());
+				draw(c, p.getLocation(), s, viewers);
+			}, tick);
+		}
+	}
+
+	/* ------------------------------------------------------------------ the hats and the outfits */
 
 	/**
-	 * The hat of the player put on, changed or taken off. On the thread of the player.
+	 * What the player wears put on, changed or taken off. On the thread of the player.
 	 */
 	public static void update(Player p) {
-		Worn now = worn.get(p.getUniqueId());
-		if (now == null && of(Category.HAT).isEmpty() || p.isDead()) return;
-
-		Cosmetic hat = here(p) ? current(p, Category.HAT) : null;
-		if (hat == null) {
-			if (now != null) takeOff(p);
-			return;
-		}
-
-		PlayerInventory inventory = p.getInventory();
-		ItemStack helmet = inventory.getHelmet();
-		boolean hatOn = JoinItemTag.is(helmet, JoinItemTag.HAT);
-		if (hatOn && now != null && now.id.equals(hat.id)) {
-			if (now.looks > 0 && hat.material.toLowerCase(Locale.ROOT).startsWith("head:")) {
-				now.looks--;
-				ItemStack again = item(p, hat);
-				if (!again.isSimilar(helmet)) inventory.setHelmet(again);
-			}
-			return;
-		}
-		// A real helmet stays: only an empty head or the helmet of a join item
-		if (!hatOn && helmet != null && helmet.getType() != Material.AIR && !JoinItemTag.isAny(helmet)) {
-			worn.remove(p.getUniqueId());
-			return;
-		}
-		worn.put(p.getUniqueId(), new Worn(hat.id, hatOn ? now == null ? null : now.under : helmet));
-		inventory.setHelmet(item(p, hat));
+		boolean here = here(p);
+		Worn.update(p, here ? current(p, Category.HAT) : null, here ? current(p, Category.OUTFIT) : null);
 	}
 
-	private static void takeOff(Player p) {
-		Worn now = worn.remove(p.getUniqueId());
-		if (JoinItemTag.is(p.getInventory().getHelmet(), JoinItemTag.HAT)) {
-			p.getInventory().setHelmet(now == null ? null : now.under);
-		}
-	}
-
-	private static ItemStack item(Player p, Cosmetic hat) {
-		ItemStack item = MenuItems.base(p, hat.material, 1, hat.path);
-		ItemMeta meta = item.getItemMeta();
-		if (meta != null) {
-			meta.setDisplayName(name(p, hat));
-			List<String> lore = new ArrayList<>();
-			for (String line : hat.lore) lore.add(MenuItems.text(p, line));
-			meta.setLore(lore.isEmpty() ? null : lore);
-			MenuItems.looks(meta, hat.itemModel, hat.customModelData, hat.glow, hat.path);
-			item.setItemMeta(meta);
-		}
-		JoinItemTag.tag(item, JoinItemTag.HAT);
-		return item;
-	}
-
-	private static boolean isHat(ItemStack item) {
-		return JoinItemTag.is(item, JoinItemTag.HAT);
-	}
-
-	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-	public void onClick(InventoryClickEvent e) {
-		boolean moved = isHat(e.getCurrentItem()) || isHat(e.getCursor());
-		if (!moved && e.getClick() == ClickType.NUMBER_KEY && e.getHotbarButton() >= 0) {
-			moved = isHat(e.getWhoClicked().getInventory().getItem(e.getHotbarButton()));
-		}
-		if (moved) e.setCancelled(true);
-	}
-
-	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-	public void onDrag(InventoryDragEvent e) {
-		if (isHat(e.getOldCursor())) e.setCancelled(true);
-	}
-
-	@EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-	public void onDrop(PlayerDropItemEvent e) {
-		if (isHat(e.getItemDrop().getItemStack())) e.setCancelled(true);
-	}
-
-	// A helmet put on with a right click (1.19.4+: it takes the place of the one worn): the hat goes first
-	@EventHandler(priority = EventPriority.LOWEST)
-	public void onEquip(PlayerInteractEvent e) {
-		if (e.getAction() != Action.RIGHT_CLICK_AIR && e.getAction() != Action.RIGHT_CLICK_BLOCK || e.getItem() == null) return;
-		if (worn.containsKey(e.getPlayer().getUniqueId()) && e.getItem().getType().name().endsWith("_HELMET")) {
-			takeOff(e.getPlayer());
-		}
-	}
-
-	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onDeath(PlayerDeathEvent e) {
-		if (!e.getKeepInventory()) {
-			e.getDrops().removeIf(Cosmetics::isHat);
-			worn.remove(e.getEntity().getUniqueId());
-		}
-	}
-
-	// A hat kept in the inventory by a crash of the server
+	// A piece kept in the inventory by a crash of the server
 	@EventHandler(priority = EventPriority.LOWEST)
 	public void onJoin(PlayerJoinEvent e) {
 		Player p = e.getPlayer();
-		if (isHat(p.getInventory().getHelmet())) p.getInventory().setHelmet(null);
+		Worn.takeOff(p);
 		// After the join items and the options of the player
 		Tasks.later(p, () -> {
 			if (p.isOnline()) update(p);
 		}, 10L);
+		// Once the player is where they arrive, and the others see them
+		Tasks.later(p, () -> {
+			if (p.isOnline()) arrive(p);
+		}, Math.max(1, CosmeticsConfig.get("Arrivals").getLong("Arrivals.Delay", 20)));
 	}
 
 	@EventHandler(priority = EventPriority.LOWEST)
 	public void onQuit(PlayerQuitEvent e) {
-		takeOff(e.getPlayer());
+		Worn.takeOff(e.getPlayer());
 		lastPlace.remove(e.getPlayer().getUniqueId());
 	}
 
@@ -386,7 +382,7 @@ public final class Cosmetics implements Listener {
 	/* ------------------------------------------------------------------ placeholders */
 
 	/**
-	 * %cosmetic_trail% and %cosmetic_hat%: the name of the cosmetic, empty without one.
+	 * %cosmetic_trail%, %cosmetic_hat%, %cosmetic_outfit%, %cosmetic_aura% and %cosmetic_arrival%: the name of the cosmetic, empty without one.
 	 */
 	public static String placeholders(String str, Player p) {
 		if (!str.contains("%cosmetic_") || p == null) return str;

@@ -84,6 +84,8 @@ public final class ChatProcessor {
 	 * @return true when the message must be cancelled
 	 */
 	public static boolean intercept(Player p, String text) {
+		// Since 1.8.1: who writes is not away
+		fr.dianox.hawn.modules.players.Afk.active(p);
 		if (UrgentMode.blockChat(p)) {
 			return true;
 		}
@@ -114,7 +116,8 @@ public final class ChatProcessor {
 
 		// Chat per group of worlds: only the players of the same group
 		for (Player viewer : recipients) {
-			if (s.sameChat(viewer)) {
+			// Since 1.8.1: not the ones who ignore this player
+			if (s.sameChat(viewer) && !fr.dianox.hawn.modules.players.PrivateMessages.hidesChat(viewer, p)) {
 				r.recipients.add(viewer);
 			}
 		}
@@ -135,6 +138,18 @@ public final class ChatProcessor {
 			original = antiSwear(p, s, typed, original, r);
 		}
 
+		original = typed(p, s, typed, original, r);
+		r.message = original;
+
+		if (s.bool("Chat-Mention.Enable") && p.hasPermission("hawn.chat.can.mention") && original.contains("@")) {
+			mentions(p, s, r);
+		}
+
+		return r;
+	}
+
+	// The colours and the emojis typed by the player
+	private static String typed(Player p, ChatSettings s, String typed, String original, Result r) {
 		if (s.bool("Chat-Color-Player.Enable")) {
 			String before = original;
 			original = colours(p, s, original);
@@ -161,13 +176,23 @@ public final class ChatProcessor {
 			}
 		}
 
-		r.message = original;
+		return original;
+	}
 
-		if (s.bool("Chat-Mention.Enable") && p.hasPermission("hawn.chat.can.mention") && original.contains("@")) {
-			mentions(p, s, r);
+	/**
+	 * A private message (since 1.8.1): the anti-advertising, the anti-swear, the colours and the emojis of the chat, not its
+	 * mute nor its delay.
+	 * @return the message with its colours, null when it is blocked (the player was told)
+	 */
+	public static String privateMessage(Player p, String text) {
+		ChatSettings s = ChatSettings.of(p);
+		if (advertising(p, s, text)) return null;
+
+		String message = text;
+		if (s.bool("Anti-Swear.Enable") && (!s.bool("Anti-Swear.Bypass") || !p.hasPermission("hawn.bypass.antiswear"))) {
+			message = antiSwear(p, s, text, text, new Result());
 		}
-
-		return r;
+		return typed(p, s, text, message, new Result());
 	}
 
 	/* ------------------------------------------------------------------ mute and delay */

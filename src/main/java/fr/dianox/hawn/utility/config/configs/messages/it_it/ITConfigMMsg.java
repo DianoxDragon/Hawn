@@ -465,6 +465,8 @@ public class ITConfigMMsg {
         		" &8>> &7/option jumpboost - &eAttiva o disattiva il salto potenziato",
         		" &8>> &7/option autobc - &eMostra o nasconde gli annunci automatici",
         		" &8>> &7/option pv - &eMostra o nasconde i giocatori",
+        		" &8>> &7/option time - &eScegli l'orario che vedi",
+        		" &8>> &7/option weather - &eScegli il meteo che vedi",
         		"",
         		"&8\\\\&7&m---------------&r&8// &3[&bPlayerOption&3] &8\\\\&7&m---------------&r&8//"}));
 
@@ -795,6 +797,64 @@ public class ITConfigMMsg {
         Config.set("Moderation.Words.Mute", "silenzio");
         Config.set("Moderation.Words.Kick", "espulsione");
         Config.set("Moderation.Words.Warning", "avvertimento");
+        // Since 1.8.1: the tools of the players
+        Config.set("Player-Tools.Afk.On.Enable", true);
+        Config.set("Player-Tools.Afk.On.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Ora sei &eAFK"}));
+        Config.set("Player-Tools.Afk.Off.Enable", true);
+        Config.set("Player-Tools.Afk.Off.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Non sei più &eAFK"}));
+        Config.set("Player-Tools.Afk.Long.Enable", true);
+        Config.set("Player-Tools.Afk.Long.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Sei AFK da molto tempo"}));
+        Config.set("Player-Tools.Afk.Announce-On.Enable", true);
+        Config.set("Player-Tools.Afk.Announce-On.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%name% &7è AFK"}));
+        Config.set("Player-Tools.Afk.Announce-Off.Enable", true);
+        Config.set("Player-Tools.Afk.Announce-Off.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%name% &7è tornato/a"}));
+        Config.set("Player-Tools.Sky.Time.Enable", true);
+        Config.set("Player-Tools.Sky.Time.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Il tuo cielo: %time% &8(solo tu lo vedi)"}));
+        Config.set("Player-Tools.Sky.Time-Reset.Enable", true);
+        Config.set("Player-Tools.Sky.Time-Reset.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Il tuo orario segue di nuovo quello del mondo"}));
+        Config.set("Player-Tools.Sky.Weather.Enable", true);
+        Config.set("Player-Tools.Sky.Weather.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Il tuo cielo: %weather% &8(solo tu lo vedi)"}));
+        Config.set("Player-Tools.Sky.Weather-Reset.Enable", true);
+        Config.set("Player-Tools.Sky.Weather-Reset.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Il tuo meteo segue di nuovo quello del mondo"}));
+        Config.set("Player-Tools.Playtime.Self.Enable", true);
+        Config.set("Player-Tools.Playtime.Self.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Hai giocato &e%time%"}));
+        Config.set("Player-Tools.Playtime.Other.Enable", true);
+        Config.set("Player-Tools.Playtime.Other.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7ha giocato &e%time%"}));
+        Config.set("Player-Tools.Seen.Here.Enable", true);
+        Config.set("Player-Tools.Seen.Here.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7è qui da &e%time%"}));
+        Config.set("Player-Tools.Seen.Elsewhere.Enable", true);
+        Config.set("Player-Tools.Seen.Elsewhere.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7è su un altro server: &e%server%"}));
+        Config.set("Player-Tools.Seen.Last.Enable", true);
+        Config.set("Player-Tools.Seen.Last.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7è stato/a qui per l'ultima volta &e%time% &7fa"}));
+        Config.set("Player-Tools.Seen.Last-On.Enable", true);
+        Config.set("Player-Tools.Seen.Last-On.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7è stato/a visto/a l'ultima volta &e%time% &7fa, su &e%server%"}));
+        Config.set("Player-Tools.Msg.To.Enable", true);
+        Config.set("Player-Tools.Msg.To.Messages", java.util.Arrays.asList(new String[] {"&8[&7tu &8→ &e%target%&8] &f%message%"}));
+        Config.set("Player-Tools.Msg.From.Enable", true);
+        Config.set("Player-Tools.Msg.From.Messages", java.util.Arrays.asList(new String[] {"&8[&e%name% &8→ &7tu&8] &f%message%"}));
+        Config.set("Player-Tools.Msg.Is-Afk.Enable", true);
+        Config.set("Player-Tools.Msg.Is-Afk.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7è AFK e forse risponderà più tardi"}));
+        Config.set("Player-Tools.Msg.Ignored.Enable", true);
+        Config.set("Player-Tools.Msg.Ignored.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7non riceve i tuoi messaggi"}));
+        Config.set("Player-Tools.Msg.Nobody.Enable", true);
+        Config.set("Player-Tools.Msg.Nobody.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Non c'è nessuno a cui rispondere"}));
+        Config.set("Player-Tools.Msg.Yourself.Enable", true);
+        Config.set("Player-Tools.Msg.Yourself.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Non puoi scrivere a te stesso/a"}));
+        Config.set("Player-Tools.Ignore.On.Enable", true);
+        Config.set("Player-Tools.Ignore.On.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Non vedi più i messaggi di &e%target%"}));
+        Config.set("Player-Tools.Ignore.Off.Enable", true);
+        Config.set("Player-Tools.Ignore.Off.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Vedi di nuovo i messaggi di &e%target%"}));
+        Config.set("Player-Tools.Ignore.Refused.Enable", true);
+        Config.set("Player-Tools.Ignore.Refused.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%target% &7non può essere ignorato/a"}));
+        Config.set("Player-Tools.Ignore.Nobody.Enable", true);
+        Config.set("Player-Tools.Ignore.Nobody.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Non ignori nessuno"}));
+        Config.set("Player-Tools.Ignore.List.Enable", true);
+        Config.set("Player-Tools.Ignore.List.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Ignori &e%count% &7giocatore/i: &f%players%"}));
+        Config.set("Player-Tools.Ignore.Full.Enable", true);
+        Config.set("Player-Tools.Ignore.Full.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Non puoi ignorare più di &e%count% &7giocatori"}));
+        Config.set("Cosmetics.Armour.Enable", true);
+        Config.set("Cosmetics.Armour.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Togli l'armatura per vedere il completo"}));
+        Config.set("Player-Tools.Afk.Tag", " &8[&7AFK&8]");
 
         Config = ConfigDefaults.apply(file, loaded, Config);
     }

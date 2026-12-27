@@ -30,6 +30,7 @@
 * [PvP mode](features/pvp-mode.md)
 * [Cosmetics](features/cosmetics.md)
 * [Player options](features/player-options.md)
+* [Player tools](features/player-tools.md)
 * [Scoreboards](features/scoreboards.md)
 * [Tab list](features/tablist.md)
 * [Ranks](features/ranks.md)

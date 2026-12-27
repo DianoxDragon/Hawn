@@ -72,7 +72,7 @@ public final class ParticleUtils {
 		 * The data of the next particles: the colour, another one at each call for RAINBOW.
 		 */
 		public Object data() {
-			return rainbow ? new Particle.DustOptions(Color.fromRGB(java.awt.Color.HSBtoRGB(System.currentTimeMillis() % 3000L / 3000F, 1F, 1F) & 0xFFFFFF), 1)
+			return rainbow ? new Particle.DustOptions(rainbow(), 1)
 					: data;
 		}
 
@@ -119,8 +119,15 @@ public final class ParticleUtils {
 		return particle;
 	}
 
+	/**
+	 * The colour of RAINBOW now: all of them in three seconds.
+	 */
+	public static Color rainbow() {
+		return Color.fromRGB(java.awt.Color.HSBtoRGB(System.currentTimeMillis() % 3000L / 3000F, 1F, 1F) & 0xFFFFFF);
+	}
+
 	// "255,0,255": white if it can't be read
-	private static Color color(String rgb) {
+	public static Color color(String rgb) {
 		try {
 			String[] parts = rgb.replace(" ", "").split(",");
 			return Color.fromRGB(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));

@@ -43,9 +43,13 @@ public class OptionCommand extends BukkitCommand {
     @Override
     public List<String> tabComplete(CommandSender sender, String alias, String[] args) throws IllegalArgumentException {
         if (args.length == 1) {
-            return Tab.of(args, "fly", "doublejump", "speed", "flyspeed", "jumpboost", "autobc", "pv");
+            return Tab.of(args, "fly", "doublejump", "speed", "flyspeed", "jumpboost", "autobc", "pv", "time", "weather");
         } else if (args.length == 2 && (args[0].equalsIgnoreCase("speed") || args[0].equalsIgnoreCase("flyspeed") || args[0].equalsIgnoreCase("fs"))) {
             return Tab.range(args, 0, 10);
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("time")) {
+            return Tab.of(args, fr.dianox.hawn.modules.players.PlayerSky.TIMES);
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("weather")) {
+            return Tab.of(args, fr.dianox.hawn.modules.players.PlayerSky.WEATHERS);
         } else if (args.length == 2 && args[0].equalsIgnoreCase("pv")) {
             return PlayerVisibility.threeStates() ? Tab.of(args, "all", "staff", "none") : Tab.of(args, "all", "none");
         }
@@ -112,6 +116,19 @@ public class OptionCommand extends BukkitCommand {
                     for (String msg: ConfigMMsg.getConfig(p).getStringList("PlayerOption.Help.Messages")) {
                         ConfigEventUtils.ExecuteEvent(p, msg, "", "", false);
                     }
+                }
+            } else if (args[0].equalsIgnoreCase("time") || args[0].equalsIgnoreCase("weather")) {
+                // Since 1.8.1: /ptime and /pweather, with the permission of the options
+                boolean time = args[0].equalsIgnoreCase("time");
+                String permission = "hawn.command.optionplayer." + (time ? "time" : "weather");
+                if (!p.hasPermission(permission)) {
+                    MessageUtils.MessageNoPermission(p, permission);
+                } else if (!fr.dianox.hawn.utility.config.configs.PlayerToolsConfig.on(time ? "PTime" : "PWeather")) {
+                    MessageUtils.say(p, "Error.Command-Disable");
+                } else if (args.length == 1 && fr.dianox.hawn.modules.menus.Menus.exists("sky")) {
+                    fr.dianox.hawn.modules.menus.Menus.open(p, "sky");
+                } else if (args.length != 2 || !(time ? fr.dianox.hawn.modules.players.PlayerSky.chooseTime(p, args[1]) : fr.dianox.hawn.modules.players.PlayerSky.chooseWeather(p, args[1]))) {
+                    MessageUtils.say(p, "Error.Command-Wrong-Arguments", "%usage%", time ? "/option time <day|noon|sunset|night|midnight|sunrise|20:30|reset>" : "/option weather <sun|rain|reset>");
                 }
             } else if (args[0].equalsIgnoreCase("doublejump") || args[0].equalsIgnoreCase("dj")) {
                 if (!p.hasPermission("hawn.command.optionplayer.doublejump") && !p.hasPermission("hawn.fun.doublejump.double")) {

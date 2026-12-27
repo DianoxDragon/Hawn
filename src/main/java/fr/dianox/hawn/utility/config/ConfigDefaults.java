@@ -34,6 +34,7 @@ public final class ConfigDefaults {
         PAGES.put("Schedules.yml", "features/schedules");
         PAGES.put("Commands/Announcements.yml", "features/announcements");
         PAGES.put("Commands/Staff-Tools.yml", "features/staff-tools");
+        PAGES.put("Commands/Player-Tools.yml", "features/player-tools");
         PAGES.put("ServerList.yml", "features/server-list");
         PAGES.put("Player-Option-General.yml", "features/player-options");
         PAGES.put("Scoreboard-General.yml", "features/scoreboards");

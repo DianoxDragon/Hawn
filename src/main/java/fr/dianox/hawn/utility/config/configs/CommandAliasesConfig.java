@@ -317,7 +317,9 @@ public class CommandAliasesConfig {
                 {"BossBarAnnouncer", "bossbarannouncer"}, {"Toast", "toast"},
                 // Since 1.8.0
                 {"Mute", "mute"}, {"Unmute", "unmute"}, {"Kick", "kick"}, {"Warn", "warn"}, {"Warnings", "warnings"}, {"Cosmetics", "cosmetics"},
-                {"TpHere", "tphere"}, {"TpAll", "tpall"}, {"TpPos", "tppos"}, {"Back", "back"}, {"SendAll", "sendall"}, {"HelpOp", "helpop"}};
+                {"TpHere", "tphere"}, {"TpAll", "tpall"}, {"TpPos", "tppos"}, {"Back", "back"}, {"SendAll", "sendall"}, {"HelpOp", "helpop"},
+                // Since 1.8.1
+                {"Afk", "afk"}, {"PTime", "ptime"}, {"PWeather", "pweather"}, {"Playtime", "playtime"}, {"Seen", "seen"}, {"Ignore", "ignore"}};
         for (String[] tool : tools) {
             Config.set(tool[0] + ".Enable", false);
             Config.set(tool[0] + ".Cannot-Be-changed.Main-Command-Is", tool[1]);
@@ -327,6 +329,13 @@ public class CommandAliasesConfig {
         Config.set("StaffChat.Enable", true);
         Config.set("StaffChat.Cannot-Be-changed.Main-Command-Is", "staffchat");
         Config.set("StaffChat.Aliases", Collections.singletonList("sc"));
+        // Since 1.8.1, on by default too: /tell and /w of the game would go around /ignore
+        Config.set("Msg.Enable", true);
+        Config.set("Msg.Cannot-Be-changed.Main-Command-Is", "msg");
+        Config.set("Msg.Aliases", java.util.Arrays.asList("tell", "w"));
+        Config.set("Reply.Enable", true);
+        Config.set("Reply.Cannot-Be-changed.Main-Command-Is", "reply");
+        Config.set("Reply.Aliases", Collections.singletonList("r"));
 
         Config = ConfigDefaults.apply(file, loaded, Config);
     }

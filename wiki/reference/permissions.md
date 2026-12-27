@@ -35,6 +35,16 @@ hawn.command.warnings                  # /warnings, their own warnings
 hawn.command.cosmetics                 # /cosmetics
 hawn.cosmetic.trail.<trail>            # each trail of particles
 hawn.cosmetic.hat.<hat>                # each hat
+hawn.cosmetic.outfit.<outfit>          # each outfit
+hawn.cosmetic.aura.<aura>              # each aura
+hawn.cosmetic.arrival.<arrival>        # each arrival effect
+hawn.command.afk                       # /afk
+hawn.command.playtime                  # /playtime
+hawn.command.seen                      # /seen
+hawn.command.ptime                     # /ptime
+hawn.command.pweather                  # /pweather
+hawn.command.optionplayer.time         # /option time, and the menu of the sky
+hawn.command.optionplayer.weather      # /option weather
 ```
 
 ## Administration
@@ -113,6 +123,10 @@ hawn.cosmetic.hat.<hat>                # each hat
 | `hawn.command.warnings.other`                | `/warnings <player>` and their history           |
 | `hawn.command.warnings.remove`               | `/warnings <player> remove` and `clear`          |
 | `hawn.command.cosmetics`                     | `/cosmetics` (since 1.8.0)                       |
+| `hawn.command.afk` / `.ptime` / `.pweather` / `.seen` | `/afk`, `/ptime`, `/pweather`, `/seen` (since 1.8.1) |
+| `hawn.command.playtime`                      | `/playtime`: your own time (since 1.8.1)         |
+| `hawn.command.playtime.other`                | `/playtime <player>` (since 1.8.1)               |
+| `hawn.command.msg` / `.reply` / `.ignore`    | `/msg`, `/reply`, `/ignore` (when `Msg.Use-Permission: true`, since 1.8.1) |
 | `hawn.command.clearchat.help`                | `/cc`                                            |
 | `hawn.command.clearchat.normal`              | `/cc c`                                          |
 | `hawn.command.clearchat.anonymous`           | `/cc a`                                          |
@@ -124,7 +138,7 @@ hawn.cosmetic.hat.<hat>                # each hat
 | `hawn.command.help`                          | `/help` (when `Use-Permissions: true`)           |
 | `hawn.command.help.<category>`               | A `/help` category                               |
 | `hawn.command.optionplayer.main`             | `/option`                                        |
-| `hawn.command.optionplayer.pv` / `.fly` / `.doublejump` / `.speed` / `.flyspeed` / `.jumpboost` / `.autobc` | `/option <option>` |
+| `hawn.command.optionplayer.pv` / `.fly` / `.doublejump` / `.speed` / `.flyspeed` / `.jumpboost` / `.autobc` / `.time` / `.weather` | `/option <option>` (`time` and `weather` since 1.8.1) |
 | `hawn.command.optionplayer.speed`            | `/speed`                                         |
 | `hawn.command.optionplayer.flyspeed`         | `/flyspeed`                                      |
 | `hawn.command.optionplayer.speed.priorityoptionplayer` | Get back your own speed when turning the boost on |
@@ -216,6 +230,8 @@ hawn.cosmetic.hat.<hat>                # each hat
 | `hawn.fun.sit`                      | Sit on stairs and slabs with a right click (when `Sit.Stairs-And-Slabs.Use-Permission: true`, since 1.7.1) |
 | `hawn.cosmetic.trail.<name>`        | One trail of the [cosmetics](../features/cosmetics.md) (since 1.8.0) |
 | `hawn.cosmetic.hat.<name>`          | One hat (since 1.8.0)                                        |
+| `hawn.cosmetic.outfit.<name>` / `.aura.<name>` / `.arrival.<name>` | One outfit, one aura, one arrival effect (since 1.8.1) |
+| `hawn.afk.bypass`                   | Not sent away after a long AFK (`Afk.Long`, since 1.8.1)     |
 | `hawn.fun.boots.flying`             | Diamond boots while flying                                   |
 | `hawn.sign.color`                   | Colours on signs                                             |
 | `hawn.sign.emoji`                   | Emojis on signs                                              |
@@ -241,6 +257,7 @@ hawn.cosmetic.hat.<hat>                # each hat
 | `hawn.bypass.antiadvertising`                | Can send addresses (with `Anti-Advertising.Bypass: true`) |
 | `hawn.event.chat.bypass.mutechat`            | Can talk when the chat is muted                     |
 | `hawn.event.chat.bypass.chatdelay`           | No chat delay                                       |
+| `hawn.ignore.exempt`                         | Can't be ignored with `/ignore` (since 1.8.1)       |
 | `hawn.event.bypass.blockcommands`            | Can use blocked commands                            |
 
 ## Moderation

@@ -6,6 +6,22 @@ description: Quick answers to frequent questions.
 
 <details>
 
+<summary>Is Hawn still maintained?</summary>
+
+Yes. The development stopped in July 2020 (the "Goodbye" update on Spigot) and **started again in October 2026** with Hawn 1.2. Since then, new versions come out regularly: the latest is Hawn 1.8.1 BETA, of December 2026, for Minecraft 1.16.5 to 26.4. See the [changelog](changelog.md).
+
+</details>
+
+<details>
+
+<summary>Is Hawn free?</summary>
+
+Yes, all of it: there is no premium version. The source code is on [GitHub](https://github.com/DianoxDragon/Hawn).
+
+</details>
+
+<details>
+
 <summary>Which server versions are supported?</summary>
 
 Spigot, Paper, Purpur and Folia from **1.16.5** to the latest version (1.21.x, 26.x), with the same jar. Other forks of Spigot/Paper (Pufferfish...) work too. Versions older than 1.16.5 are only supported by Hawn 1.1.x. Hawn 2.0 will need 1.17 or newer.

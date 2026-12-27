@@ -62,7 +62,7 @@ Mute:
   # ...
 ```
 
-A muted player is told why and for how long when they try to talk. `/minecraft:msg` is blocked like `/msg`. Add the aliases of your own plugins to the list. [`/helpop`](staff-tools.md#helpop) is not in it: a muted player can still write to the staff.
+A muted player is told why and for how long when they try to talk. `/minecraft:msg` is blocked like `/msg`, and the [private messages](player-tools.md#private-messages) of Hawn too. Add the aliases of your own plugins to the list. [`/helpop`](staff-tools.md#helpop) is not in it: a muted player can still write to the staff.
 
 The mute doesn't depend on `/globalmute`, which mutes the [chat](chat.md) for everyone.
 

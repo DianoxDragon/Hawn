@@ -65,6 +65,9 @@ At startup the console shows `The plugin will now use MySQL as method for inform
 | `hawn_join_order`                   | The order of arrival of the players (since Hawn 1.4.4) |
 | `player_pvp`                        | The kills and the deaths of the [PvP mode](pvp-mode.md) (since Hawn 1.8.0) |
 | `player_cosmetics`                  | The chosen [cosmetics](cosmetics.md) (since Hawn 1.8.0) |
+| `player_option_sky`                 | The time and the weather that a player [chose](player-tools.md#time-and-weather-of-a-player) (since Hawn 1.8.1) |
+| `player_ignore`                     | The players that a player [ignores](player-tools.md#private-messages) (since Hawn 1.8.1) |
+| `hawn_players`                      | The time played, and where and when a player was last seen, for [`/playtime` and `/seen`](player-tools.md#time-played-and-last-seen) (since Hawn 1.8.1) |
 | `hawn_moderation`                   | The mutes, kicks and warnings of the [moderation](moderation.md), one row for each (since Hawn 1.8.0) |
 | `hawn_staff_messages`               | The last messages of the staff chat and `/helpop`, for the other servers, removed after about an hour. See [Staff tools](staff-tools.md#between-the-lobbies) (since Hawn 1.8.0) |
 | `hawn_parkour_records`              | The best time of each player on each [parkour](parkour.md#records), one row per player and parkour (since Hawn 1.7) |
@@ -86,6 +89,7 @@ With several servers (lobbies behind BungeeCord or Velocity) on the same databas
 * **The first join** happens once for the whole network: the first join broadcast, MOTD, title, action bar, sound, fireworks... and the first join spawn only happen on the first server the player joins. On the next servers, they are a returning player. Since Hawn 1.4.4; set `First-Join-On-The-Network: false` to go back to one first join per server.
 * **`%player_join_number%` and `%unique_players%`** count the players of the network, see [Order of arrival](../reference/placeholders.md#order-of-arrival). The database gives the numbers, so two servers never give the same one.
 * **The staff chat and `/helpop`** reach the staff of every lobby, see [Staff tools](staff-tools.md#between-the-lobbies) (since Hawn 1.8.0).
+* **`/playtime` and `/seen`** know the whole network, see [Player tools](player-tools.md#time-played-and-last-seen) (since Hawn 1.8.1).
 * A table created by one server (the first time a player uses an option, for example) is found by the others without a restart (since Hawn 1.4.4).
 
 ```yaml

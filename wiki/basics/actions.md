@@ -68,8 +68,8 @@ Respect the syntax exactly: the tag, then **`: `** (colon + one space), then the
 
 | Action                          | What it does |
 | ------------------------------- | ------------ |
-| `[cosmetics]` · `[cosmetics]: trails` · `[cosmetics]: hats` | Since Hawn 1.8.0. Opens the menu of the [cosmetics](../features/cosmetics.md), or one category. |
-| `[cosmetics]: off` | Since Hawn 1.8.0. Takes off the trail and the hat of the player. |
+| `[cosmetics]` · `[cosmetics]: <category>` | Since Hawn 1.8.0. Opens the menu of the [cosmetics](../features/cosmetics.md), or one category: `trails`, `hats`, and since 1.8.1 `outfits`, `auras`, `arrivals`. |
+| `[cosmetics]: off` | Since Hawn 1.8.0. Takes off every cosmetic of the player. |
 
 ### Menus
 

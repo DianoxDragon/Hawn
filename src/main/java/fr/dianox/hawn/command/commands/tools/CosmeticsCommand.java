@@ -11,12 +11,12 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * /cosmetics [trails|hats|off] (since 1.8.0): the menu of the cosmetics, or everything taken off.
+ * /cosmetics [trails|hats|outfits|auras|arrivals|off] (since 1.8.0): the menu of the cosmetics, or everything taken off.
  */
 public class CosmeticsCommand extends ToolCommand {
 
 	public CosmeticsCommand(String name) {
-		super(name, "Cosmetics.Command", "hawn.command.cosmetics", "/cosmetics [trails|hats|off]", "The cosmetics of the lobby", true, CosmeticsConfig::getConfig);
+		super(name, "Cosmetics.Command", "hawn.command.cosmetics", "/cosmetics [trails|hats|outfits|auras|arrivals|off]", "The cosmetics of the lobby", true, CosmeticsConfig::getConfig);
 	}
 
 	@Override
@@ -26,12 +26,12 @@ public class CosmeticsCommand extends ToolCommand {
 
 	@Override
 	public List<String> tabComplete(CommandSender sender, String alias, String[] args) {
-		return args.length == 1 ? Tab.of(args, "trails", "hats", "off") : Tab.none();
+		return args.length == 1 ? Tab.of(args, "trails", "hats", "outfits", "auras", "arrivals", "off") : Tab.none();
 	}
 
 	@Override
 	void run(CommandSender sender, String[] args) {
-		if (args.length > 1 || args.length == 1 && !Arrays.asList("trails", "hats", "off").contains(args[0].toLowerCase(Locale.ROOT))) {
+		if (args.length > 1 || args.length == 1 && !Arrays.asList("trails", "hats", "outfits", "auras", "arrivals", "off").contains(args[0].toLowerCase(Locale.ROOT))) {
 			usage(sender);
 			return;
 		}

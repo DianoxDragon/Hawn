@@ -256,6 +256,16 @@ public class SQL {
     }
 
     /**
+     * The same as async, for a query of its own: from any thread, nobody waits for it (since 1.8.1). Nothing without MySQL.
+     */
+    public static void run(SqlCall<?> sql) {
+        if (async == null || async.isShutdown() || url == null) {
+            return;
+        }
+        async.execute(() -> call(sql, null));
+    }
+
+    /**
      * Runs a query on the MySQL thread, after the waiting writes, and waits for its result (at most timeout seconds).
      * Never from the main thread. fallback without MySQL, on an error or after the timeout.
      */

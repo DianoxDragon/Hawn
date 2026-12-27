@@ -19,6 +19,8 @@ Player options are personal settings that each player can turn on and off. They 
 | `/option speed`                | `hawn.command.optionplayer.speed`                                  | Turns the speed boost on / off.                                |
 | `/option flyspeed` (`fs`)      | `hawn.command.optionplayer.flyspeed`                               | Turns the fly speed boost on / off.                            |
 | `/option jumpboost`            | `hawn.command.optionplayer.jumpboost`                              | Turns a permanent jump boost on / off.                         |
+| `/option time <time>`          | `hawn.command.optionplayer.time`                                   | The time of the day that you see: `day`, `night`, `20:30`, `reset`... (since 1.8.1). Alone, it opens a [menu](player-tools.md#the-menu-of-the-sky). See [Player tools](player-tools.md#time-and-weather-of-a-player). |
+| `/option weather <weather>`    | `hawn.command.optionplayer.weather`                                | The weather that you see: `sun`, `rain` or `reset` (since 1.8.1). Alone, it opens the same menu. |
 | `/option autobc`               | `hawn.command.optionplayer.autobc`                                 | Hides / shows the [auto broadcast](autobroadcast.md) (chat, titles, action bar, boss bar, toasts). |
 
 Fly and double jump are mutually exclusive: turning one on turns the other off.

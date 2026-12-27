@@ -527,7 +527,7 @@ public final class Ranks implements Listener {
 		// prefix + name + suffix in the tab list
 		String name = null;
 		if (r != null && on(p, "Tablist", "Tablist")) {
-			name = r.prefix + p.getName() + r.suffix;
+			name = r.prefix + p.getName() + r.suffix + fr.dianox.hawn.modules.players.Afk.tabTag(p);
 		}
 		String before = shownName.get(id);
 		if (force || !Objects.equals(before, name)) {

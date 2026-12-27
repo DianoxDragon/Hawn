@@ -19,7 +19,7 @@ Custom-Join-Item:
       Items:
         Player-PvP:
           Special-Items: Special-PvPMode
-          Slot: 4
+          Slot: 2
 ```
 
 Like the other join items, it needs `hawn.use.customjoinitem`, and `Worlds` chooses its worlds. Without this join item, nothing of the PvP mode runs.

@@ -36,9 +36,9 @@ plugins/Hawn/
 ├── Cosmetics-Fun/              Join fireworks, jump pads, double jump
 │   └── Utility/                Lists: fireworks, books, emojis, signs
 ├── Moderation/                 Moderation.yml: /mute, /kick, /warn (since 1.8.0)
-├── Cosmetics/                  Trails and hats of /cosmetics (since 1.8.0)
+├── Cosmetics/                  Trails, hats, outfits, auras and arrivals of /cosmetics (since 1.8.0)
 ├── CustomJoinItem/             Items given on join and the special items
-├── Menus/                      One file per menu (since 1.5): servers.yml, the server selector
+├── Menus/                      One file per menu (since 1.5): servers.yml, profile.yml, language.yml, sky.yml
 ├── Holograms/                  One file per hologram (since 1.6)
 ├── NPCs/                       One file per NPC (since 1.7)
 ├── Parkours/                   One file per parkour (since 1.7)
@@ -82,7 +82,7 @@ One file per command. Every file has at least:
 DISABLE_THE_COMMAND_COMPLETELY: false   # true = the command doesn't exist at all (restart needed)
 ```
 
-Some files have more options: `Spawn.yml` (teleport delay, custom spawn), `Warp-SetWarp.yml` (delay), `Help.yml` (the whole `/help`), `Hawn.yml` (maintenance and emergency mode), `Gamemode.yml` (quick gamemode, build mode), `ClearChat.yml`, `TitleAnnouncer.yml`... They are described on the page of each feature and in [Commands](../reference/commands.md). `Server-Tools.yml` (since 1.6.2) holds six commands, each with its own `Enable`, `Disable-Message` and `DISABLE_THE_COMMAND_COMPLETELY`: `/lag`, `/maxplayers`, `/setmotd`, `/colors`, `/itemframe`, `/editsign`. `Lobby-Fun.yml` (since 1.7.1) does the same for `/launch`, `/counter`, `/sit` and `/glow`, with their options (the power of a launch, the radius of a countdown, sitting on stairs). `Announcements.yml` (since 1.7.2) holds `/bossbarannouncer` and `/toast`, and the look of the actions `[bossbar]` and `[toast]`. `Staff-Tools.yml` (since 1.8.0) holds the eight [staff tools](../features/staff-tools.md): `/tp`, `/tphere`, `/tpall`, `/tppos`, `/back`, `/sendall`, `/staffchat` and `/helpop`.
+Some files have more options: `Spawn.yml` (teleport delay, custom spawn), `Warp-SetWarp.yml` (delay), `Help.yml` (the whole `/help`), `Hawn.yml` (maintenance and emergency mode), `Gamemode.yml` (quick gamemode, build mode), `ClearChat.yml`, `TitleAnnouncer.yml`... They are described on the page of each feature and in [Commands](../reference/commands.md). `Server-Tools.yml` (since 1.6.2) holds six commands, each with its own `Enable`, `Disable-Message` and `DISABLE_THE_COMMAND_COMPLETELY`: `/lag`, `/maxplayers`, `/setmotd`, `/colors`, `/itemframe`, `/editsign`. `Lobby-Fun.yml` (since 1.7.1) does the same for `/launch`, `/counter`, `/sit` and `/glow`, with their options (the power of a launch, the radius of a countdown, sitting on stairs). `Announcements.yml` (since 1.7.2) holds `/bossbarannouncer` and `/toast`, and the look of the actions `[bossbar]` and `[toast]`. `Staff-Tools.yml` (since 1.8.0) holds the eight [staff tools](../features/staff-tools.md): `/tp`, `/tphere`, `/tpall`, `/tppos`, `/back`, `/sendall`, `/staffchat` and `/helpop`. `Player-Tools.yml` (since 1.8.1) holds the eight [player tools](../features/player-tools.md): `/afk`, `/msg`, `/reply`, `/ignore`, `/playtime`, `/seen`, `/ptime` and `/pweather`.
 
 ## Events/
 
@@ -124,6 +124,9 @@ Since Hawn 1.8.0. Each folder is a module that one option turns off.
 | `Cosmetics/Cosmetics.yml`   | `Cosmetics.Enable`, the worlds without cosmetics, the menu and the command. See [Cosmetics](../features/cosmetics.md). |
 | `Cosmetics/Trails.yml`      | The trails of particles.                                      |
 | `Cosmetics/Hats.yml`        | The hats.                                                     |
+| `Cosmetics/Outfits.yml`     | The outfits (since 1.8.1).                                    |
+| `Cosmetics/Auras.yml`       | The auras of particles (since 1.8.1).                         |
+| `Cosmetics/Arrivals.yml`    | The effects of an arrival (since 1.8.1).                      |
 
 ## CustomJoinItem/
 
@@ -141,7 +144,7 @@ See [Custom join items](../features/custom-join-items.md).
 
 ## Menus/
 
-One file per menu, the name of the file is the name of the menu (since Hawn 1.5). `servers.yml`, the server selector, is written the first time. See [Menus](../features/menus.md).
+One file per menu, the name of the file is the name of the menu (since Hawn 1.5). Hawn writes four of them: `servers.yml` (the server selector), `profile.yml`, `language.yml` (since 1.6) and `sky.yml`, the time and the weather (since 1.8.1). See [Menus](../features/menus.md).
 
 ## Scoreboard/ and Tablist/
 

@@ -45,6 +45,11 @@ Test a placeholder in game with `/hawn parse me <placeholder>`, for example `/ha
 | `%player_flying%`                 | Flying right now (yes or no)                 |
 | `%player_option_<option>%`        | A choice of [`/option`](../features/player-options.md) (yes or no): `fly`, `doublejump`, `speed`, `flyspeed`, `jumpboost`, `autobc`, `pv` |
 | `%player_option_<option>_state%`  | Since Hawn 1.5. The same choice as `on` or `off`, whatever the language: for the conditions of the [menus](../features/menus.md) (`%player_option_fly_state% == on`). For `fly`, what `/option fly` will do: it also looks at whether the player can fly now. |
+| `%player_afk%` · `%player_afk_state%` | Since Hawn 1.8.1. [AFK](../features/player-tools.md#afk): yes or no, or `on` / `off` for the conditions |
+| `%player_afk_tag%` · `%player_afk_time%` | The tag ` [AFK]` and since when, empty when the player is here (since 1.8.1) |
+| `%player_playtime%` · `%player_playtime_hours%` | The [time played](../features/player-tools.md#time-played-and-last-seen), as a text or in full hours (since 1.8.1) |
+| `%player_time_choice%` · `%player_weather_choice%` | The time and the weather the player [chose](../features/player-tools.md#time-and-weather-of-a-player), `server` without a choice (since 1.8.1) |
+| `%player_time_name%` · `%player_weather_name%` | The same in the language of the player: `☀ Day`, `20:30`, `Like the world` (since 1.8.1) |
 | `%rank%`, `%rank_prefix%`, `%rank_suffix%` | The [rank](../features/ranks.md) of the player, its prefix and its suffix (since Hawn 1.4.7) |
 | `%target%`                        | In some messages: the player targeted by a command |
 
@@ -57,6 +62,7 @@ Test a placeholder in game with `/hawn parse me <placeholder>`, for example `/ha
 | `%online_<world>%`      | Players in a world, for example `%online_world_nether%` |
 | `%player_world_online%` | Players in the world of the player            |
 | `%staff_online%`        | Players online with `hawn.staff`              |
+| `%afk_players%` | How many players are [AFK](../features/player-tools.md#afk) (since 1.8.1) |
 | `%unique_players%`      | Different players who ever joined (since Hawn 1.4.4) |
 | `%server_uptime%`       | Time since the start of the server: `2d 5h 12m`, `3h 4m`, `7m` |
 | `%chat_muted%`          | The chat is muted with `/gmute` (yes or no)   |
@@ -108,6 +114,7 @@ Since Hawn 1.8.0.
 | `%pvp_mode_state%`       | `on` or `off`                                           |
 | `%pvp_players%`          | How many players are in the PvP mode                    |
 | `%cosmetic_trail%` · `%cosmetic_hat%` | The [cosmetics](../features/cosmetics.md) they wear, empty without one |
+| `%cosmetic_outfit%` · `%cosmetic_aura%` · `%cosmetic_arrival%` | The same for the outfit, the aura and the arrival effect (since 1.8.1) |
 
 {% hint style="info" %}
 The vanished players are not counted by `%online%`, `%online_<world>%`, `%player_world_online%` and `%staff_online%`: the number would give them away. A world that doesn't exist leaves `%online_<world>%` as it is written.

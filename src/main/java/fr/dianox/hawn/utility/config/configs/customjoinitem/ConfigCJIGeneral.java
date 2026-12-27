@@ -138,6 +138,12 @@ public class ConfigCJIGeneral {
                 "[sounds]: NOTE_PIANO"
             }));
 
+        // Since 1.8.1, for the new installations
+        Config.set("Custom-Join-Item.Items.Inventory.Items.Cosmetics.Material", "ENDER_CHEST");
+        Config.set("Custom-Join-Item.Items.Inventory.Items.Cosmetics.Slot", 4);
+        Config.set("Custom-Join-Item.Items.Inventory.Items.Cosmetics.Title", "{lang_text.cosmetics-item}");
+        Config.set("Custom-Join-Item.Items.Inventory.Items.Cosmetics.Lore", java.util.Arrays.asList(new String[] {"{lang_text.cosmetics-item-lore}"}));
+        Config.set("Custom-Join-Item.Items.Inventory.Items.Cosmetics.Command-List", java.util.Arrays.asList(new String[] {"[cosmetics]"}));
         Config.set("Custom-Join-Item.Items.Inventory.Items.Player-LobbyBow.Special-Items", "Special-LobbyBow");
         Config.set("Custom-Join-Item.Items.Inventory.Items.Player-LobbyBow.Slot", 7);
 

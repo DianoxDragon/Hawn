@@ -21,6 +21,8 @@ public final class JoinItemTag {
 	public static final String PVPMODE = "special-pvpmode";
 	public static final String PVPARMOR = "special-pvpmode-armor";
 	public static final String HAT = "cosmetic-hat";
+	// Since 1.8.1
+	public static final String OUTFIT = "cosmetic-outfit";
 
 	private static NamespacedKey key;
 

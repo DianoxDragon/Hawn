@@ -100,6 +100,7 @@ public class Reload {
 		fr.dianox.hawn.utility.config.configs.commands.AnnouncementsCommandConfig.reloadConfig();
 		// Since 1.8.0
 		fr.dianox.hawn.utility.config.configs.StaffToolsConfig.load();
+		fr.dianox.hawn.utility.config.configs.PlayerToolsConfig.load();
 		fr.dianox.hawn.utility.config.configs.ModerationConfig.load();
 		fr.dianox.hawn.utility.config.configs.CosmeticsConfig.load();
 		fr.dianox.hawn.utility.config.configs.customjoinitem.SpecialCjiPvPMode.load();
@@ -208,6 +209,9 @@ public class Reload {
 		fr.dianox.hawn.modules.staff.StaffNetwork.load();
 		fr.dianox.hawn.modules.pvp.PvPMode.load();
 		fr.dianox.hawn.modules.cosmetics.Cosmetics.load();
+		// Since 1.8.1
+		fr.dianox.hawn.modules.players.Afk.load();
+		fr.dianox.hawn.modules.players.PlayTime.load();
 		fr.dianox.hawn.modules.holograms.Holograms.load();
 		fr.dianox.hawn.modules.portals.Portals.load();
 		fr.dianox.hawn.modules.parkour.Parkours.load();

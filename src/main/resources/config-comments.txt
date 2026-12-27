@@ -380,6 +380,23 @@ Network.Enable = With MySQL: the staff chat and /helpop also reach the staff of 
 Network.Server-Name = The name of this server, shown on the other ones. Empty: its port
 Network.Interval-Seconds = The time between two readings of the database
 
+[Commands/Player-Tools.yml]
+Afk.Announce = true: everybody is told when a player goes away and comes back
+Afk.Show-In-Tab-List = With the ranks of Hawn: [AFK] after the name in the tab list (Player-Tools.Afk.Tag in Messages.yml). Elsewhere: %player_afk_tag%
+Afk.Auto.Enable = true: a player who does nothing is AFK by themselves. Not when /afk is left to another plugin
+Afk.Actions = Messages and actions when a player goes away
+Afk.Back-Actions = Messages and actions when they come back
+Afk.Long.Enable = true: after a longer time, the Actions send the player away from the lobby
+Afk.Long.After-Seconds = Counted since the last thing the player did
+Afk.Long.Bypass-With-Permission = true: the players with hawn.afk.bypass stay where they are
+Afk.Long.Actions = Messages and actions: "[spawn]: lobby", "[bungee]: hub"...
+Sky.Keep = true: the time and the weather of /ptime and /pweather come back at the next join
+Playtime.Count-Afk = false: the time spent AFK is not counted
+Msg.Use-Permission = false: /msg, /reply and /ignore are open to everybody, like the /msg of the game. true: hawn.command.msg, hawn.command.reply and hawn.command.ignore are needed
+Msg.Chat-Rules = true: the anti-advertising, the anti-swear, the colours and the emojis of the chat also work in the private messages
+Msg.Sound = The sound for who receives a message (wiki page Values). Empty: no sound
+Ignore.Hide-Chat = true: the chat of an ignored player is hidden too. The players with hawn.ignore.exempt can't be ignored
+
 [Moderation/Moderation.yml]
 Moderation.Enable = false: the module is off at once, and after a restart /kick is the one of the server again. The bans are left to the plugins made for them
 Moderation.Notify-Staff = The players with hawn.moderation.notify are told of each mute, kick and warning
@@ -393,8 +410,9 @@ Warn.Actions.List = A number of warnings, and the commands (without the /). %pla
 
 [Cosmetics/Cosmetics.yml]
 Cosmetics.Enable = false: every cosmetic is off, and after a restart /cosmetics too
-Cosmetics.Disabled-Worlds = No trail and no hat in these worlds. The choice of the player is kept
+Cosmetics.Disabled-Worlds = No cosmetic in these worlds. The choice of the player is kept
 Cosmetics.Menu.Show-Locked = true: the cosmetics the player has no permission for are in the menu, as locked
+Cosmetics.Menu.Locked-Icon = The item shown for a locked cosmetic (wiki page Values). NONE: its own icon
 
 [Cosmetics/Trails.yml]
 Trails.Interval = In ticks, the time between two puffs of a trail (20 = 1 second)
@@ -408,6 +426,26 @@ Trails.List.redstone.Color = For the DUST particle: red,green,blue, or RAINBOW
 
 [Cosmetics/Hats.yml]
 Hats.List = Each hat: its name in the menu and its Material: a block, head:<player, %player% or texture>, or nexo:<id>. Item-Model, Custom-Model-Data and Glow work too. The permission is hawn.cosmetic.hat.<name of the hat>
+
+[Cosmetics/Outfits.yml]
+Outfits.Rainbow-Interval = In ticks, the time between two colours of a RAINBOW outfit (20 = 1 second)
+Outfits.List = Each outfit: its name in the menu and its pieces, Helmet, Chestplate, Leggings and Boots (a missing one, or NONE: no piece). The permission is hawn.cosmetic.outfit.<name of the outfit>
+Outfits.List.red.Color = For the leather pieces: red,green,blue, or RAINBOW
+
+[Cosmetics/Auras.yml]
+Auras.Interval = In ticks, the time between two steps of an aura (20 = 1 second)
+Auras.Show-To-Self = false: the player doesn't see their own aura, the others do
+Auras.List = Each aura: its name in the menu, its icon (Material), its particle. The permission is hawn.cosmetic.aura.<name of the aura>
+Auras.List.fire.Shape = BODY, RING, HELIX, HALO, ORBIT or CLOUD
+Auras.List.fire.Radius = In blocks, for RING, HELIX, HALO and ORBIT
+Auras.List.rain.Second = A second particle, with its own shape
+
+[Cosmetics/Arrivals.yml]
+Arrivals.Delay = In ticks, the time after the join (20 = 1 second)
+Arrivals.Cooldown-Seconds = A player who leaves and comes back within this time has no new effect
+Arrivals.List = Each effect: its name in the menu, its icon (Material), its particle and its sound. The permission is hawn.cosmetic.arrival.<name of the effect>
+Arrivals.List.fire-spiral.Shape = BODY, RING, HELIX, HALO, ORBIT or CLOUD
+Arrivals.List.fire-spiral.Duration = In ticks, 200 at most. Missing: the particles come once
 
 [CustomJoinItem/Special-PvPMode.yml]
 PvPMode.Enable = The sword also needs a join item with Special-Items: Special-PvPMode (CustomJoinItem/General.yml)

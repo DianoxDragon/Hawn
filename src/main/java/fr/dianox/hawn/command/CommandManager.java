@@ -768,6 +768,17 @@ public class CommandManager {
 		registerTool(cm, staff, "StaffChat", "staffchat", fr.dianox.hawn.command.commands.tools.StaffChatCommand::new);
 		registerTool(cm, staff, "HelpOp", "helpop", fr.dianox.hawn.command.commands.tools.HelpOpCommand::new);
 
+		// >> The tools of the players, Commands/Player-Tools.yml (since 1.8.1)
+		org.bukkit.configuration.file.YamlConfiguration players = fr.dianox.hawn.utility.config.configs.PlayerToolsConfig.getConfig();
+		registerTool(cm, players, "Afk", "afk", fr.dianox.hawn.command.commands.tools.AfkCommand::new);
+		registerTool(cm, players, "PTime", "ptime", fr.dianox.hawn.command.commands.tools.PTimeCommand::new);
+		registerTool(cm, players, "PWeather", "pweather", fr.dianox.hawn.command.commands.tools.PWeatherCommand::new);
+		registerTool(cm, players, "Playtime", "playtime", fr.dianox.hawn.command.commands.tools.PlaytimeCommand::new);
+		registerTool(cm, players, "Seen", "seen", fr.dianox.hawn.command.commands.tools.SeenCommand::new);
+		registerTool(cm, players, "Msg", "msg", fr.dianox.hawn.command.commands.tools.MsgCommand::new);
+		registerTool(cm, players, "Reply", "reply", fr.dianox.hawn.command.commands.tools.ReplyCommand::new);
+		registerTool(cm, players, "Ignore", "ignore", fr.dianox.hawn.command.commands.tools.IgnoreCommand::new);
+
 		// >> The cosmetics (since 1.8.0)
 		org.bukkit.configuration.file.YamlConfiguration cosmetics = fr.dianox.hawn.utility.config.configs.CosmeticsConfig.getConfig();
 		if (cosmetics.getBoolean("Cosmetics.Enable") && !cosmetics.getBoolean("Cosmetics.Command.DISABLE_THE_COMMAND_COMPLETELY")) {

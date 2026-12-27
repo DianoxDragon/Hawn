@@ -4,6 +4,35 @@ description: What changed in the recent versions of Hawn.
 
 # Changelog
 
+## 1.8.1 BETA
+
+Comfort for the players: AFK, private messages, time played, their own time and weather, and three new kinds of cosmetics.
+
+### New
+
+* **`/afk` and automatic AFK**: a player who does nothing for 10 minutes is away, and back as soon as they move, talk or click. `[AFK]` shows after their name in the tab list with the ranks of Hawn. After a longer time, `Afk.Long` sends them to a spawn or to another server (off by default). See [AFK](../features/player-tools.md#afk).
+* **`/msg` (`/tell`, `/w`), `/reply` (`/r`) and `/ignore`**: private messages in the language of each player, with the rules of the chat (advertising, swear words, colours, emojis) and a sound. An ignored player is hidden in the private messages and in the chat; your staff can't be ignored with `hawn.ignore.exempt`. See [Private messages](../features/player-tools.md#private-messages).
+* **`/playtime` and `/seen`**: the time played, with the hours of before the update, and when a player was last here. With MySQL, the time of every lobby together, and the server where the player is. See [Time played and last seen](../features/player-tools.md#time-played-and-last-seen).
+* **`/ptime` and `/pweather`**, also `/option time` and `/option weather`: each player chooses the time and the weather that they see, kept at the next join, also in a menu (`Menus/sky.yml`). See [Time and weather of a player](../features/player-tools.md#time-and-weather-of-a-player).
+* These eight commands are in the new file `Commands/Player-Tools.yml`, each with `Enable`, `Disable-Message` and `DISABLE_THE_COMMAND_COMPLETELY`, and their aliases in `command-aliases.yml`. They are left to EssentialsX or to another plugin that has them.
+* **Outfits**: 10 coloured armours in `/cosmetics`, one of them in a moving rainbow. They never take the place of a real piece of armour. See [Outfits](../features/cosmetics.md#outfits).
+* **Auras**: 8 effects of particles around the player, in six shapes (ring, spiral, halo, cloud...). See [Auras](../features/cosmetics.md#auras).
+* **Arrival effects**: 6 effects with a sound when a player joins the lobby. See [Arrival effects](../features/cosmetics.md#arrival-effects).
+* **Shortcuts to the cosmetics**, in the new installations: an ender chest in the hotbar and a button in the profile menu, which also gets the time played and a sunflower that opens the menu of the time and the weather. For your files of before, there is a [snippet to copy](../features/cosmetics.md#shortcuts).
+* **Placeholders**: `%player_afk%`, `%player_afk_state%`, `%player_afk_tag%`, `%player_afk_time%`, `%afk_players%`, `%player_playtime%`, `%player_playtime_hours%`, `%player_time_choice%`, `%player_weather_choice%`, `%player_time_name%`, `%player_weather_name%`, `%cosmetic_outfit%`, `%cosmetic_aura%` and `%cosmetic_arrival%`.
+
+The messages are in the seven languages.
+
+### Changed
+
+* `/msg`, `/tell` and `/w` are the ones of Hawn, still open to everybody. The one of the game stays at `/minecraft:msg`. See [Updating from an older version](../getting-started/updating.md).
+* `[cosmetics]: outfits`, `auras` and `arrivals` open the new categories.
+* The menu of the cosmetics has a new look: a frame, the cosmetics in the middle, the open category underlined, the locked ones as a gray dye (`Menu.Locked-Icon` in `Cosmetics/Cosmetics.yml`), what the player wears on each tab, and a button to go back to the menu it was opened from. 21 cosmetics per page (36 before).
+
+### Tested
+
+With bots on Spigot 26.4.1, Paper 26.4.1, Folia 26.3 and Paper 1.16.5 (Java 8): the AFK (by command, by itself, the long one, each way to come back), the private messages (answers, aliases, advertising, a muted, a vanished, an ignored player, placeholders and actions not read), `/ignore`, `/playtime`, `/seen`, the time and the weather (kept after a new join), the five categories of cosmetics, the pieces that can't be taken, the shortcuts of the hotbar and of the profile, and an outfit with the PvP mode (not on Paper 26.4.1). On the same servers except Folia: a real chestplate and a death with an outfit. On Spigot and Paper 26.4.1 with one MariaDB database: the time played, the ignored players and `/seen` from one server to the other. On Spigot 26.4.1 and Paper 1.16.5: the menu of the time and the weather, and the new menu of the cosmetics. On Paper 26.4.1: beside EssentialsX, and the update from 1.8.0 (only new lines in the files). Not looked at with a real client: the look of the auras and of the arrival effects.
+
 ## 1.8.0 BETA
 
 The moderation, the staff tools, the PvP mode and the cosmetics of the lobby. Each one can be turned off.

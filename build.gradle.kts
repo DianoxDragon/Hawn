@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "fr.dianox"
-version = "1.8.0-Beta"
+version = "1.8.1-Beta"
 
 repositories {
     mavenCentral()

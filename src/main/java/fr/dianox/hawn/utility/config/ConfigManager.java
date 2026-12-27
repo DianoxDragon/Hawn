@@ -174,6 +174,7 @@ public class ConfigManager {
 		fr.dianox.hawn.utility.config.configs.commands.AnnouncementsCommandConfig.loadConfig(plugin);
 		// Since 1.8.0
 		fr.dianox.hawn.utility.config.configs.StaffToolsConfig.load();
+		fr.dianox.hawn.utility.config.configs.PlayerToolsConfig.load();
 		fr.dianox.hawn.utility.config.configs.ModerationConfig.load();
 		fr.dianox.hawn.utility.config.configs.CosmeticsConfig.load();
 		fr.dianox.hawn.utility.config.configs.customjoinitem.SpecialCjiPvPMode.load();

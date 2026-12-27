@@ -96,6 +96,12 @@ public class Manager {
 		pm.registerEvents(new fr.dianox.hawn.modules.staff.StaffChat(), pl);
 		pm.registerEvents(new fr.dianox.hawn.modules.pvp.PvPMode(), pl);
 		pm.registerEvents(new fr.dianox.hawn.modules.cosmetics.Cosmetics(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.cosmetics.Worn(), pl);
+		// Since 1.8.1
+		pm.registerEvents(new fr.dianox.hawn.modules.players.Afk(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.players.PlayerSky(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.players.PlayTime(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.players.PrivateMessages(), pl);
 		MountListener.register(pl);
 	}
 

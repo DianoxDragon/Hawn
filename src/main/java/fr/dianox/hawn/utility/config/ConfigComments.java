@@ -104,6 +104,8 @@ public final class ConfigComments {
 		Map<String, String> own = PER_FILE.get(file);
 		if (own != null && own.containsKey(path)) return own.get(path);
 		if (ALL_FILES.containsKey(path)) return ALL_FILES.get(path);
+		// Since 1.8.1: the amount and the shape of the particles of a cosmetic, not of an item nor of an emoji
+		if (file.startsWith("Cosmetics/") && (path.endsWith(".Amount") || path.endsWith(".Shape"))) return null;
 		return generic(path);
 	}
 

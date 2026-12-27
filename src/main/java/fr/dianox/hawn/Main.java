@@ -317,6 +317,9 @@ public class Main extends JavaPlugin implements Listener {
 	    fr.dianox.hawn.modules.staff.StaffNetwork.load();
 	    fr.dianox.hawn.modules.pvp.PvPMode.load();
 	    fr.dianox.hawn.modules.cosmetics.Cosmetics.load();
+	    // Since 1.8.1
+	    fr.dianox.hawn.modules.players.Afk.load();
+	    fr.dianox.hawn.modules.players.PlayTime.load();
 	    fr.dianox.hawn.hook.CustomItems.load();
 	    Tasks.next(fr.dianox.hawn.hook.CustomItems::load);
 
@@ -367,6 +370,10 @@ public class Main extends JavaPlugin implements Listener {
 		} catch (Throwable ignored) {}
 		try {
 			fr.dianox.hawn.modules.moderation.Moderation.stop();
+		} catch (Throwable ignored) {}
+		// Since 1.8.1: the time played, before the player files and MySQL are closed
+		try {
+			fr.dianox.hawn.modules.players.PlayTime.stop();
 		} catch (Throwable ignored) {}
 		// The tasks planned by Hawn: Folia does not cancel them all by itself (since 1.6)
 		Tasks.cancelAll();

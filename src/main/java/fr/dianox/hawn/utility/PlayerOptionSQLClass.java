@@ -42,6 +42,11 @@ public class PlayerOptionSQLClass {
             ConfigPlayerGet.writeString(uuid, "player_cosmetics.Choices", cosmetics);
         }
 
+        // Since 1.8.1: the time and the weather chosen, the players ignored
+        syncText(uuid, "player_option_sky", "Sky_Time");
+        syncText(uuid, "player_option_sky", "Weather");
+        syncText(uuid, "player_ignore", "Players");
+
         // TRUE, FALSE or STAFF (the third state of the player visibility)
         String pv = SQL.cachedValue("player_option_pv", "Activate", uuid);
         if (pv != null) {
@@ -94,6 +99,13 @@ public class PlayerOptionSQLClass {
         String value = SQL.cachedValue(table, column, uuid);
         if (value != null) {
             ConfigPlayerGet.writeBoolean(uuid, table + "." + column, onlyTrue ? value.equalsIgnoreCase("TRUE") : !value.equalsIgnoreCase("FALSE"));
+        }
+    }
+
+    private static void syncText(String uuid, String table, String column) {
+        String value = SQL.cachedValue(table, column, uuid);
+        if (value != null) {
+            ConfigPlayerGet.writeString(uuid, table + "." + column, value);
         }
     }
 

@@ -109,12 +109,27 @@ Since Hawn 1.8.0, see [Staff tools](../features/staff-tools.md).
 
 | Command                                    | Permission                               | Description                                      |
 | ------------------------------------------ | ---------------------------------------- | ------------------------------------------------ |
-| `/option [pv/fly/doublejump/speed/flyspeed/jumpboost/autobc]` | `hawn.command.optionplayer.main` + `hawn.command.optionplayer.<option>` | Toggles a [player option](../features/player-options.md). `/option pv all`, `staff` or `none` chooses the state of the player hider. |
+| `/option [pv/fly/doublejump/speed/flyspeed/jumpboost/autobc/time/weather]` | `hawn.command.optionplayer.main` + `hawn.command.optionplayer.<option>` | Toggles a [player option](../features/player-options.md). `/option pv all`, `staff` or `none` chooses the state of the player hider. |
 | `/speed [0-10]`                            | `hawn.command.optionplayer.speed`        | Toggles or sets your walk speed.                 |
 | `/flyspeed [0-10]` · `/fs`                 | `hawn.command.optionplayer.flyspeed`     | Toggles or sets your fly speed.                  |
 | `/scoreboard [set/keep/list] [scoreboard]` | `hawn.command.scoreboard.toggle` (see [Scoreboards](../features/scoreboards.md#scoreboard)) | Manages your scoreboard. |
-| `/cosmetics [trails/hats/off]`             | `hawn.command.cosmetics`                 | The menu of the [cosmetics](../features/cosmetics.md) (since 1.8.0). |
+| `/cosmetics [trails/hats/outfits/auras/arrivals/off]` | `hawn.command.cosmetics`                 | The menu of the [cosmetics](../features/cosmetics.md) (since 1.8.0). |
 | `/help [category] [page]` · `/?`           | `hawn.command.help` + `hawn.command.help.<category>` | [Custom help](../features/custom-commands.md#help). |
+
+### Player tools
+
+Since Hawn 1.8.1, see [Player tools](../features/player-tools.md).
+
+| Command                                    | Permission                               | Description                                      |
+| ------------------------------------------ | ---------------------------------------- | ------------------------------------------------ |
+| `/afk`                                     | `hawn.command.afk`                       | Away from your keyboard, or back.                |
+| `/msg <player> <message>` · `/tell` · `/w` | none, or `hawn.command.msg` with `Msg.Use-Permission: true` | A private message.            |
+| `/reply <message>` · `/r`                  | none, or `hawn.command.reply`            | Answers the last private message.                |
+| `/ignore [player]`                         | none, or `hawn.command.ignore`           | Hides the messages of a player, or shows them again. |
+| `/playtime [player]`                       | `hawn.command.playtime`, `hawn.command.playtime.other` | The time played.                   |
+| `/seen <player>`                           | `hawn.command.seen`                      | When a player was last here.                     |
+| `/ptime <day/noon/sunset/night/midnight/sunrise/20:30/reset>` | `hawn.command.ptime`  | The time of the day that you see.                |
+| `/pweather <sun/rain/reset>`               | `hawn.command.pweather`                  | The weather that you see.                        |
 
 ## Gamemode
 

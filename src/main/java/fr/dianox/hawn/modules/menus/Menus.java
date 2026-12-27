@@ -83,6 +83,8 @@ public final class Menus implements Listener {
 		} else {
 			// The servers that had the menus before 1.6 get the language menu once
 			DefaultMenus.writeLanguage(folder);
+			// And the ones that had them before 1.8.1, the menu of the time and the weather
+			DefaultMenus.writeSky(folder);
 		}
 
 		Map<String, Menu> loaded = new LinkedHashMap<>();
@@ -117,6 +119,14 @@ public final class Menus implements Listener {
 
 	public static boolean exists(String name) {
 		return name != null && menus.containsKey(name.trim().toLowerCase(Locale.ROOT));
+	}
+
+	/**
+	 * The name of the menu that is open for this player, null without one.
+	 */
+	public static String current(Player p) {
+		Session s = session(p.getOpenInventory().getTopInventory());
+		return s == null ? null : s.menu.name;
 	}
 
 	/* ------------------------------------------------------------------ opening */

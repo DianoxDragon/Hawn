@@ -49,7 +49,7 @@ abstract class ToolCommand extends BukkitCommand {
 			return true;
 		}
 
-		if (sender instanceof Player && !sender.hasPermission(permission)) {
+		if (sender instanceof Player && !permitted(sender, permission)) {
 			MessageUtils.MessageNoPermission((Player) sender, permission);
 			return true;
 		}
@@ -65,6 +65,13 @@ abstract class ToolCommand extends BukkitCommand {
 	 */
 	boolean moduleOn() {
 		return true;
+	}
+
+	/**
+	 * The player may use this command (since 1.8.1: some are open to everybody).
+	 */
+	boolean permitted(CommandSender sender, String permission) {
+		return sender.hasPermission(permission);
 	}
 
 	/**

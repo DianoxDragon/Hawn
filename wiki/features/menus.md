@@ -8,10 +8,14 @@ description: >-
 
 Since Hawn 1.5, the `Menus/` folder holds your menus: one file per menu, the name of the file is the name of the menu (`Menus/servers.yml` is the menu `servers`). A menu opens with its own command, with a [join item](custom-join-items.md), or with the `[menu]: <name>` [action](../basics/actions.md) anywhere in Hawn.
 
-The first time, Hawn writes two examples in the language of the server:
+The first time, Hawn writes four menus:
 
 * `Menus/servers.yml`: the server selector opened by the compass of the join items, with the number of players of each server.
-* `Menus/profile.yml`: the profile opened by the head of the join items and by `/profile`. It shows what a menu can do: the head and the placeholders of the player, the fly and the speed with three items on the same slot (on, off, or locked without the permission), the player hider with an action for the left click and one for the right click, a condition to click with its message, live items, `[menu]`, `[refresh]` and `[back]`.
+* `Menus/profile.yml`: the profile opened by the head of the join items and by `/profile`. It shows what a menu can do: the head and the placeholders of the player, the fly and the speed with three items on the same slot (on, off, or locked without the permission), the player hider with an action for the left click and one for the right click, a condition to click with its message, live items, `[menu]`, `[refresh]` and `[back]`. Since 1.8.1, it also opens the [cosmetics](cosmetics.md) and the menu of the sky.
+* `Menus/language.yml`: the choice of the language, opened by `/language` (see [below](#the-language-menu)).
+* `Menus/sky.yml`: the time and the weather that the player sees, opened by `/option time` (since 1.8.1, see [Player tools](player-tools.md#the-menu-of-the-sky)).
+
+The menu of `/cosmetics` is not one of them: it is built from the files of `Cosmetics/`.
 
 {% hint style="info" %}
 The format looks like DeluxeMenus, with the words of Hawn (`Title`, `Material`, `Lore`...) and its [actions](../basics/actions.md). Every option is optional, except `Items`.
@@ -182,7 +186,9 @@ The examples of Hawn use them: "Click to join" blinks in `servers.yml`, and the 
 
 `Menus/language.yml` (since Hawn 1.6) is opened by `/language` and by the book of the profile. Each language has two items on its slot: the one shown when it is chosen (`View-Requirements: '%player_language_choice% == fr_FR'`), and the one to click. Its texts are keys of `Translations/` (`{lang_menu.<key>}`), shown in the language of each player, like those of `servers.yml` and `profile.yml` on the new installations.
 
-To get the three example menus back, delete the whole `Menus/` folder and type `/hawn reload`: `servers.yml`, `profile.yml` and `language.yml` are written again (since 1.6.2 for `language.yml`). A `language.yml` deleted alone is not written again, so that a server without a language menu stays without one.
+`Menus/sky.yml` (since Hawn 1.8.1) works the same way for the [time and the weather](player-tools.md#the-menu-of-the-sky) that the player sees.
+
+To get the four example menus back, delete the whole `Menus/` folder and type `/hawn reload`: `servers.yml`, `profile.yml`, `language.yml` and `sky.yml` are written again (since 1.6.2 for `language.yml`). A `language.yml` or a `sky.yml` deleted alone is not written again, so that a server without this menu stays without it.
 
 ## Commands and permissions
 

@@ -106,7 +106,7 @@ public class PlaceHolders {
 		return str;
 	}
 
-	private static String yesNo(Player p, boolean value) {
+	public static String yesNo(Player p, boolean value) {
 		return ConfigMGeneral.getConfig(p).getString(value ? "Placeholders.Yes" : "Placeholders.No", value ? "&ayes" : "&cno");
 	}
 
@@ -232,6 +232,10 @@ public class PlaceHolders {
 		str = fr.dianox.hawn.modules.pvp.PvPMode.placeholders(str, p);
 		str = fr.dianox.hawn.modules.cosmetics.Cosmetics.placeholders(str, p);
 		str = fr.dianox.hawn.modules.moderation.Moderation.placeholders(str, p);
+		// Since 1.8.1
+		str = fr.dianox.hawn.modules.players.Afk.placeholders(str, p);
+		str = fr.dianox.hawn.modules.players.PlayerSky.placeholders(str, p);
+		str = fr.dianox.hawn.modules.players.PlayTime.placeholders(str, p);
 
 	    if (str.contains("%bungee_total%")) {
 	        if (Main.getInstance().getBungApi().PlayerCountVar.containsKey("ALL")) {
@@ -470,6 +474,7 @@ public class PlaceHolders {
         // Since 1.7: %parkour_top_...% (no player)
         str = fr.dianox.hawn.modules.parkour.Parkours.placeholders(str, null);
         str = fr.dianox.hawn.modules.pvp.PvPMode.placeholders(str, null);
+        str = fr.dianox.hawn.modules.players.Afk.placeholders(str, null);
 
         if (str.contains("%bungee_total%")) {
             if (Main.getInstance().getBungApi().PlayerCountVar.containsKey("ALL")) {

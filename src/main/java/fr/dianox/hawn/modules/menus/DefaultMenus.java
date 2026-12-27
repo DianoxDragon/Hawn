@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Locale;
+import java.util.function.Function;
 
 /**
  * The menus written the first time (no Menus/ folder): the server selector of the compass, and the profile of the head
@@ -28,6 +29,7 @@ final class DefaultMenus {
 		save(new File(folder, "profile.yml"), profile(t));
 		// Since 1.6.2: a Menus folder written again (deleted by the admin) gets its language menu too, whatever the lock
 		writeLanguage(folder, true);
+		writeSky(folder, true);
 	}
 
 	/**
@@ -39,20 +41,118 @@ final class DefaultMenus {
 	}
 
 	private static void writeLanguage(File folder, boolean newFolder) {
-		File lock = new File(Main.getInstance().getDataFolder(), "StockageInfo/LanguageMenu.lock");
+		writeOnce(folder, newFolder, "language.yml", "LanguageMenu.lock", DefaultMenus::language);
+	}
+
+	/**
+	 * The menu of the time and the weather that the player sees (since 1.8.1), written once too (StockageInfo/SkyMenu.lock).
+	 */
+	static void writeSky(File folder) {
+		writeSky(folder, false);
+	}
+
+	private static void writeSky(File folder, boolean newFolder) {
+		writeOnce(folder, newFolder, "sky.yml", "SkyMenu.lock", DefaultMenus::sky);
+	}
+
+	private static void writeOnce(File folder, boolean newFolder, String name, String lockName, Function<String[], String> content) {
+		File lock = new File(Main.getInstance().getDataFolder(), "StockageInfo/" + lockName);
 		if (lock.exists() && !newFolder) {
 			return;
 		}
-		File file = new File(folder, "language.yml");
+		File file = new File(folder, name);
 		if (!file.exists()) {
-			save(file, language(fr.dianox.hawn.utility.DefaultTranslations.placeholders()));
+			save(file, content.apply(fr.dianox.hawn.utility.DefaultTranslations.placeholders()));
 		}
 		try {
 			lock.getParentFile().mkdirs();
 			lock.createNewFile();
 		} catch (IOException e) {
-			Main.getInstance().getLogger().warning("StockageInfo/LanguageMenu.lock could not be written: " + e);
+			Main.getInstance().getLogger().warning("StockageInfo/" + lockName + " could not be written: " + e);
 		}
+	}
+
+	/**
+	 * Like the languages: each choice twice on its slot, shown as chosen or to click.
+	 */
+	private static String sky(String[] t) {
+		StringBuilder s = new StringBuilder();
+		s.append("# The time and the weather that the player sees (since 1.8.1), only on their screen.\n")
+				.append("# Opened by the sunflower of the profile ([menu]: sky), by /option time and by /option weather.\n")
+				.append("# The texts {lang_text.<key>} are in Translations/<language>.yml.\n")
+				.append("# Documentation: https://hawn.gitbook.io/hawn/features/player-tools\n")
+				.append("Title: '{lang_text.sky-title}'\n")
+				.append("Rows: 4\n")
+				.append("Open:\n")
+				.append("  Actions:\n")
+				.append("  - '[sounds]: BLOCK_CHEST_OPEN'\n")
+				.append("Fill: GRAY_STAINED_GLASS_PANE\n")
+				.append("Items:\n")
+				.append("  now:\n")
+				.append("    Slot: 4\n")
+				.append("    Material: SUNFLOWER\n")
+				.append("    Name: '{lang_text.sky}'\n")
+				.append("    Lore:\n")
+				.append("    - '{lang_text.sky-time}%player_time_name%'\n")
+				.append("    - '{lang_text.sky-weather}%player_weather_name%'\n")
+				.append("    - '{lang_text.sky-only-you}'\n")
+				.append("  # The time: a name, an hour (20:30) or a number of ticks after \"option time\"\n");
+		choice(s, t, "time", "sunrise", 10, "PINK_DYE");
+		choice(s, t, "time", "day", 11, "YELLOW_DYE");
+		choice(s, t, "time", "noon", 12, "GLOWSTONE_DUST");
+		choice(s, t, "time", "sunset", 13, "ORANGE_DYE");
+		choice(s, t, "time", "night", 14, "BLUE_DYE");
+		choice(s, t, "time", "midnight", 15, "BLACK_DYE");
+		choice(s, t, "time", "world", 16, "GRASS_BLOCK");
+		s.append("  # The weather\n");
+		choice(s, t, "weather", "sun", 21, "DANDELION");
+		choice(s, t, "weather", "rain", 22, "WATER_BUCKET");
+		choice(s, t, "weather", "world", 23, "GRASS_BLOCK");
+		s.append("  back:\n")
+				.append("    Slot: 27\n")
+				.append("    Material: ARROW\n")
+				.append("    Name: ").append(q("&c" + t[22])).append("\n")
+				.append("    Lore:\n")
+				.append("    - ").append(q("&7" + t[23])).append("\n")
+				.append("    Actions:\n")
+				.append("    - '[back]'\n")
+				.append("  close:\n")
+				.append("    Slot: 35\n")
+				.append("    Material: BARRIER\n")
+				.append("    Name: ").append(q("&c" + t[6])).append("\n")
+				.append("    Actions:\n")
+				.append("    - '[close]'\n");
+		return s.toString();
+	}
+
+	private static void choice(StringBuilder s, String[] t, String what, String id, int slot, String material) {
+		boolean world = id.equals("world");
+		String key = world ? what + "-world" : id;
+		s.append("  ").append(key).append("-chosen:\n")
+				.append("    Slot: ").append(slot).append("\n")
+				.append("    Material: ").append(material).append("\n")
+				.append("    Name: '{lang_text.sky-").append(id).append("}'\n")
+				.append("    Lore:\n")
+				.append("    - ").append("'{lang_text.sky-chosen}'").append("\n")
+				.append("    Glow: true\n")
+				.append("    Priority: 1\n")
+				.append("    View-Requirements:\n")
+				.append("    - '%player_").append(what).append("_choice% == ").append(world ? "server" : id).append("'\n")
+				.append("  ").append(key).append(":\n")
+				.append("    Slot: ").append(slot).append("\n")
+				.append("    Material: ").append(material).append("\n")
+				.append("    Name: '{lang_text.sky-").append(id).append("}'\n")
+				.append("    Lore:\n")
+				.append("    - ").append("'{lang_text.sky-click}'").append("\n")
+				.append("    Priority: 2\n")
+				.append("    Click-Requirements:\n")
+				.append("      Conditions:\n")
+				.append("      - 'permission: hawn.command.optionplayer.").append(what).append("'\n")
+				.append("      Deny:\n")
+				.append("      - ").append(q("%prefix% &c" + t[19])).append("\n")
+				.append("    Actions:\n")
+				.append("    - '[command-player]: option ").append(what).append(' ').append(world ? "reset" : id).append("'\n")
+				.append("    - '[refresh]'\n");
 	}
 
 	// code, name in the language itself, banner
@@ -260,6 +360,8 @@ final class DefaultMenus {
 				.append("    - ").append(q("&7" + t[11] + ": &f#%player_join_number%")).append("\n")
 				.append("    - ").append(q("&7" + t[12] + ": &f%player_connections%")).append("\n")
 				.append("    - ").append(q("&7" + t[13] + ": &f%player_level%")).append("\n")
+				// Since 1.8.1
+				.append("    - '{lang_text.time-played}: &f%player_playtime%'\n")
 				.append("    Update: true\n");
 
 		// Fly and speed: on, off, or locked without the permission (three items on the same slot)
@@ -297,6 +399,26 @@ final class DefaultMenus {
 				.append("    Material: CLOCK\n")
 				.append("    Name: ").append(q("&a" + t[21] + ": &f%online%/%max_players%")).append("\n")
 				.append("    Update: true\n")
+				.append("  # The cosmetics, the time and the weather that the player sees (since 1.8.1)\n")
+				.append("  cosmetics:\n")
+				.append("    Slot: 29\n")
+				.append("    Material: ENDER_CHEST\n")
+				.append("    Name: '{lang_text.cosmetics-item}'\n")
+				.append("    Lore:\n")
+				.append("    - '{lang_text.cosmetics-item-lore}'\n")
+				.append("    Actions:\n")
+				.append("    - '[cosmetics]'\n")
+				.append("  sky:\n")
+				.append("    Slot: 33\n")
+				.append("    Material: SUNFLOWER\n")
+				.append("    Name: '{lang_text.sky}'\n")
+				.append("    Lore:\n")
+				.append("    - '{lang_text.sky-time}%player_time_name%'\n")
+				.append("    - '{lang_text.sky-weather}%player_weather_name%'\n")
+				.append("    - '{lang_text.sky-lore}'\n")
+				.append("    Update: true\n")
+				.append("    Actions:\n")
+				.append("    - '[menu]: sky'\n")
 				.append("  # The language of the messages (since 1.6)\n")
 				.append("  language:\n")
 				.append("    Slot: 31\n")

@@ -91,9 +91,18 @@ The [toasts](../features/announcements.md#toast) need the same plugin, PacketEve
 
 ### A cosmetic is chosen but doesn't show
 
-* A hat never takes the place of a real helmet: take it off.
+* A hat or an outfit never takes the place of a real piece of armour: take it off.
 * The cosmetics are off in the worlds of `Cosmetics.Disabled-Worlds`, in spectator and in the [PvP mode](../features/pvp-mode.md).
 * A trail only shows when the player moves (`Trails.Only-When-Moving`).
+* An arrival effect plays once per join, and not again within 30 seconds (`Arrivals.Cooldown-Seconds`).
+
+### /msg says that the player is not here
+
+`/msg` reaches the players of the same server only, and a vanished player is not found. To write to a player of another lobby, use the plugin of your proxy.
+
+### /afk or /msg is not the one of Hawn
+
+Another plugin has it too (EssentialsX...): it is [left to it](../basics/commands-management.md#commands-that-another-plugin-also-has). The startup report lists these commands. To keep the one of Hawn, add it to `Keep-Hawn-Commands` in `general.yml`.
 
 ### /warn or /kick doesn't do what it did before
 
