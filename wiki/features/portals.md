@@ -1,5 +1,6 @@
 ---
 description: Areas that run actions when a player walks into them, to send players to a server, a warp or a menu.
+tagTitle: Lobby portals to another server, a warp or a menu
 ---
 
 # Portals

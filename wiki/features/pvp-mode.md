@@ -2,6 +2,7 @@
 description: >-
   A sword in the hotbar: held for three seconds, it lets the player fight the
   others who hold it too, and only them.
+tagTitle: PvP mode for the lobby, with a sword to hold
 ---
 
 # PvP mode

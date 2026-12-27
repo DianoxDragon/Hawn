@@ -1,5 +1,6 @@
 ---
-description: Quick answers to frequent questions.
+description: Is Hawn free, does it run on Folia, does it work with EssentialsX, is it an alternative to DeluxeHub, how to make a server selector... Quick answers to frequent questions.
+tagTitle: FAQ of the lobby plugin (versions, Folia, EssentialsX, price)
 ---
 
 # FAQ
@@ -17,6 +18,22 @@ Yes. The development stopped in July 2020 (the "Goodbye" update on Spigot) and *
 <summary>Is Hawn free?</summary>
 
 Yes, all of it: there is no premium version. The source code is on [GitHub](https://github.com/DianoxDragon/Hawn).
+
+</details>
+
+<details>
+
+<summary>What is Hawn?</summary>
+
+Hawn is a free hub / lobby plugin for Minecraft servers. It handles the whole lobby in one plugin: spawns, join messages, hotbar items, menus and a server selector, scoreboards, tab lists, holograms, NPCs, parkours, portals, cosmetics, chat, moderation, protections and worlds. See [everything it can do](../README.md#what-hawn-can-do).
+
+</details>
+
+<details>
+
+<summary>Is Hawn an alternative to DeluxeHub?</summary>
+
+Yes. Both are free and open source, and both have menus, join items, scoreboards, holograms, jump pads and double jump. Hawn adds NPCs, parkours, portals, a PvP mode, cosmetics, warps, a chat format, moderation, a world manager and the language of each player. DeluxeHub is simpler to configure and has far more users. See [Lobby plugins compared](../getting-started/lobby-plugins-compared.md), also with Akropolis and Phoenix Lobby. There is no tool to import the files of another lobby plugin.
 
 </details>
 

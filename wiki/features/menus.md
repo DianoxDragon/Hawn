@@ -2,6 +2,7 @@
 description: >-
   Your own menus: a server selector, a profile, a shop of links... One file per
   menu in Menus/, opened by a command, a join item or an action.
+tagTitle: Lobby menus and server selector for Minecraft servers
 ---
 
 # Menus

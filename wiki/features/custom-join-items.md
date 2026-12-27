@@ -2,6 +2,7 @@
 description: >-
   Give items when players join (server selector, profile head, books, armour)
   and use the special items: player visibility, lobby bow, fun gun.
+tagTitle: Join items, server selector and hide players item
 ---
 
 # Custom join items

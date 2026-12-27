@@ -1,6 +1,6 @@
 # Table of contents
 
-* [Welcome](README.md)
+* [Hawn, the all-in-one hub and lobby plugin](README.md "Welcome")
 
 ## Getting started
 
@@ -8,6 +8,7 @@
 * [Welcome setup](getting-started/welcome-setup.md)
 * [Files and folders](getting-started/files.md)
 * [Updating from an older version](getting-started/updating.md)
+* [Lobby plugins compared](getting-started/lobby-plugins-compared.md)
 
 ## Configuration basics
 

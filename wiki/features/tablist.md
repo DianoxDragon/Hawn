@@ -2,6 +2,7 @@
 description: >-
   An animated header and footer for the player list (Tab key), chosen by world
   and by permission.
+tagTitle: Animated tab list per world and permission
 ---
 
 # Tab list

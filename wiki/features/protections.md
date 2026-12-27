@@ -2,6 +2,7 @@
 description: >-
   Protect the players (damage, hunger, items, death) and the lobby (build,
   item frames, interactions, buckets), with WorldGuard support.
+tagTitle: Lobby protections (build, damage, hunger, items)
 ---
 
 # Protections

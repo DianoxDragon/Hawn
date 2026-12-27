@@ -1,5 +1,6 @@
 ---
-description: Send players to other servers and show the player count of your network.
+description: Send the players of the lobby to other servers with BungeeCord or Velocity, and show the player count of your network.
+tagTitle: Lobby plugin with BungeeCord and Velocity
 ---
 
 # BungeeCord / Velocity

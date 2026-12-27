@@ -2,6 +2,7 @@
 description: >-
   Unlimited animated scoreboards, chosen by world and by permission, with
   changing lines and scrolling text.
+tagTitle: Animated scoreboards per world and permission
 ---
 
 # Scoreboards

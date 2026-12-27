@@ -2,6 +2,7 @@
 description: >-
   Particle trails, hats, outfits, auras and arrival effects chosen in a menu, one
   permission per cosmetic.
+tagTitle: Lobby cosmetics (trails, hats, outfits, auras)
 ---
 
 # Cosmetics

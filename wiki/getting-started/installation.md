@@ -1,5 +1,6 @@
 ---
-description: Install Hawn on your server and check that it runs correctly.
+description: Install the Hawn lobby plugin on a Spigot, Paper, Purpur or Folia server (1.16.5 to 26.4), and check that it runs correctly.
+tagTitle: How to install a lobby plugin on Spigot, Paper or Folia
 ---
 
 # Installation
@@ -20,7 +21,7 @@ Versions older than 1.16.5 (1.8 → 1.16.4) are not supported anymore since Hawn
 
 ## Install the plugin
 
-1. Download `Hawn-<version>.jar` from the [Spigot page](https://www.spigotmc.org/resources/hawn-hub-lobby-management.66907/).
+1. Download `Hawn-<version>.jar` from the [Spigot page](https://www.spigotmc.org/resources/hawn-all-in-one-hub-lobby-plugin.66907/) or from [Hangar](https://hangar.papermc.io/DianoxDragon/Hawn).
 2. Stop your server.
 3. Put the jar in the `plugins` folder of your server.
 4. Start the server.

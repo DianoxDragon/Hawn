@@ -6,7 +6,15 @@ The most powerful and overkill lobby / hub plugin... and can fit any server type
 
 ## Download
 
-If you wish to download the plugin, please go to the [spigot page](https://www.spigotmc.org/resources/hawn-all-in-one-hub-lobby-plugin.66907/)
+If you wish to download the plugin, please go to the [spigot page](https://www.spigotmc.org/resources/hawn-all-in-one-hub-lobby-plugin.66907/) or to [Hangar](https://hangar.papermc.io/DianoxDragon/Hawn). Hawn is free, without a premium version.
+
+## Documentation
+
+* [Wiki](https://hawn.gitbook.io/hawn/): every feature, every option
+* [Installation](https://hawn.gitbook.io/hawn/getting-started/installation)
+* [Commands](https://hawn.gitbook.io/hawn/reference/commands) and [permissions](https://hawn.gitbook.io/hawn/reference/permissions)
+* [Compared with DeluxeHub, Akropolis and Phoenix Lobby](https://hawn.gitbook.io/hawn/getting-started/lobby-plugins-compared)
+* [FAQ](https://hawn.gitbook.io/hawn/help/faq)
 
 ## Supported versions
 

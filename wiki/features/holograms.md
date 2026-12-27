@@ -1,5 +1,6 @@
 ---
 description: Text floating at a place, in the language and with the placeholders of each player.
+tagTitle: Lobby holograms with placeholders and animations
 ---
 
 # Holograms

@@ -1,5 +1,6 @@
 ---
 description: Parkours with a clock, checkpoints, records and rewards, for the lobby.
+tagTitle: Lobby parkour with checkpoints, records and rewards
 ---
 
 # Parkour

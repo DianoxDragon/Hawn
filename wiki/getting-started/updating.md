@@ -1,5 +1,5 @@
 ---
-description: What to check when you update Hawn, from 1.1.x to 1.2, from 1.2 to 1.3, from 1.3 to 1.4, within 1.4 (1.4.1 to 1.4.9), from 1.4 to 1.5, within 1.5 (1.5.1 to 1.5.7), from 1.5 to 1.6, within 1.6 (1.6.1, 1.6.2), from 1.6 to 1.7, within 1.7 (1.7.1, 1.7.2), from 1.7 to 1.8, and within 1.8 (1.8.1).
+description: What to check when you update Hawn, version by version, from 1.1.x to 1.8.1.
 ---
 
 # Updating from an older version

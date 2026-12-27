@@ -1,12 +1,13 @@
 ---
-description: Hawn is an all-in-one hub / lobby plugin for Spigot, Paper, Purpur and Folia servers.
+description: Hawn is a free, open source hub and lobby plugin for Minecraft 1.16.5 to 26.4 (Spigot, Paper, Purpur, Folia), with menus, NPCs, parkour, scoreboards, cosmetics, chat and protections in one jar.
+tagTitle: Hawn, free all-in-one hub and lobby plugin for Minecraft
 ---
 
-# Welcome
+# Hawn, the all-in-one hub and lobby plugin
 
 ![Hawn - Hub/Lobby Management](.gitbook/assets/meephawn.png)
 
-Hawn turns a fresh server into a ready-to-use lobby: spawns, join messages, items in the hotbar, menus, scoreboards, tab list, holograms, NPCs, parkours, portals, protections, jump pads, a world manager and much more. Almost everything is optional and can be configured per world.
+**Hawn is a free and open source hub / lobby plugin for Minecraft servers** (Spigot, Paper, Purpur and Folia, from 1.16.5 to 26.4, with a single jar). It turns a fresh server into a ready-to-use lobby: spawns, join messages, items in the hotbar, menus, scoreboards, tab list, holograms, NPCs, parkours, portals, protections, jump pads, a world manager and much more. Almost everything is optional and can be configured per world.
 
 {% hint style="info" %}
 This wiki documents **Hawn 1.8.1 BETA**: the [player tools](features/player-tools.md) (AFK, private messages, time played, own time and weather) and the outfits, auras and arrival effects of the [cosmetics](features/cosmetics.md) are new. If you update from an older version, read [Updating from an older version](getting-started/updating.md) first: a few behaviours change (since 1.6.1, a command that another plugin also has is left to it).
@@ -14,7 +15,9 @@ This wiki documents **Hawn 1.8.1 BETA**: the [player tools](features/player-tool
 
 ## Download
 
-Hawn is available on [Spigot](https://www.spigotmc.org/resources/hawn-all-in-one-hub-lobby-plugin.66907/), Modrinth and Hangar. The source code is on [GitHub](https://github.com/DianoxDragon/Hawn).
+Hawn is available on [Spigot](https://www.spigotmc.org/resources/hawn-all-in-one-hub-lobby-plugin.66907/) and [Hangar](https://hangar.papermc.io/DianoxDragon/Hawn), and soon on Modrinth. It is free, without a premium version. The source code is on [GitHub](https://github.com/DianoxDragon/Hawn) (GPL v3).
+
+You hesitate with DeluxeHub, Akropolis or Phoenix Lobby? See [Lobby plugins compared](getting-started/lobby-plugins-compared.md), with what Hawn doesn't have.
 
 ## Supported versions
 

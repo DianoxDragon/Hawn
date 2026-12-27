@@ -2,6 +2,7 @@
 description: >-
   Jump pads, double jump, coloured signs, emoji signs, clickable action signs,
   custom fireworks, and since 1.7.1 /launch, /counter, /sit and /glow.
+tagTitle: Jump pads, double jump and signs for the lobby
 ---
 
 # Lobby fun: jump pads, double jump, signs

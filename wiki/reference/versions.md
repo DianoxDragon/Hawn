@@ -2,6 +2,7 @@
 description: >-
   Which version of Hawn runs on which version of Minecraft, server software and
   Java, since Hawn 1.0.0 BETA.
+tagTitle: Lobby plugin versions for Minecraft 1.8 to 26.4
 ---
 
 # Minecraft versions

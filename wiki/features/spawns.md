@@ -2,6 +2,7 @@
 description: >-
   Create as many spawns as you want, choose a default spawn, a first-join
   spawn and a VIP spawn, and configure /spawn.
+tagTitle: Lobby spawns, first-join spawn and /spawn
 ---
 
 # Spawns

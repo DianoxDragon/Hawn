@@ -1,5 +1,6 @@
 ---
-description: NPCs with the skin of a player, a name above them, and actions on a click.
+description: Lobby NPCs with the skin of a player, a name above them, and actions on a click, such as opening the server selector.
+tagTitle: Lobby NPCs with a skin and click actions
 ---
 
 # NPCs
