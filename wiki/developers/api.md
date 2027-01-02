@@ -19,11 +19,11 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.github.DianoxDragon.Hawn:hawn-api:<version>")
+    compileOnly("com.github.DianoxDragon:Hawn:<version>")
 }
 ```
 
-`<version>` is a tag of the [repository](https://github.com/DianoxDragon/Hawn) or the first ten characters of a commit. Never put the API in your own jar: it is already in Hawn.
+`<version>` is a tag of the [repository](https://github.com/DianoxDragon/Hawn) or the first ten characters of a commit, from 1.9.0. Only the API is in it, not the plugin. Never put the API in your own jar: it is already in Hawn.
 
 In your `plugin.yml`:
 
