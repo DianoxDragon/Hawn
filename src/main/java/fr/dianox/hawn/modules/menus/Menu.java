@@ -26,6 +26,11 @@ public final class Menu {
 	final List<String> openActions;
 	final List<String> closeActions;
 	final int refresh;
+	// Since 1.9.0: a dialog of the game (Type: DIALOG), its text and its columns; false: a chest for Bedrock too
+	final boolean dialog;
+	final List<String> text;
+	final int columns;
+	final boolean bedrock;
 	final MenuItem fill;
 	final List<MenuItem> items = new ArrayList<>();
 	// The items of each slot, in the order of their priority
@@ -53,7 +58,11 @@ public final class Menu {
 		this.name = name;
 		this.title = c.getString("Title", name);
 		this.type = type(c.getString("Type", null));
-		this.size = type == null ? 9 * Math.max(1, Math.min(6, c.getInt("Rows", 3))) : type.getDefaultSize();
+		this.dialog = isDialog(c);
+		this.text = c.getStringList("Text");
+		this.columns = Math.max(1, Math.min(10, c.getInt("Columns", 2)));
+		this.bedrock = c.getBoolean("Bedrock-Form", true);
+		this.size = type == null ? 9 * rows(c) : type.getDefaultSize();
 		this.commands = new ArrayList<>();
 		if (c.isList("Open.Commands")) {
 			for (String s : c.getStringList("Open.Commands")) commands.add(command(s));
@@ -92,6 +101,7 @@ public final class Menu {
 			if (!section.isConfigurationSection(key)) continue;
 			MenuItem item = new MenuItem(key, "Items." + key, section.getConfigurationSection(key), size, order++);
 			items.add(item);
+			if (dialog && item.slots.isEmpty()) item.slots.addAll(free(bySlot.keySet(), size));
 			for (int slot : item.slots) {
 				bySlot.computeIfAbsent(slot, s -> new ArrayList<>()).add(item);
 			}
@@ -176,6 +186,29 @@ public final class Menu {
 	private static String command(String s) {
 		String c = s.trim().toLowerCase(Locale.ROOT);
 		return c.startsWith("/") ? c.substring(1) : c;
+	}
+
+	static boolean isDialog(YamlConfiguration c) {
+		return "DIALOG".equalsIgnoreCase(c.getString("Type", "").trim());
+	}
+
+	/**
+	 * Rows: 3 when it is not written; as many as needed for a dialog, whose items don't need a Slot.
+	 */
+	static int rows(YamlConfiguration c) {
+		ConfigurationSection items = c.getConfigurationSection("Items");
+		int normal = !isDialog(c) || items == null ? 3 : (items.getKeys(false).size() + 8) / 9;
+		return Math.max(1, Math.min(6, c.getInt("Rows", normal)));
+	}
+
+	/**
+	 * The first empty slot: where an item without a Slot goes when a dialog is shown as a chest. Empty when it is full.
+	 */
+	static List<Integer> free(java.util.Set<Integer> used, int size) {
+		for (int slot = 0; slot < size; slot++) {
+			if (!used.contains(slot)) return Collections.singletonList(slot);
+		}
+		return Collections.emptyList();
 	}
 
 	/**

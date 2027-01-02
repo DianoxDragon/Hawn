@@ -276,7 +276,7 @@ public class ITAdminAMConfig {
         Config.set("Holograms.No-PacketEvents", java.util.Arrays.asList("%prefix% &cGli ologrammi hanno bisogno del plugin &ePacketEvents&c: modrinth.com/plugin/packetevents"));
         Config.set("Holograms.Bad-Name", java.util.Arrays.asList("%prefix% &cIl nome di un ologramma: lettere, numeri, _ e -"));
         Config.set("Command.Help.Hawn-Hologram", "Mostra un testo in un luogo, nella lingua di ogni giocatore");
-        Config.set("Menus.Usage", java.util.Arrays.asList("%prefix% &7/hawn menu open <menu> [giocatore] &8| &7list"));
+        Config.set("Menus.Usage", java.util.Arrays.asList("%prefix% &7/hawn menu open <menu> [giocatore] &8| &7edit [menu] &8| &7list"));
         Config.set("Menus.Opened", java.util.Arrays.asList("%prefix% &7Il menu &e%arg 1% &7è aperto per &e%arg 2%"));
         Config.set("Menus.Not-Opened", java.util.Arrays.asList("%prefix% &cIl menu &e%arg 1% &cnon è stato aperto per &e%arg 2% &c(permesso o mondo)"));
         Config.set("Menus.List", java.util.Arrays.asList("%prefix% &7Menu: &e%arg 1%"));

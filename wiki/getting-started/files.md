@@ -37,6 +37,8 @@ plugins/Hawn/
 │   └── Utility/                Lists: fireworks, books, emojis, signs
 ├── Moderation/                 Moderation.yml: /mute, /kick, /warn (since 1.8.0)
 ├── Cosmetics/                  Trails, hats, outfits, auras and arrivals of /cosmetics (since 1.8.0)
+├── Music/                      Music.yml, and Songs/ for your .nbs files (since 1.9.0)
+├── Windows.yml                 Dialogs, forms of Bedrock, rules to accept (since 1.9.0)
 ├── CustomJoinItem/             Items given on join and the special items
 ├── Menus/                      One file per menu (since 1.5): servers.yml, profile.yml, language.yml, sky.yml
 ├── Holograms/                  One file per hologram (since 1.6)
@@ -127,6 +129,18 @@ Since Hawn 1.8.0. Each folder is a module that one option turns off.
 | `Cosmetics/Outfits.yml`     | The outfits (since 1.8.1).                                    |
 | `Cosmetics/Auras.yml`       | The auras of particles (since 1.8.1).                         |
 | `Cosmetics/Arrivals.yml`    | The effects of an arrival (since 1.8.1).                      |
+
+## Music/ and Windows.yml
+
+Since Hawn 1.9.0.
+
+| File              | Content                                                       |
+| ----------------- | ------------------------------------------------------------- |
+| `Music/Music.yml` | The radio, the volume, the names of the songs. See [Music](../features/music.md). |
+| `Music/Songs/`    | Your `.nbs` files.                                            |
+| `Windows.yml`     | The dialogs, the forms of Bedrock and the rules to accept. See [Dialogs, forms and rules](../features/windows.md). |
+
+The copies made by the [editor](../features/editor.md#nothing-is-lost) are in `StockageInfo/Backups/`.
 
 ## CustomJoinItem/
 

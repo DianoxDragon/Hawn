@@ -4,3 +4,6 @@ plugins {
 }
 
 rootProject.name = "Hawn"
+
+// The API for the other plugins (since 1.9.0)
+include("hawn-api")

@@ -21,6 +21,8 @@ Every command can be disabled or aliased, see [Commands management](../basics/co
 | `/hawn npc <create/delete/list/info/movehere/rename/skin/addaction/removeaction/enable/disable>` · `/hawn npcs` | `hawn.admin.command.npc` | The [NPCs](../features/npcs.md) (since 1.7). |
 | `/hawn parkour <create/setstart/setend/addcheckpoint/removecheckpoint/delete/list/info/top/reset/enable/disable>` · `/hawn parkours` | `hawn.admin.command.parkour` | The [parkours](../features/parkour.md) (since 1.7). |
 | `/hawn schedule <list/run>` · `/hawn schedules` | `hawn.admin.command.schedule` | The [schedules](../features/schedules.md) (since 1.7.2). |
+| `/hawn menu edit [menu]` | `hawn.admin.command.menu.edit` | The [editor](../features/editor.md) of the menus (since 1.9.0). |
+| `/hawn items` · `/hawn joinitems` | `hawn.admin.command.items` | The [editor](../features/editor.md#changing-the-join-items) of the join items (since 1.9.0). |
 | `/hawn portal <pos1/pos2/create/delete/list/info/addaction/removeaction/fill/clear/enable/disable>` · `/hawn portals` | `hawn.admin.command.portal` | The [portals](../features/portals.md) (since 1.7). |
 | `/checkaccount <player>` · `/checka`       | `hawn.command.checkaccount`                       | Shows the stored information of a player.          |
 | `/kickall`                                 | `hawn.command.kickall`                            | Kicks every player (except `hawn.command.bypass.kickall`). |
@@ -114,6 +116,8 @@ Since Hawn 1.8.0, see [Staff tools](../features/staff-tools.md).
 | `/flyspeed [0-10]` · `/fs`                 | `hawn.command.optionplayer.flyspeed`     | Toggles or sets your fly speed.                  |
 | `/scoreboard [set/keep/list] [scoreboard]` | `hawn.command.scoreboard.toggle` (see [Scoreboards](../features/scoreboards.md#scoreboard)) | Manages your scoreboard. |
 | `/cosmetics [trails/hats/outfits/auras/arrivals/off]` | `hawn.command.cosmetics`                 | The menu of the [cosmetics](../features/cosmetics.md) (since 1.8.0). |
+| `/music [radio/shuffle/random/skip/stop]` · `/music play <song>` · `/music volume <0-100>` | `hawn.command.music` | The [music](../features/music.md) (since 1.9.0). |
+| `/music play <song> <player>` · `/music stop <player>` | `hawn.command.music.others` | The music of another player (since 1.9.0). |
 | `/help [category] [page]` · `/?`           | `hawn.command.help` + `hawn.command.help.<category>` | [Custom help](../features/custom-commands.md#help). |
 
 ### Player tools

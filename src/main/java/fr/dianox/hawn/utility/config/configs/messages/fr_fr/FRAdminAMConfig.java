@@ -272,7 +272,7 @@ public class FRAdminAMConfig {
         Config.set("Holograms.No-PacketEvents", java.util.Arrays.asList("%prefix% &cLes hologrammes ont besoin du plugin &ePacketEvents&c: modrinth.com/plugin/packetevents"));
         Config.set("Holograms.Bad-Name", java.util.Arrays.asList("%prefix% &cLe nom d'un hologramme : lettres, chiffres, _ et -"));
         Config.set("Command.Help.Hawn-Hologram", "Afficher un texte à un endroit, dans la langue de chaque joueur");
-        Config.set("Menus.Usage", java.util.Arrays.asList("%prefix% &7/hawn menu open <menu> [joueur] &8| &7list"));
+        Config.set("Menus.Usage", java.util.Arrays.asList("%prefix% &7/hawn menu open <menu> [joueur] &8| &7edit [menu] &8| &7list"));
         Config.set("Menus.Opened", java.util.Arrays.asList("%prefix% &7Le menu &e%arg 1% &7est ouvert pour &e%arg 2%"));
         Config.set("Menus.Not-Opened", java.util.Arrays.asList("%prefix% &cLe menu &e%arg 1% &cn'a pas été ouvert pour &e%arg 2% &c(permission ou monde)"));
         Config.set("Menus.List", java.util.Arrays.asList("%prefix% &7Menus : &e%arg 1%"));

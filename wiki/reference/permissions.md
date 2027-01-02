@@ -38,6 +38,7 @@ hawn.cosmetic.hat.<hat>                # each hat
 hawn.cosmetic.outfit.<outfit>          # each outfit
 hawn.cosmetic.aura.<aura>              # each aura
 hawn.cosmetic.arrival.<arrival>        # each arrival effect
+hawn.command.music                     # /music
 hawn.command.afk                       # /afk
 hawn.command.playtime                  # /playtime
 hawn.command.seen                      # /seen
@@ -65,6 +66,8 @@ hawn.command.optionplayer.weather      # /option weather
 | `hawn.admin.command.debug`            | `/hawn debug` (since 1.4.8)                                |
 | `hawn.admin.command.rank`             | `/hawn rank` (since 1.4.8)                                 |
 | `hawn.admin.command.menu`             | `/hawn menu` (since 1.5)                                   |
+| `hawn.admin.command.menu.edit`        | `/hawn menu edit`: an editor can run console commands with an item, give it to people you trust (since 1.9.0) |
+| `hawn.admin.command.items`            | `/hawn items`: the same for the join items (since 1.9.0)   |
 | `hawn.admin.command.hologram`         | `/hawn hologram` (since 1.6)                               |
 | `hawn.admin.command.npc`              | `/hawn npc` (since 1.7)                                    |
 | `hawn.admin.command.parkour`          | `/hawn parkour` (since 1.7)                                |
@@ -123,6 +126,9 @@ hawn.command.optionplayer.weather      # /option weather
 | `hawn.command.warnings.other`                | `/warnings <player>` and their history           |
 | `hawn.command.warnings.remove`               | `/warnings <player> remove` and `clear`          |
 | `hawn.command.cosmetics`                     | `/cosmetics` (since 1.8.0)                       |
+| `hawn.command.music`                         | `/music` (since 1.9.0)                           |
+| `hawn.command.music.radio`                   | Skip the song of the radio, for everybody        |
+| `hawn.command.music.others`                  | `/music play <song> <player>`, `/music stop <player>` |
 | `hawn.command.afk` / `.ptime` / `.pweather` / `.seen` | `/afk`, `/ptime`, `/pweather`, `/seen` (since 1.8.1) |
 | `hawn.command.playtime`                      | `/playtime`: your own time (since 1.8.1)         |
 | `hawn.command.playtime.other`                | `/playtime <player>` (since 1.8.1)               |
@@ -231,6 +237,7 @@ hawn.command.optionplayer.weather      # /option weather
 | `hawn.cosmetic.trail.<name>`        | One trail of the [cosmetics](../features/cosmetics.md) (since 1.8.0) |
 | `hawn.cosmetic.hat.<name>`          | One hat (since 1.8.0)                                        |
 | `hawn.cosmetic.outfit.<name>` / `.aura.<name>` / `.arrival.<name>` | One outfit, one aura, one arrival effect (since 1.8.1) |
+| `hawn.music.song.<song>`            | A song with `Permission: true` in `Music/Music.yml` (since 1.9.0) |
 | `hawn.afk.bypass`                   | Not sent away after a long AFK (`Afk.Long`, since 1.8.1)     |
 | `hawn.fun.boots.flying`             | Diamond boots while flying                                   |
 | `hawn.sign.color`                   | Colours on signs                                             |

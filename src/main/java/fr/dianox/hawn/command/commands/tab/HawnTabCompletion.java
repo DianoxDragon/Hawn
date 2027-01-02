@@ -20,7 +20,7 @@ public class HawnTabCompletion implements TabCompleter {
 
 		if (args.length == 1) {
 			return Tab.of(args, "parse", "nightvision", "noclip", "spawnmanager", "urgent", "reload", "slotview", "editplayer",
-				"hooks", "debug", "rank", "menu", "hologram", "portal", "parkour", "npc", "schedule", "setup", "info", "version", "about", "donors", "tps", "build", "maintenance", "help");
+				"hooks", "debug", "rank", "menu", "items", "hologram", "portal", "parkour", "npc", "schedule", "setup", "info", "version", "about", "donors", "tps", "build", "maintenance", "help");
 		}
 
 		if (args.length >= 2 && (args[0].equalsIgnoreCase("menu") || args[0].equalsIgnoreCase("menus"))) {

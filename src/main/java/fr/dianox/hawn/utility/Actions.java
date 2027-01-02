@@ -13,6 +13,7 @@ import java.util.function.Consumer;
  * [delay[ticks]]: line, [chance[percent]]: line, [broadcast]: text, [sound]: SOUND volume pitch, [title[in,stay,out]]: title //n subtitle.
  * Since 1.7.1: [launch] or [launch]: power height, [counter]: seconds [radius].
  * Since 1.8.0: [cosmetics] and [cosmetics]: hats.
+ * Since 1.9.0: [music] and [music]: radio.
  * Since 1.7.2: [bossbar]: text and [bossbar[colour,style,ticks]]: text, [toast]: text and [toast[icon,frame]]: text.
  */
 public final class Actions {
@@ -42,6 +43,13 @@ public final class Actions {
 			if (ThreadLocalRandom.current().nextDouble(100) < number(chance[0], 100)) {
 				run.accept(chance[1]);
 			}
+			return true;
+		}
+
+		// Since 1.9.0: [confirm[Buy it for 100 coins?]]: the rest of the line runs when the player clicks on yes
+		String[] confirm = split(line, "[confirm[");
+		if (confirm != null) {
+			fr.dianox.hawn.modules.windows.Windows.confirm(p, confirm[0], () -> run.accept(confirm[1]));
 			return true;
 		}
 
@@ -83,6 +91,18 @@ public final class Actions {
 		if (line.startsWith("[cosmetics]")) {
 			String rest = line.substring("[cosmetics]".length());
 			fr.dianox.hawn.modules.cosmetics.Cosmetics.action(p, rest.startsWith(":") ? rest.substring(1) : "");
+			return true;
+		}
+
+		if (line.startsWith("[rules]")) {
+			fr.dianox.hawn.modules.windows.Rules.show(p);
+			return true;
+		}
+
+		// Since 1.9.0: [music], or [music]: radio | random | shuffle | skip | stop | volume 50 | play nyan-cat
+		if (line.startsWith("[music]")) {
+			String rest = line.substring("[music]".length());
+			fr.dianox.hawn.modules.music.Music.action(p, rest.startsWith(":") ? rest.substring(1) : "");
 			return true;
 		}
 

@@ -177,6 +177,8 @@ public class ConfigManager {
 		fr.dianox.hawn.utility.config.configs.PlayerToolsConfig.load();
 		fr.dianox.hawn.utility.config.configs.ModerationConfig.load();
 		fr.dianox.hawn.utility.config.configs.CosmeticsConfig.load();
+		fr.dianox.hawn.utility.config.configs.MusicConfig.load();
+		fr.dianox.hawn.utility.config.configs.WindowsConfig.load();
 		fr.dianox.hawn.utility.config.configs.customjoinitem.SpecialCjiPvPMode.load();
 		configfile.put("C-Suicide", "Commands/Suicide.yml");
 		configfilereverse.put(plugin.getDataFolder() + "/" + "Commands/Suicide.yml", "C-Suicide");

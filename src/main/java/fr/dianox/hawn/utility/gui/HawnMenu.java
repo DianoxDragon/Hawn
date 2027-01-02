@@ -30,7 +30,11 @@ public final class HawnMenu implements InventoryHolder {
 		// The menus of the Menus/ folder (since 1.5)
 		MENU,
 		// Since 1.8.0: /cosmetics
-		COSMETICS;
+		COSMETICS,
+		// Since 1.9.0: the editor of the menus and of the join items, and /music
+		EDITOR, MUSIC,
+		// A window with buttons, for the games without dialogs
+		WINDOW;
 
 		public boolean isWorldManager() {
 			return name().startsWith("WORLD_");

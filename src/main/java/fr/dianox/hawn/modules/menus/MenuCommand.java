@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * /hawn menu (since 1.5): open &lt;menu&gt; [player], list.
+ * /hawn menu (since 1.5): open &lt;menu&gt; [player], list, and since 1.9.0 edit [menu].
  */
 public final class MenuCommand {
 
@@ -26,6 +26,18 @@ public final class MenuCommand {
 				say(sender, "Menus.None");
 			} else {
 				say(sender, "Menus.List", String.join(", ", Menus.all().keySet()));
+			}
+			return;
+		}
+
+		// Since 1.9.0: the editor
+		if (sub.equals("edit")) {
+			if (!(sender instanceof Player)) {
+				say(sender, "Menus.Usage");
+			} else if (!sender.hasPermission(fr.dianox.hawn.modules.editor.Editor.MENUS)) {
+				MessageUtils.MessageNoPermission((Player) sender, fr.dianox.hawn.modules.editor.Editor.MENUS);
+			} else {
+				fr.dianox.hawn.modules.editor.MenuEditor.open((Player) sender, args.length > 2 ? args[2] : null);
 			}
 			return;
 		}
@@ -64,10 +76,10 @@ public final class MenuCommand {
 	public static List<String> tab(String[] args) {
 		List<String> out = new ArrayList<>();
 		if (args.length == 2) {
-			for (String s : new String[] {"open", "list"}) {
+			for (String s : new String[] {"open", "edit", "list"}) {
 				if (s.startsWith(args[1].toLowerCase(Locale.ROOT))) out.add(s);
 			}
-		} else if (args.length == 3 && args[1].equalsIgnoreCase("open")) {
+		} else if (args.length == 3 && (args[1].equalsIgnoreCase("open") || args[1].equalsIgnoreCase("edit"))) {
 			for (String menu : Menus.all().keySet()) {
 				if (menu.startsWith(args[2].toLowerCase(Locale.ROOT))) out.add(menu);
 			}

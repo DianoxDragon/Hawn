@@ -76,7 +76,10 @@ public class WarpCommand extends BukkitCommand {
 					float yaw = (float) WarpListConfig.getConfig().getDouble("Coordinated." + args[0] + ".Yaw");
 					float pitch = (float) WarpListConfig.getConfig().getDouble("Coordinated." + args[0] + ".Pitch");
 
-					Tasks.teleportAsync(target, new org.bukkit.Location(w, x, y, z, yaw, pitch));
+					org.bukkit.Location to = fr.dianox.hawn.ApiImpl.teleporting(target, fr.dianox.hawn.api.event.HawnTeleportEvent.Type.WARP, args[0], new org.bukkit.Location(w, x, y, z, yaw, pitch));
+					// Another plugin keeps the player where they are
+					if (to == null) return true;
+					Tasks.teleportAsync(target, to);
 
 					if (ConfigMMsg.getConfig().getBoolean("Warp.Tp.Other-Sender.Enable")) {
 						for (String msg: ConfigMMsg.getConfig().getStringList("Warp.Tp.Other-Sender.Messages")) {
@@ -314,7 +317,10 @@ public class WarpCommand extends BukkitCommand {
 			float yaw = (float) WarpListConfig.getConfig().getDouble("Coordinated." + tp + ".Yaw");
 			float pitch = (float) WarpListConfig.getConfig().getDouble("Coordinated." + tp + ".Pitch");
 
-			Tasks.teleportAsync(sender, new org.bukkit.Location(w, x, y, z, yaw, pitch));
+			org.bukkit.Location to = fr.dianox.hawn.ApiImpl.teleporting(sender, fr.dianox.hawn.api.event.HawnTeleportEvent.Type.WARP, tp, new org.bukkit.Location(w, x, y, z, yaw, pitch));
+			// Another plugin keeps the player where they are
+			if (to == null) return;
+			Tasks.teleportAsync(sender, to);
 
 			if (ConfigMMsg.getConfig().getBoolean("Warp.Tp.Self.Enable")) {
 				for (String msg: ConfigMMsg.getConfig(sender).getStringList("Warp.Tp.Self.Messages")) {
@@ -340,7 +346,10 @@ public class WarpCommand extends BukkitCommand {
 			float yaw = (float) WarpListConfig.getConfig().getDouble("Coordinated." + tp + ".Yaw");
 			float pitch = (float) WarpListConfig.getConfig().getDouble("Coordinated." + tp + ".Pitch");
 
-			Tasks.teleportAsync(other, new org.bukkit.Location(w, x, y, z, yaw, pitch));
+			org.bukkit.Location to = fr.dianox.hawn.ApiImpl.teleporting(other, fr.dianox.hawn.api.event.HawnTeleportEvent.Type.WARP, tp, new org.bukkit.Location(w, x, y, z, yaw, pitch));
+			// Another plugin keeps the player where they are
+			if (to == null) return;
+			Tasks.teleportAsync(other, to);
 
 			if (ConfigMMsg.getConfig().getBoolean("Warp.Tp.Other-Sender.Enable")) {
 				for (String msg: ConfigMMsg.getConfig(sender).getStringList("Warp.Tp.Other-Sender.Messages")) {

@@ -11,7 +11,7 @@ Since Hawn 1.2, a single jar runs on every supported version of Minecraft: take 
 
 ## Hawn × Minecraft
 
-| Minecraft          | Hawn 1.0.0 → 1.0.5 | Hawn 1.0.6 → 1.1.6 | Hawn 1.2 → 1.5.7 | Hawn 1.6.0 → 1.7.0 | Hawn 1.7.1 → 1.8.1 |
+| Minecraft          | Hawn 1.0.0 → 1.0.5 | Hawn 1.0.6 → 1.1.6 | Hawn 1.2 → 1.5.7 | Hawn 1.6.0 → 1.7.0 | Hawn 1.7.1 → 1.9.0 |
 | ------------------ | :----------------: | :----------------: | :--------------: | :----------------: | :----------------: |
 | 1.8 → 1.12.2       | ✅                 | ✅                 | ❌               | ❌                 | ❌                 |
 | 1.13 → 1.15.2      | ✅                 | ✅                 | ❌               | ❌                 | ❌                 |
@@ -55,6 +55,7 @@ Each version of Hawn is tested before it comes out, with bots. The details are i
 
 | Hawn          | Tested on |
 | ------------- | --------- |
+| 1.9.0         | Spigot and Paper 26.4.1, Folia 26.3 and Paper 1.16.5 (Java 8), all with bots |
 | 1.8.1         | Spigot and Paper 26.4.1, Folia 26.3 and Paper 1.16.5 (Java 8), all with bots; MySQL with two servers; with EssentialsX |
 | 1.8.0         | Spigot and Paper 26.4, Folia 26.3 and Paper 1.16.5 (Java 8), all with bots, and a real client of 26.4; MySQL with three servers; behind Velocity |
 | 1.7.2         | Spigot and Paper 26.4, Folia 26.3 and Paper 1.16.5 (Java 8), all with bots |

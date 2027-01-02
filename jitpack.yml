@@ -1,0 +1,5 @@
+# https://jitpack.io: only the API of Hawn is published there
+jdk:
+  - openjdk17
+install:
+  - ./gradlew :hawn-api:publishToMavenLocal

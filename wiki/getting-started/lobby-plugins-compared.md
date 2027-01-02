@@ -10,23 +10,23 @@ tagTitle: Minecraft lobby plugins compared (Hawn, DeluxeHub, Akropolis, Phoenix)
 This page compares Hawn with three other all-in-one hub / lobby plugins for Minecraft servers: **DeluxeHub**, **Akropolis** and **Phoenix Lobby**. It also says when one of them is a better choice than Hawn.
 
 {% hint style="info" %}
-**Who writes this?** The author of Hawn, so read it with that in mind. Hawn was tested; the others were read, not installed: the source code of DeluxeHub and Akropolis, the documentation of Phoenix Lobby. Checked on **27 December 2026**. Something is wrong or out of date? [Open an issue](https://github.com/DianoxDragon/Hawn/issues) and it will be corrected.
+**Who writes this?** The author of Hawn, so read it with that in mind. Hawn was tested; the others were read, not installed: the source code of DeluxeHub and Akropolis, the documentation of Phoenix Lobby. Checked on **28 December 2026**. Something is wrong or out of date? [Open an issue](https://github.com/DianoxDragon/Hawn/issues) and it will be corrected.
 {% endhint %}
 
 ## Which one should I choose?
 
 * **Hawn**: you want a free plugin that covers the whole lobby (menus, NPCs, parkour, portals, cosmetics, chat, moderation, worlds), or your server runs Spigot or an older version (1.16.5 and newer), or your players speak several languages.
 * **DeluxeHub**: you want the essentials with a short configuration, from the plugin with by far the most users of the four.
-* **Akropolis**: you run a recent Paper server (1.21.6 or newer), you like DeluxeHub, and you want MiniMessage everywhere, music or a PvP mode.
-* **Phoenix Lobby**: you are ready to pay for an editor in the game, forms for Bedrock players, a queue to join the servers, or a developer API.
+* **Akropolis**: you run a recent Paper server (1.21.6 or newer), you like DeluxeHub, and you want MiniMessage everywhere.
+* **Phoenix Lobby**: you want almost everything set in the game, a queue to join the servers, an anti-bot, or more types of NPCs. Its free Lite version lets you try it.
 
 ## At a glance
 
 |                    | Hawn | DeluxeHub | Akropolis | Phoenix Lobby |
 | ------------------ | ---- | --------- | --------- | ------------- |
-| Price              | Free | Free | Free | €19.99, once |
+| Price              | Free | Free | Free | €19.99, once, or a free Lite version (10 NPCs, 5 holograms, 3 menus) |
 | Source code        | Open (GPL v3) | Open (GPL v3) | Open (GPL v3) | Paid licence |
-| Version compared   | 1.8.1 BETA (December 2026) | 3.8.6 (October 2026) | 1.10.5 (May 2026) | 3.11.0 (December 2026) |
+| Version compared   | 1.9.0 BETA (December 2026) | 3.8.6 (October 2026) | 1.10.5 (May 2026) | 3.12.2 (December 2026) |
 | Minecraft versions | 1.16.5 → 26.4 | 1.19 → 26.3 | 1.21.6 → 26.1.2 | 1.20.4 → 26.4 |
 | Spigot             | ✅ | Up to 3.8.5 (26.2) | ❌ | ✅ |
 | Paper              | ✅ | ✅ | ✅ | ✅ |
@@ -53,7 +53,7 @@ This page compares Hawn with three other all-in-one hub / lobby plugins for Mine
 | Portals to a server, a warp or a menu | ✅ | ❌ | ❌ | ❌ |
 | PvP mode | ✅ | ❌ | ✅ | ✅ |
 | Cosmetics (trails, hats, outfits, auras) | ✅ | ❌ | ❌ | ❌ |
-| Music | ❌ | ❌ | ➖ with NoteBlockAPI | ✅ |
+| Music | ✅ | ❌ | ➖ with NoteBlockAPI | ✅ |
 | Boss bar announcements | ✅ | ❌ | ✅ | ✅ |
 | Chat format | ✅ | ❌ | ✅ | ✅ |
 | Anti-swear | ✅ | ✅ | ✅ | ➖ words to add |
@@ -63,16 +63,17 @@ This page compares Hawn with three other all-in-one hub / lobby plugins for Mine
 | Maintenance mode | ✅ | ❌ | ❌ | ✅ |
 | World manager (create, import, delete) | ✅ | ❌ | ❌ | ❌ |
 | The language of each player | ✅ 7 languages | ❌ | ❌ | ❌ |
-| Editor in the game | ➖ admin panel and commands | ❌ | ❌ | ✅ |
-| Forms for Bedrock players | ❌ | ❌ | ❌ | ✅ |
+| Editor in the game | ➖ menus and join items | ❌ | ❌ | ✅ |
+| Forms for Bedrock players | ✅ with Floodgate | ❌ | ❌ | ✅ |
 | Queue to join a server | ❌ | ❌ | ❌ | ✅ |
 | Anti-bot and anti-VPN | ❌ | ❌ | ❌ | ✅ |
-| Developer API | ❌ | ❌ | ❌ | ✅ |
+| Developer API | ✅ | ❌ | ❌ | ✅ |
 
 ## What Hawn doesn't have
 
-* No **developer API**, no **forms for Bedrock players** and no **menu editor** in the game: the menus are written in files.
-* No **music**, no **queue** and no **anti-bot**.
+* No **queue** to join a server and no **anti-bot**.
+* The **editor in the game** changes the menus and the join items. The rest is in files, or in commands (holograms, NPCs, parkours, portals).
+* The **developer API** and the **forms for Bedrock players** are new (December 2026): few servers have used them yet.
 * The holograms, the NPCs and the toasts need the free plugin [PacketEvents](https://modrinth.com/plugin/packetevents).
 * No **bans**: the [moderation](../features/moderation.md) mutes, kicks and warns, and leaves the bans to the plugins made for them.
 * Hawn is still in **BETA**, and has far fewer users than DeluxeHub. Its development stopped in 2020 and started again in October 2026: see the [changelog](../help/changelog.md).

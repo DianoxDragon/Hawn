@@ -45,6 +45,8 @@ This compiles Hawn against the newest Paper API (a JDK 25 is downloaded automati
 | `src/main/java/fr/dianox/hawn/hook`         | PlaceholderAPI, WorldGuard, LuckPerms                  |
 | `src/paper`                                 | Listeners of the Paper events and MiniMessage, compiled against the Paper API, loaded only on Paper (shipped) |
 | `src/main/resources/config-comments.txt`    | The comments written above the options of the configuration files (1.18.1+) |
+| `src/spigot`                                | The dialogs of Spigot 1.21.6+, loaded only there (since 1.9.0) |
+| `hawn-api`                                  | The [API](api.md) for the other plugins, shipped in the jar (since 1.9.0) |
 | `wiki`                                      | This wiki (synchronised with GitBook)                  |
 
 The default configuration files are not resources: each file is created by a class of `utility/config/configs` (`Config.set(...)` calls) the first time Hawn starts.

@@ -275,7 +275,7 @@ public class NLAdminAMConfig {
         Config.set("Holograms.No-PacketEvents", java.util.Arrays.asList("%prefix% &cDe holograms hebben de plugin &ePacketEvents &cnodig: modrinth.com/plugin/packetevents"));
         Config.set("Holograms.Bad-Name", java.util.Arrays.asList("%prefix% &cDe naam van een hologram: letters, cijfers, _ en -"));
         Config.set("Command.Help.Hawn-Hologram", "Een tekst tonen op een plek, in de taal van elke speler");
-        Config.set("Menus.Usage", java.util.Arrays.asList("%prefix% &7/hawn menu open <menu> [speler] &8| &7list"));
+        Config.set("Menus.Usage", java.util.Arrays.asList("%prefix% &7/hawn menu open <menu> [speler] &8| &7edit [menu] &8| &7list"));
         Config.set("Menus.Opened", java.util.Arrays.asList("%prefix% &7Het menu &e%arg 1% &7is geopend voor &e%arg 2%"));
         Config.set("Menus.Not-Opened", java.util.Arrays.asList("%prefix% &cHet menu &e%arg 1% &cis niet geopend voor &e%arg 2% &c(permissie of wereld)"));
         Config.set("Menus.List", java.util.Arrays.asList("%prefix% &7Menu's: &e%arg 1%"));

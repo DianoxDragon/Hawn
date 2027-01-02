@@ -24,6 +24,8 @@ public final class MenuItem {
 	final boolean glow;
 	final String itemModel;
 	final Integer customModelData;
+	// The image of its button in a Bedrock form (since 1.9.0)
+	final String bedrockImage;
 	final boolean update;
 	final int priority;
 	final List<String> view;
@@ -51,6 +53,7 @@ public final class MenuItem {
 		this.glow = c.getBoolean("Glow");
 		this.itemModel = c.getString("Item-Model", null);
 		this.customModelData = c.isInt("Custom-Model-Data") ? c.getInt("Custom-Model-Data") : null;
+		this.bedrockImage = c.getString("Bedrock-Image", null);
 		this.update = c.getBoolean("Update");
 		// Without a priority, the order of the file
 		this.priority = c.isInt("Priority") ? c.getInt("Priority") : 100000 + order;

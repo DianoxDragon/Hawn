@@ -790,6 +790,27 @@ public class NLConfigMMsg {
         Config.set("Cosmetics.Not-Here.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Je cosmetica zijn hier niet te zien, ze komen vanzelf terug"}));
         Config.set("Cosmetics.Helmet.Enable", true);
         Config.set("Cosmetics.Helmet.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Doe je helm af om de hoed te zien"}));
+        // Since 1.9.0
+        Config.set("Music.Now-Playing.Enable", true);
+        Config.set("Music.Now-Playing.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Nu te horen: &b%song% &8- &7%author%"}));
+        Config.set("Music.Off.Enable", true);
+        Config.set("Music.Off.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7De muziek is uit"}));
+        Config.set("Music.Volume.Enable", true);
+        Config.set("Music.Volume.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7Volume van de muziek: &e%volume%%"}));
+        Config.set("Music.Unknown.Enable", true);
+        Config.set("Music.Unknown.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cEr is geen nummer &e%song%"}));
+        Config.set("Music.Locked.Enable", true);
+        Config.set("Music.Locked.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cJe hebt het nummer &r%song% &cniet"}));
+        Config.set("Music.Empty.Enable", true);
+        Config.set("Music.Empty.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cEr is geen nummer om te spelen"}));
+        Config.set("Music.No-Radio.Enable", true);
+        Config.set("Music.No-Radio.Messages", java.util.Arrays.asList(new String[] {"%prefix% &cEr is hier geen radio"}));
+        Config.set("Music.Skip-Radio.Enable", true);
+        Config.set("Music.Skip-Radio.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7De radio is voor iedereen dezelfde. &e/music shuffle &7speelt de nummers alleen voor jou"}));
+        Config.set("Music.Other-Play.Enable", true);
+        Config.set("Music.Other-Play.Messages", java.util.Arrays.asList(new String[] {"%prefix% &e%player% &7hoort &b%song%"}));
+        Config.set("Music.Other-Off.Enable", true);
+        Config.set("Music.Other-Off.Messages", java.util.Arrays.asList(new String[] {"%prefix% &7De muziek van &e%player% &7is uit"}));
         Config.set("Moderation.Kick.Screen", java.util.Arrays.asList(new String[] {"&cJe bent gekickt door &e%staff%", "", "&f%reason%"}));
         Config.set("Moderation.Words.Permanent", "permanent");
         Config.set("Moderation.Words.No-Reason", "geen reden gegeven");

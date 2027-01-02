@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "fr.dianox"
-version = "1.8.1-Beta"
+version = "1.9.0-Beta"
 
 repositories {
     mavenCentral()
@@ -15,6 +15,7 @@ repositories {
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://repo.nexomc.com/releases")
     maven("https://repo.codemc.io/repository/maven-releases/")
+    maven("https://repo.opencollab.dev/main/")
 }
 
 // Newest server API, only used by the "checkLatestApi" task
@@ -24,6 +25,12 @@ val latestApi: Configuration = configurations.create("latestApi")
 // Hawn loads them only on a Paper server that has these events; Spigot keeps the Bukkit ones.
 val paper: SourceSet = sourceSets.create("paper")
 configurations.named(paper.compileClasspathConfigurationName) {
+    attributes { attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25) }
+}
+
+// The dialogs of Spigot 1.21.6+ (since 1.9.0), loaded only on a server that has them. Paper has its own API for them.
+val spigot: SourceSet = sourceSets.create("spigot")
+configurations.named(spigot.compileClasspathConfigurationName) {
     attributes { attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25) }
 }
 
@@ -45,11 +52,21 @@ dependencies {
     "paperCompileOnly"("com.nexomc:nexo:1.29.1") { isTransitive = false }
 
 
+    "spigotCompileOnly"("org.spigotmc:spigot-api:26.4.1-R0.1-SNAPSHOT")
+    "spigotCompileOnly"(sourceSets.main.get().output)
+
+    // The forms of the Bedrock players (since 1.9.0), with the Floodgate plugin
+    compileOnly("org.geysermc.floodgate:api:2.2.5-SNAPSHOT") { isTransitive = false }
+    compileOnly("org.geysermc.cumulus:cumulus:1.1.2") { isTransitive = false }
+
     // The holograms (since 1.6): packets of entities that don't exist on the server, with the PacketEvents plugin
     compileOnly("com.github.retrooper:packetevents-spigot:2.14.0")
 
     // Permissions of a player who is not connected yet (new Paper connection event)
     compileOnly("net.luckperms:api:5.4")
+
+    // Shipped as it is, so that the other plugins find it
+    implementation(project(":hawn-api"))
 
     // Shaded & relocated
     implementation("com.github.cryptomorin:XSeries:14.1.0")
@@ -91,6 +108,11 @@ tasks {
         options.release.set(16)
     }
 
+    named<JavaCompile>("compileSpigotJava") {
+        javaCompiler.set(project.javaToolchains.compilerFor { languageVersion.set(JavaLanguageVersion.of(25)) })
+        options.release.set(21)
+    }
+
     processResources {
         filteringCharset = "UTF-8"
         // Without it, Gradle keeps the old plugin.yml when only the version changes
@@ -102,6 +124,7 @@ tasks {
 
     shadowJar {
         from(paper.output)
+        from(spigot.output)
         archiveClassifier.set("")
         archiveFileName.set("Hawn-${project.version}.jar")
         val base = "fr.dianox.hawn.libs"
@@ -110,6 +133,7 @@ tasks {
         relocate("org.bstats", "$base.bstats")
         minimize {
             exclude(dependency("com.github.cryptomorin:XSeries:.*"))
+            exclude(project(":hawn-api"))
         }
         exclude("META-INF/maven/**", "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
     }

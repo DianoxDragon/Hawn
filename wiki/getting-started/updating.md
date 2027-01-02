@@ -1,5 +1,5 @@
 ---
-description: What to check when you update Hawn, version by version, from 1.1.x to 1.8.1.
+description: What to check when you update Hawn, version by version, from 1.1.x to 1.9.0.
 ---
 
 # Updating from an older version
@@ -12,6 +12,16 @@ description: What to check when you update Hawn, version by version, from 1.1.x 
 4. Start the server.
 
 Your configuration files are kept: Hawn creates the files that don't exist yet and, since 1.3, adds the options missing from your files (the console lists them). Your values are never changed.
+
+## From 1.8 to 1.9
+
+1.9.0 keeps your files and adds the new options. Nothing changes for your players until you decide it. Check these points:
+
+* **The [music](../features/music.md)** is on, but nothing plays by itself: give `hawn.command.music` to your players, or set `On-Join.Play: RADIO` in `Music/Music.yml`. `Music.Enable: false` turns it off. If another plugin has `/music`, it keeps it.
+* **The [Bedrock players](../features/windows.md#bedrock-players)** get forms in place of the chests, when Floodgate is on this server. `Bedrock.Forms: false` in `Windows.yml` keeps the chests.
+* **The [editor](../features/editor.md)** needs its own permissions: `hawn.admin.command.menu.edit` and `hawn.admin.command.items`. `hawn.admin.command.menu` alone doesn't give it.
+* **The [rules to accept](../features/windows.md#rules-to-accept)** are off.
+* **Your join items and your menus don't change**: the shortcuts to the music (a jukebox in the hotbar, a button in the profile) are only in the new installations. [Copy them](../features/music.md#shortcuts) to have them too.
 
 ## Within 1.8 (1.8.1)
 

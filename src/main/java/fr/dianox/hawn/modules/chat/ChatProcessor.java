@@ -91,6 +91,9 @@ public final class ChatProcessor {
 		}
 		// The new text of an option of the admin panel (since 1.5.2)
 		return GuiSystem.captureChat(p, text) || fr.dianox.hawn.utility.gui.ValueEditor.captureChat(p, text)
+				// Since 1.9.0: the rules not accepted yet, a text asked by the editor
+				|| fr.dianox.hawn.modules.windows.Rules.captureChat(p)
+				|| fr.dianox.hawn.modules.editor.Editor.captureChat(p, text)
 				// Since 1.8.0: /mute
 				|| fr.dianox.hawn.modules.moderation.Moderation.blockChat(p)
 				// and /staffchat

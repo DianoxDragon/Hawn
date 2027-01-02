@@ -293,7 +293,7 @@ public class ConfigMAdmin {
         Config.set("Holograms.No-PacketEvents", java.util.Arrays.asList("%prefix% &cThe holograms need the plugin &ePacketEvents&c: modrinth.com/plugin/packetevents"));
         Config.set("Holograms.Bad-Name", java.util.Arrays.asList("%prefix% &cThe name of a hologram: letters, numbers, _ and -"));
         Config.set("Command.Help.Hawn-Hologram", "Show text at a place, in the language of each player");
-        Config.set("Menus.Usage", java.util.Arrays.asList("%prefix% &7/hawn menu open <menu> [player] &8| &7list"));
+        Config.set("Menus.Usage", java.util.Arrays.asList("%prefix% &7/hawn menu open <menu> [player] &8| &7edit [menu] &8| &7list"));
         Config.set("Menus.Opened", java.util.Arrays.asList("%prefix% &7The menu &e%arg 1% &7is open for &e%arg 2%"));
         Config.set("Menus.Not-Opened", java.util.Arrays.asList("%prefix% &cThe menu &e%arg 1% &cwas not opened for &e%arg 2% &c(permission or world)"));
         Config.set("Menus.List", java.util.Arrays.asList("%prefix% &7Menus: &e%arg 1%"));

@@ -56,6 +56,7 @@ public final class HawnMetrics {
 		add(modules, "PvP mode", joinItems && fr.dianox.hawn.modules.pvp.PvPMode.enabled());
 		add(modules, "Moderation", fr.dianox.hawn.modules.moderation.Moderation.enabled());
 		add(modules, "Cosmetics", fr.dianox.hawn.modules.cosmetics.Cosmetics.enabled());
+		add(modules, "Music", fr.dianox.hawn.modules.music.Music.enabled());
 		// Since 1.8.1
 		add(modules, "AFK", fr.dianox.hawn.modules.players.Afk.enabled());
 		add(modules, "Private messages", fr.dianox.hawn.utility.config.configs.PlayerToolsConfig.on("Msg"));

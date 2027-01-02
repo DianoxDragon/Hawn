@@ -115,6 +115,8 @@ Since Hawn 1.8.0.
 | `%pvp_players%`          | How many players are in the PvP mode                    |
 | `%cosmetic_trail%` · `%cosmetic_hat%` | The [cosmetics](../features/cosmetics.md) they wear, empty without one |
 | `%cosmetic_outfit%` · `%cosmetic_aura%` · `%cosmetic_arrival%` | The same for the outfit, the aura and the arrival effect (since 1.8.1) |
+| `%music_song%` · `%music_author%` | The song a player listens to and its author, empty in silence (since 1.9.0) |
+| `%music_mode%` · `%music_volume%` | What they chose (`radio`, `shuffle`...) and their volume (since 1.9.0) |
 
 {% hint style="info" %}
 The vanished players are not counted by `%online%`, `%online_<world>%`, `%player_world_online%` and `%staff_online%`: the number would give them away. A world that doesn't exist leaves `%online_<world>%` as it is written.

@@ -275,7 +275,7 @@ public class DEAdminAMConfig {
         Config.set("Holograms.No-PacketEvents", java.util.Arrays.asList("%prefix% &cDie Hologramme brauchen das Plugin &ePacketEvents&c: modrinth.com/plugin/packetevents"));
         Config.set("Holograms.Bad-Name", java.util.Arrays.asList("%prefix% &cDer Name eines Hologramms: Buchstaben, Zahlen, _ und -"));
         Config.set("Command.Help.Hawn-Hologram", "Einen Text an einem Ort zeigen, in der Sprache jedes Spielers");
-        Config.set("Menus.Usage", java.util.Arrays.asList("%prefix% &7/hawn menu open <Menü> [Spieler] &8| &7list"));
+        Config.set("Menus.Usage", java.util.Arrays.asList("%prefix% &7/hawn menu open <Menü> [Spieler] &8| &7edit [Menü] &8| &7list"));
         Config.set("Menus.Opened", java.util.Arrays.asList("%prefix% &7Das Menü &e%arg 1% &7ist für &e%arg 2% &7geöffnet"));
         Config.set("Menus.Not-Opened", java.util.Arrays.asList("%prefix% &cDas Menü &e%arg 1% &cwurde für &e%arg 2% &cnicht geöffnet (Berechtigung oder Welt)"));
         Config.set("Menus.List", java.util.Arrays.asList("%prefix% &7Menüs: &e%arg 1%"));

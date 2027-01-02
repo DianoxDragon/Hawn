@@ -24,12 +24,15 @@
 * [Join and quit](features/join-and-quit.md)
 * [Custom join items](features/custom-join-items.md)
 * [Menus](features/menus.md)
+* [Editor in the game](features/editor.md)
+* [Dialogs, forms and rules](features/windows.md)
 * [Holograms](features/holograms.md)
 * [NPCs](features/npcs.md)
 * [Parkour](features/parkour.md)
 * [Portals](features/portals.md)
 * [PvP mode](features/pvp-mode.md)
 * [Cosmetics](features/cosmetics.md)
+* [Music](features/music.md)
 * [Player options](features/player-options.md)
 * [Player tools](features/player-tools.md)
 * [Scoreboards](features/scoreboards.md)
@@ -75,3 +78,4 @@
 ## Developers
 
 * [Building from source](developers/building.md)
+* [Developer API](developers/api.md)

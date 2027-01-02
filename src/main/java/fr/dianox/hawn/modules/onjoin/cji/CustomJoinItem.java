@@ -197,6 +197,24 @@ public class CustomJoinItem {
 		give(p, true);
 	}
 
+	/**
+	 * The join items taken back and given again (since 1.9.0, after a change with the editor). The objects of the player
+	 * are never touched.
+	 */
+	public static void again(Player p) {
+		if (fr.dianox.hawn.modules.pvp.PvPMode.in(p)) {
+			return;
+		}
+		for (int slot = 0; slot <= 40; slot++) {
+			ItemStack current = p.getInventory().getItem(slot);
+			String id = JoinItemTag.id(current);
+			if (id != null && (id.startsWith("Custom-Join-Item.") || specialOf(current) != null)) {
+				p.getInventory().setItem(slot, null);
+			}
+		}
+		give(p, true);
+	}
+
 	// The option of a special item (its tag): Special-HidePlayers, Special-FunGun, Special-LobbyBow, Special-Grappling,
 	// Special-PearlMount; null for another item
 	private static String specialOf(ItemStack item) {

@@ -103,6 +103,8 @@ public class Reload {
 		fr.dianox.hawn.utility.config.configs.PlayerToolsConfig.load();
 		fr.dianox.hawn.utility.config.configs.ModerationConfig.load();
 		fr.dianox.hawn.utility.config.configs.CosmeticsConfig.load();
+		fr.dianox.hawn.utility.config.configs.MusicConfig.load();
+		fr.dianox.hawn.utility.config.configs.WindowsConfig.load();
 		fr.dianox.hawn.utility.config.configs.customjoinitem.SpecialCjiPvPMode.load();
 		EnderChestCommandConfig.reloadConfig();
 		InvSeeCommandConfig.reloadConfig();
@@ -209,6 +211,7 @@ public class Reload {
 		fr.dianox.hawn.modules.staff.StaffNetwork.load();
 		fr.dianox.hawn.modules.pvp.PvPMode.load();
 		fr.dianox.hawn.modules.cosmetics.Cosmetics.load();
+		fr.dianox.hawn.modules.music.Music.load();
 		// Since 1.8.1
 		fr.dianox.hawn.modules.players.Afk.load();
 		fr.dianox.hawn.modules.players.PlayTime.load();

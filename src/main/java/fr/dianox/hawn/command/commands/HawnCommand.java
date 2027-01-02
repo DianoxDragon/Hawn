@@ -660,6 +660,14 @@ public class HawnCommand implements CommandExecutor {
 			}
 
 			fr.dianox.hawn.modules.menus.MenuCommand.run(p, args);
+		// items: the editor of the join items (since 1.9.0)
+		} else if (args[0].equalsIgnoreCase("items") || args[0].equalsIgnoreCase("joinitems")) {
+			if (!p.hasPermission(fr.dianox.hawn.modules.editor.Editor.ITEMS)) {
+				MessageUtils.MessageNoPermission(p, fr.dianox.hawn.modules.editor.Editor.ITEMS);
+				return true;
+			}
+
+			fr.dianox.hawn.modules.editor.JoinEditor.open(p);
 		// hologram: the holograms of the Holograms folder (since 1.6)
 		} else if (args[0].equalsIgnoreCase("hologram") || args[0].equalsIgnoreCase("holo")) {
 			if (!p.hasPermission("hawn.admin.command.hologram") && !permissionunlocked) {

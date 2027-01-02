@@ -65,6 +65,8 @@ public class Manager {
 		pm.registerEvents(new FunFeatures(), pl);
 		pm.registerEvents(new fr.dianox.hawn.modules.ranks.Ranks(), pl);
 		pm.registerEvents(new fr.dianox.hawn.modules.menus.Menus(), pl);
+		// Since 1.9.0
+		pm.registerEvents(new fr.dianox.hawn.modules.editor.Editor.Events(), pl);
 		pm.registerEvents(new WorldEvent(), pl);
 		pm.registerEvents(new PlayerEvents(), pl);
 		pm.registerEvents(new OnCommandEvent(), pl);
@@ -97,6 +99,9 @@ public class Manager {
 		pm.registerEvents(new fr.dianox.hawn.modules.pvp.PvPMode(), pl);
 		pm.registerEvents(new fr.dianox.hawn.modules.cosmetics.Cosmetics(), pl);
 		pm.registerEvents(new fr.dianox.hawn.modules.cosmetics.Worn(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.music.Music(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.windows.Windows(), pl);
+		pm.registerEvents(new fr.dianox.hawn.modules.windows.Rules(), pl);
 		// Since 1.8.1
 		pm.registerEvents(new fr.dianox.hawn.modules.players.Afk(), pl);
 		pm.registerEvents(new fr.dianox.hawn.modules.players.PlayerSky(), pl);

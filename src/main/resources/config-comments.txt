@@ -408,6 +408,39 @@ Warn.Expire-After = A warning no longer counts after this time, like 30d. Empty:
 Warn.Actions.Enable = true: the commands of List are run by the console when a player reaches a number of warnings
 Warn.Actions.List = A number of warnings, and the commands (without the /). %player% is the player, %warnings% the number
 
+[Windows.yml]
+Bedrock.Forms = true: the Bedrock players (Floodgate) get forms in place of the chests of the menus, /cosmetics and /music. Bedrock-Form: false in a menu keeps its chest
+Bedrock.Images = true: each button of a form has the picture of its item. Bedrock-Image in an item of a menu: another one, or none
+Dialogs.Enable = true: the menus with Type: DIALOG, the confirmations and the rules are dialogs of the game for Java 1.21.6+. false: always chests
+Rules.Enable = true: the rules have to be accepted at the first join
+Rules.Version = Another number: everybody has to accept them again
+Rules.Title = The title of the window. {lang_text.rules-title}: the text of the language of the player, in Translations/
+Rules.Text = The rules, one line each. Your own text, or the ones of Translations/
+Rules.Delay = In ticks (20 = 1 second), after the join
+Rules.Accept-Actions = What happens when a player accepts them (wiki page Actions)
+Rules.Refuse-Kick = true: who refuses leaves the server. false: they are asked again
+Rules.Refuse-Actions = What happens when a player refuses them (wiki page Actions)
+
+[Music/Music.yml]
+Music.Enable = false: no music, and after a restart no /music
+Music.Disabled-Worlds = No music in these worlds. It comes back when the player leaves them
+Music.Volume = From 0 to 100, for the players who didn't choose theirs. It follows their volume "Jukebox/Note Blocks" too
+Music.Sound-Category = The volume of the options of the game it follows: RECORDS, MUSIC, AMBIENT, MASTER...
+Music.Stereo = true: the notes placed to the left or to the right in the file are heard there
+Music.Now-Playing = Where the name of a song is shown when it starts: ACTIONBAR, CHAT or NONE
+Music.On-Join.Play = When a player joins: NONE, RADIO, SHUFFLE, RANDOM (one song), or the name of a song
+Music.On-Join.Delay = In ticks (20 = 1 second)
+Music.On-Join.Keep-Choice = true: a player who chose the radio, the shuffle or the silence finds it again
+Music.Radio.Enable = The radio: the same song at the same time for everybody who listens
+Music.Radio.Shuffle = false: in the order of the list, or of the files
+Music.Radio.Songs = Only these songs (ode-to-joy). Empty: all of them, except the ones with a permission
+Music.Discs = true: the music discs of the game are in the menu too
+Music.Menu.Show-Locked = true: the songs the player has no permission for are in the menu, as locked
+Music.Songs = Another name, author or icon for a song: its file name in small letters, with - for the spaces. Put your .nbs files in Music/Songs
+Music.Songs.ode-to-joy.Author = Its author, under its name
+Music.Songs.ode-to-joy.Permission = true: only with hawn.music.song.ode-to-joy
+Music.Instruments = The sound of the instruments that are not in the game, by their name in the file: "Bell 2: block.bell.use"
+
 [Cosmetics/Cosmetics.yml]
 Cosmetics.Enable = false: every cosmetic is off, and after a restart /cosmetics too
 Cosmetics.Disabled-Worlds = No cosmetic in these worlds. The choice of the player is kept

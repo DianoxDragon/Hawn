@@ -83,7 +83,7 @@ public class ConfigEventUtils {
 		}
 
 		// [broadcast]:, [sound]: and [sounds]:, [title]:
-		if (Actions.run(p, event, AdditionalMessageError)) {
+		if (Actions.run(p, event, AdditionalMessageError) || fr.dianox.hawn.ApiImpl.run(p, event)) {
 			return;
 		}
 
@@ -196,7 +196,7 @@ public class ConfigEventUtils {
 		"[gamemode-spectator]", "[customcommand-player]: ", "[ping]", "[spawn]: ", "[warp]: ", "[bungee]: ", "[effect[", "[effectclear]: ",
 		"[effectclearall]", "[send-title]: ", "[send-title[", "[send-actionbar]: ", "[send-actionbar[", "[broadcast]: ", "[sound]: ",
 		"[sounds]: ", "[title]: ", "[title[", "[delay[", "[chance[", "[menu]: ", "[close]", "[refresh]", "[back]", "[language]: ",
-		"[launch]", "[counter]: ", "[bossbar]: ", "[bossbar[", "[toast]: ", "[toast[", "[cosmetics]"
+		"[launch]", "[counter]: ", "[bossbar]: ", "[bossbar[", "[toast]: ", "[toast[", "[cosmetics]", "[music]", "[rules]", "[confirm["
 	};
 
 	/**
@@ -204,14 +204,14 @@ public class ConfigEventUtils {
 	 */
 	public static boolean isChat(String line) {
 		// <world>...</world>, <perm>...</perm>, [delay[..]]: and [chance[..]]: in front of the line
-		String l = line.replaceFirst("^(<world>.*?</world>\\s*|<perm>.*?</perm>\\s*|\\[(delay|chance)\\[[^\\]]*\\]\\]: )+", "");
+		String l = line.replaceFirst("^(<world>.*?</world>\\s*|<perm>.*?</perm>\\s*|\\[(delay|chance|confirm)\\[[^\\]]*\\]\\]: )+", "");
 		if (l.startsWith("[broadcast]: ")) {
 			return true;
 		}
 		for (String action : ACTIONS) {
 			if (l.startsWith(action)) return false;
 		}
-		return true;
+		return !fr.dianox.hawn.ApiImpl.isAction(l);
 	}
 
 	public static void ExecuteEventAllPlayers(String event, String Informatif, String AdditionalMessageError, Player target, Boolean targetbool) {
@@ -251,7 +251,7 @@ public class ConfigEventUtils {
 	}
 	
 	// Colours and placeholders of a title or an action bar (of who: the player, or the player the message is about)
-	private static String fill(String text, Player who) {
+	public static String fill(String text, Player who) {
 		text = MessageUtils.colourTheStuff(text);
 		text = PlaceHolders.ReplaceMainplaceholderP(text, who);
 		if (HooksManager.papi()) {

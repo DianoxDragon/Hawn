@@ -9,7 +9,7 @@ tagTitle: FAQ of the lobby plugin (versions, Folia, EssentialsX, price)
 
 <summary>Is Hawn still maintained?</summary>
 
-Yes. The development stopped in July 2020 (the "Goodbye" update on Spigot) and **started again in October 2026** with Hawn 1.2. Since then, new versions come out regularly: the latest is Hawn 1.8.1 BETA, of December 2026, for Minecraft 1.16.5 to 26.4. See the [changelog](changelog.md).
+Yes. The development stopped in July 2020 (the "Goodbye" update on Spigot) and **started again in October 2026** with Hawn 1.2. Since then, new versions come out regularly: the latest is Hawn 1.9.0 BETA, of December 2026, for Minecraft 1.16.5 to 26.4. See the [changelog](changelog.md).
 
 </details>
 
@@ -25,7 +25,7 @@ Yes, all of it: there is no premium version. The source code is on [GitHub](http
 
 <summary>What is Hawn?</summary>
 
-Hawn is a free hub / lobby plugin for Minecraft servers. It handles the whole lobby in one plugin: spawns, join messages, hotbar items, menus and a server selector, scoreboards, tab lists, holograms, NPCs, parkours, portals, cosmetics, chat, moderation, protections and worlds. See [everything it can do](../README.md#what-hawn-can-do).
+Hawn is a free hub / lobby plugin for Minecraft servers. It handles the whole lobby in one plugin: spawns, join messages, hotbar items, menus and a server selector, scoreboards, tab lists, holograms, NPCs, parkours, portals, cosmetics, music, chat, moderation, protections and worlds. See [everything it can do](../README.md#what-hawn-can-do).
 
 </details>
 

@@ -316,6 +316,7 @@ public final class PvPMode implements Listener {
 
 		see(p);
 		MessageUtils.say(p, "PvP-Mode.On");
+		fr.dianox.hawn.ApiImpl.fire(new fr.dianox.hawn.api.event.HawnPvPModeEvent(p, true));
 	}
 
 	/**
@@ -340,6 +341,7 @@ public final class PvPMode implements Listener {
 		Cosmetics.update(p);
 		see(p);
 		if (tell) MessageUtils.say(p, "PvP-Mode.Off");
+		fr.dianox.hawn.ApiImpl.fire(new fr.dianox.hawn.api.event.HawnPvPModeEvent(p, false));
 	}
 
 	private static void heal(Player p) {

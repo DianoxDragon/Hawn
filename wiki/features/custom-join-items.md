@@ -17,6 +17,8 @@ The items are locked: players can't drop them, move them or lose them. By defaul
 * The player is in one of the worlds of `General-Option.World` (or of the `Worlds` of the item, since 1.5).
 * **The player has `hawn.use.customjoinitem`.** Without it, they don't receive any item.
 
+Since Hawn 1.9.0, `/hawn items` changes them [in the game](editor.md#changing-the-join-items).
+
 ## General options
 
 ```yaml

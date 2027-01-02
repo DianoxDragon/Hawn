@@ -46,6 +46,9 @@ public class PlayerOptionSQLClass {
         syncText(uuid, "player_option_sky", "Sky_Time");
         syncText(uuid, "player_option_sky", "Weather");
         syncText(uuid, "player_ignore", "Players");
+        // Since 1.9.0: the volume and the choice of the music
+        syncText(uuid, "player_music", "Choices");
+        syncText(uuid, "player_rules", "Accepted");
 
         // TRUE, FALSE or STAFF (the third state of the player visibility)
         String pv = SQL.cachedValue("player_option_pv", "Activate", uuid);

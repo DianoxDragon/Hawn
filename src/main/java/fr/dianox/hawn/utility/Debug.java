@@ -207,7 +207,7 @@ public final class Debug {
 		}
 
 		// [delay[..]]: and [chance[..]]: in front of the action
-		while (l.startsWith("[delay[") || l.startsWith("[chance[")) {
+		while (l.startsWith("[delay[") || l.startsWith("[chance[") || l.startsWith("[confirm[")) {
 			int i = l.indexOf("]]: ");
 			if (i < 0) return "\"]]: \" missing after " + l.substring(0, l.indexOf('[', 1) + 1);
 			l = l.substring(i + 4);
@@ -216,7 +216,8 @@ public final class Debug {
 		Matcher m = ACTION.matcher(l);
 		if (!m.find()) return null;
 
-		boolean known = false;
+		// Or the one of another plugin (since 1.9.0)
+		boolean known = fr.dianox.hawn.ApiImpl.isAction(l);
 		for (String action : ConfigEventUtils.ACTIONS) {
 			if (l.startsWith(action) || (action.endsWith("]") && l.equals(action))) {
 				known = true;

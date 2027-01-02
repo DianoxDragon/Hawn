@@ -44,7 +44,10 @@ public class TaskOnTpOthersWarp implements Runnable {
 			float yaw = (float) WarpListConfig.getConfig().getDouble("Coordinated." + tp + ".Yaw");
 			float pitch = (float) WarpListConfig.getConfig().getDouble("Coordinated." + tp + ".Pitch");
 
-			Tasks.teleportAsync(other, new org.bukkit.Location(w, x, y, z, yaw, pitch));
+			org.bukkit.Location to = fr.dianox.hawn.ApiImpl.teleporting(other, fr.dianox.hawn.api.event.HawnTeleportEvent.Type.WARP, tp, new org.bukkit.Location(w, x, y, z, yaw, pitch));
+			// Another plugin keeps the player where they are
+			if (to == null) return;
+			Tasks.teleportAsync(other, to);
 
 			if (ConfigMMsg.getConfig().getBoolean("Warp.Tp.Other-Sender.Enable")) {
 				for (String msg: ConfigMMsg.getConfig(p).getStringList("Warp.Tp.Other-Sender.Messages")) {

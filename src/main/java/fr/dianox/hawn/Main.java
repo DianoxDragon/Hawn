@@ -176,6 +176,8 @@ public class Main extends JavaPlugin implements Listener {
 	    fr.dianox.hawn.utility.Tasks.next(fr.dianox.hawn.command.CommandConflicts::afterStartup);
 
 	    new Manager(this).registerEvents();
+	    // The API for the other plugins (since 1.9.0)
+	    ApiImpl.start(this);
 		
 		getServer().getMessenger().registerIncomingPluginChannel(this, "wdl:init", pcl = new PluginChannelListener());
 	    getServer().getMessenger().registerOutgoingPluginChannel(this, "wdl:control");
@@ -317,6 +319,8 @@ public class Main extends JavaPlugin implements Listener {
 	    fr.dianox.hawn.modules.staff.StaffNetwork.load();
 	    fr.dianox.hawn.modules.pvp.PvPMode.load();
 	    fr.dianox.hawn.modules.cosmetics.Cosmetics.load();
+	    // Since 1.9.0
+	    fr.dianox.hawn.modules.music.Music.load();
 	    // Since 1.8.1
 	    fr.dianox.hawn.modules.players.Afk.load();
 	    fr.dianox.hawn.modules.players.PlayTime.load();
@@ -343,6 +347,7 @@ public class Main extends JavaPlugin implements Listener {
 	@Override
 	public void onDisable() {
 		super.onDisable();
+		ApiImpl.stop();
 
 		// The holograms leave the screens of the players (since 1.6)
 		try {
@@ -367,6 +372,9 @@ public class Main extends JavaPlugin implements Listener {
 		} catch (Throwable ignored) {}
 		try {
 			fr.dianox.hawn.modules.cosmetics.Cosmetics.stop();
+		} catch (Throwable ignored) {}
+		try {
+			fr.dianox.hawn.modules.music.Music.stop();
 		} catch (Throwable ignored) {}
 		try {
 			fr.dianox.hawn.modules.moderation.Moderation.stop();

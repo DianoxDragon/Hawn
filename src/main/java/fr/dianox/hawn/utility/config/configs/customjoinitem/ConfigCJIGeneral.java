@@ -41,6 +41,13 @@ public class ConfigCJIGeneral {
         loadConfig(pl);
     }
 
+    /**
+     * The file as it is, without adding anything in it (since 1.9.0, after a change with the editor).
+     */
+    public static void readAgain() {
+        Config = YamlConfiguration.loadConfiguration(file);
+    }
+
     public static void saveConfigFile() {
         try {
             Config.save(file);
@@ -144,6 +151,12 @@ public class ConfigCJIGeneral {
         Config.set("Custom-Join-Item.Items.Inventory.Items.Cosmetics.Title", "{lang_text.cosmetics-item}");
         Config.set("Custom-Join-Item.Items.Inventory.Items.Cosmetics.Lore", java.util.Arrays.asList(new String[] {"{lang_text.cosmetics-item-lore}"}));
         Config.set("Custom-Join-Item.Items.Inventory.Items.Cosmetics.Command-List", java.util.Arrays.asList(new String[] {"[cosmetics]"}));
+        // Since 1.9.0, for the new installations
+        Config.set("Custom-Join-Item.Items.Inventory.Items.Music.Material", "JUKEBOX");
+        Config.set("Custom-Join-Item.Items.Inventory.Items.Music.Slot", 5);
+        Config.set("Custom-Join-Item.Items.Inventory.Items.Music.Title", "{lang_text.music-item}");
+        Config.set("Custom-Join-Item.Items.Inventory.Items.Music.Lore", java.util.Arrays.asList(new String[] {"{lang_text.music-item-lore}"}));
+        Config.set("Custom-Join-Item.Items.Inventory.Items.Music.Command-List", java.util.Arrays.asList(new String[] {"[music]"}));
         Config.set("Custom-Join-Item.Items.Inventory.Items.Player-LobbyBow.Special-Items", "Special-LobbyBow");
         Config.set("Custom-Join-Item.Items.Inventory.Items.Player-LobbyBow.Slot", 7);
 

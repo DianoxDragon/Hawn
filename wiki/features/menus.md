@@ -12,7 +12,7 @@ Since Hawn 1.5, the `Menus/` folder holds your menus: one file per menu, the nam
 The first time, Hawn writes four menus:
 
 * `Menus/servers.yml`: the server selector opened by the compass of the join items, with the number of players of each server.
-* `Menus/profile.yml`: the profile opened by the head of the join items and by `/profile`. It shows what a menu can do: the head and the placeholders of the player, the fly and the speed with three items on the same slot (on, off, or locked without the permission), the player hider with an action for the left click and one for the right click, a condition to click with its message, live items, `[menu]`, `[refresh]` and `[back]`. Since 1.8.1, it also opens the [cosmetics](cosmetics.md) and the menu of the sky.
+* `Menus/profile.yml`: the profile opened by the head of the join items and by `/profile`. It shows what a menu can do: the head and the placeholders of the player, the fly and the speed with three items on the same slot (on, off, or locked without the permission), the player hider with an action for the left click and one for the right click, a condition to click with its message, live items, `[menu]`, `[refresh]` and `[back]`. Since 1.8.1, it also opens the [cosmetics](cosmetics.md) and the menu of the sky, and since 1.9.0 the [music](music.md).
 * `Menus/language.yml`: the choice of the language, opened by `/language` (see [below](#the-language-menu)).
 * `Menus/sky.yml`: the time and the weather that the player sees, opened by `/option time` (since 1.8.1, see [Player tools](player-tools.md#the-menu-of-the-sky)).
 
@@ -21,6 +21,8 @@ The menu of `/cosmetics` is not one of them: it is built from the files of `Cosm
 {% hint style="info" %}
 The format looks like DeluxeMenus, with the words of Hawn (`Title`, `Material`, `Lore`...) and its [actions](../basics/actions.md). Every option is optional, except `Items`.
 {% endhint %}
+
+Since Hawn 1.9.0, a menu can also be made and changed [in the game](editor.md) with `/hawn menu edit`.
 
 ## A menu
 
@@ -54,7 +56,9 @@ Items:
 | --------------- | ------------ |
 | `Title`         | The title of the menu, with colours and placeholders. |
 | `Rows`          | 1 to 6 (3 by default). |
-| `Type`          | `HOPPER`, `DISPENSER` or `DROPPER` instead of a chest. |
+| `Type`          | `HOPPER`, `DISPENSER` or `DROPPER` instead of a chest. Since 1.9.0, `DIALOG`: a [dialog](windows.md#a-menu-as-a-dialog) of Minecraft 1.21.6+. |
+| `Text`, `Columns` | For a dialog: the lines above the buttons, and the buttons side by side (since 1.9.0). |
+| `Bedrock-Form` | `false`: a [Bedrock](windows.md#bedrock-players) player gets the chest, not a form (since 1.9.0). |
 | `Open.Commands` | Commands that open the menu, with or without `/`. They are checked before the commands of the server and of the other plugins. |
 | `Open.Permission` | The permission to open it. Without it, everyone can (the menu can still hide items with `View-Requirements`). |
 | `Open.Worlds`   | The worlds where it can be opened. |
@@ -102,6 +106,7 @@ Items:
 | `Glow` | The item shines like an enchanted item (nothing is shown in its lore). |
 | `Item-Model` | 1.21.4+: the model of the item (`namespace:key`), from your resource pack, Nexo included. |
 | `Custom-Model-Data` | The custom model data of the item. |
+| `Bedrock-Image` | Another picture than the one of its `Material` on its button in a [form](windows.md#bedrock-players) of Bedrock, or `none` (since 1.9.0). |
 | `Update` | The item is built again every `Refresh` ticks while the menu is open (the number of players, a placeholder that changes...). |
 | `Priority` | Several items on the same slot: the first one (the lowest number) whose `View-Requirements` are met is shown. Without a priority, the order of the file. |
 | `View-Requirements` | The item is shown only when every condition is met. |
@@ -197,6 +202,7 @@ To get the four example menus back, delete the whole `Menus/` folder and type `/
 | ------- | ---------- | ------------ |
 | `/hawn menu open <menu>` | `hawn.admin.command.menu` | Opens a menu for you (with its permission and its worlds). |
 | `/hawn menu open <menu> <player>` | `hawn.admin.command.menu` | Opens it for a player. |
+| `/hawn menu edit [menu]` | `hawn.admin.command.menu.edit` | Changes a menu [in the game](editor.md) (since 1.9.0). |
 | `/hawn menu list` | `hawn.admin.command.menu` | The menus of `Menus/`. |
 
 `/hawn reload` reads `Menus/` again and closes the open menus. [`/hawn debug`](admin-tools.md) lists the mistakes of the menus: a slot outside the menu, an unknown material, a condition written wrong, a `[menu]:` to a menu that doesn't exist, a `nexo:` item without Nexo.

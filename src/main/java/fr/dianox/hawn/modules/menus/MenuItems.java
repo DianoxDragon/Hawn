@@ -5,6 +5,7 @@ import com.cryptomorin.xseries.profiles.builder.XSkull;
 import com.cryptomorin.xseries.profiles.objects.Profileable;
 import fr.dianox.hawn.hook.CustomItems;
 import fr.dianox.hawn.hook.HooksManager;
+import fr.dianox.hawn.modules.windows.BedrockImages;
 import fr.dianox.hawn.utility.Debug;
 import fr.dianox.hawn.utility.MessageUtils;
 import fr.dianox.hawn.utility.PlaceHolders;
@@ -84,6 +85,22 @@ public final class MenuItems {
 		meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
 		stack.setItemMeta(meta);
 		return stack;
+	}
+
+	/**
+	 * The picture of an item on a button of a Bedrock form: its own, else the one of its material.
+	 */
+	static String picture(Player p, MenuItem item) {
+		if (item.bedrockImage != null) return item.bedrockImage.equalsIgnoreCase("none") ? BedrockImages.NONE : item.bedrockImage;
+		// Another look than the one of its material: the picture of the material would be wrong
+		if (item.itemModel != null || item.customModelData != null) return BedrockImages.NONE;
+		return picture(p, animate(item, item.material), "Menus " + item.path);
+	}
+
+	public static String picture(Player p, String material, String path) {
+		String m = placeholders(p, material).trim();
+		if (m.toLowerCase(Locale.ROOT).startsWith("head:")) return BedrockImages.of("player_head");
+		return CustomItems.isCustom(m) ? BedrockImages.NONE : BedrockImages.of(XParse.material(m, path + ".Material").name());
 	}
 
 	private static String animate(MenuItem item, String s) {

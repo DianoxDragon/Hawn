@@ -55,6 +55,10 @@ Wildcards such as `hawn.emoji.*` work with LuckPerms.
 
 With an older WorldGuard, the console says `WorldGuard 7+ is required, the region features are disabled`.
 
+## Floodgate
+
+Since Hawn 1.9.0. With [Geyser and Floodgate](https://geysermc.org/), the Bedrock players get forms in place of the chests of Hawn. Floodgate has to be on the server of the lobby, not only on the proxy. See [Bedrock players](../features/windows.md#bedrock-players).
+
 ## MVdWPlaceholderAPI
 
 Not supported since 1.4.9: MVdWPlaceholderAPI has not been updated since 2020, and the premium plugins of Maximvdw (FeatherBoard...) use PlaceholderAPI since 2021. Use [PlaceholderAPI](#placeholderapi). Hawn removes its section from `general.yml`.

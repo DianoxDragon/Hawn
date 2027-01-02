@@ -50,7 +50,7 @@ Plugin:
 2. Fill the options above on every lobby, with the same database.
 3. Restart the servers.
 
-At startup the console shows `The plugin will now use MySQL as method for information`. Hawn creates its tables by itself:
+At startup the console shows `Storage: MySQL`. Hawn creates its tables by itself:
 
 | Table                               | Content                                 |
 | ----------------------------------- | --------------------------------------- |
@@ -67,6 +67,8 @@ At startup the console shows `The plugin will now use MySQL as method for inform
 | `player_cosmetics`                  | The chosen [cosmetics](cosmetics.md) (since Hawn 1.8.0) |
 | `player_option_sky`                 | The time and the weather that a player [chose](player-tools.md#time-and-weather-of-a-player) (since Hawn 1.8.1) |
 | `player_ignore`                     | The players that a player [ignores](player-tools.md#private-messages) (since Hawn 1.8.1) |
+| `player_music`                      | The volume of a player and what they listen to, for the [music](music.md) (since Hawn 1.9.0) |
+| `player_rules`                      | The version of the [rules](windows.md#rules-to-accept) that a player accepted (since Hawn 1.9.0) |
 | `hawn_players`                      | The time played, and where and when a player was last seen, for [`/playtime` and `/seen`](player-tools.md#time-played-and-last-seen) (since Hawn 1.8.1) |
 | `hawn_moderation`                   | The mutes, kicks and warnings of the [moderation](moderation.md), one row for each (since Hawn 1.8.0) |
 | `hawn_staff_messages`               | The last messages of the staff chat and `/helpop`, for the other servers, removed after about an hour. See [Staff tools](staff-tools.md#between-the-lobbies) (since Hawn 1.8.0) |

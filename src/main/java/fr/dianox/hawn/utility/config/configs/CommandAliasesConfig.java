@@ -316,7 +316,7 @@ public class CommandAliasesConfig {
                 {"Launch", "launch"}, {"Counter", "counter"}, {"Sit", "sit"}, {"Glow", "glow"},
                 {"BossBarAnnouncer", "bossbarannouncer"}, {"Toast", "toast"},
                 // Since 1.8.0
-                {"Mute", "mute"}, {"Unmute", "unmute"}, {"Kick", "kick"}, {"Warn", "warn"}, {"Warnings", "warnings"}, {"Cosmetics", "cosmetics"},
+                {"Mute", "mute"}, {"Unmute", "unmute"}, {"Kick", "kick"}, {"Warn", "warn"}, {"Warnings", "warnings"}, {"Cosmetics", "cosmetics"}, {"Music", "music"},
                 {"TpHere", "tphere"}, {"TpAll", "tpall"}, {"TpPos", "tppos"}, {"Back", "back"}, {"SendAll", "sendall"}, {"HelpOp", "helpop"},
                 // Since 1.8.1
                 {"Afk", "afk"}, {"PTime", "ptime"}, {"PWeather", "pweather"}, {"Playtime", "playtime"}, {"Seen", "seen"}, {"Ignore", "ignore"}};

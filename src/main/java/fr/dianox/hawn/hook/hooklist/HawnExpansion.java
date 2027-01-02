@@ -84,6 +84,6 @@ public class HawnExpansion extends PlaceholderExpansion {
 		return name.startsWith("player") || name.startsWith("hawn_player") || name.equals("target") || name.equals("ping")
 				|| name.startsWith("timedelay")
 				// Since 1.8.0
-				|| name.startsWith("cosmetic_") || name.startsWith("pvp_") && !name.equals("pvp_players");
+				|| name.startsWith("cosmetic_") || name.startsWith("music_") || name.startsWith("pvp_") && !name.equals("pvp_players");
 	}
 }

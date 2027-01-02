@@ -71,11 +71,21 @@ Respect the syntax exactly: the tag, then **`: `** (colon + one space), then the
 | `[cosmetics]` · `[cosmetics]: <category>` | Since Hawn 1.8.0. Opens the menu of the [cosmetics](../features/cosmetics.md), or one category: `trails`, `hats`, and since 1.8.1 `outfits`, `auras`, `arrivals`. |
 | `[cosmetics]: off` | Since Hawn 1.8.0. Takes off every cosmetic of the player. |
 
+### Music
+
+| Action                          | What it does |
+| ------------------------------- | ------------ |
+| `[music]` | Since Hawn 1.9.0. Opens the menu of the [music](../features/music.md). |
+| `[music]: radio` · `shuffle` · `random` · `skip` · `stop` | Since Hawn 1.9.0. The same as `/music radio`... |
+| `[music]: play <song>` · `[music]: volume <0-100>` | Since Hawn 1.9.0. One song, or the volume of the player. |
+
 ### Menus
 
 | Action           | What it does |
 | ---------------- | ------------ |
 | `[menu]: <menu>` | Since Hawn 1.5. Opens a [menu](../features/menus.md) of the `Menus/` folder (with its permission and its worlds). |
+| `[confirm[<question>]]: <action>` | Since Hawn 1.9.0. Asks yes or no before this action. `//n` in the question starts the text under it. See [A confirmation](../features/windows.md#a-confirmation). |
+| `[rules]`        | Since Hawn 1.9.0. Shows the [rules](../features/windows.md#rules-to-accept). |
 | `[close]`        | Since Hawn 1.5. Closes the menu of Hawn that is open. |
 | `[refresh]`      | Since Hawn 1.5. Builds the open menu again. |
 | `[back]`         | Since Hawn 1.5. Opens the menu that was open before this one (or closes it). |

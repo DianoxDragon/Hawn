@@ -7,6 +7,8 @@ import fr.dianox.hawn.utility.MessageUtils;
 import fr.dianox.hawn.utility.Tasks;
 import fr.dianox.hawn.utility.config.configs.messages.ConfigMMsg;
 import fr.dianox.hawn.utility.gui.HawnMenu;
+import fr.dianox.hawn.modules.windows.Window;
+import fr.dianox.hawn.modules.windows.Windows;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -65,6 +67,25 @@ public final class Menus implements Listener {
 		}
 	}
 
+	/**
+	 * A button of a dialog or of a form was just clicked (since 1.9.0): this window is already closed, but [menu], [back] and
+	 * [refresh] have to know where the player was.
+	 */
+	private static final class Clicked {
+		final String menu;
+		final long at = System.nanoTime();
+
+		Clicked(String menu) {
+			this.menu = menu;
+		}
+
+		boolean now() {
+			return System.nanoTime() - at < 500_000_000L;
+		}
+	}
+
+	private static final Map<UUID, Clicked> clicked = new java.util.concurrent.ConcurrentHashMap<>();
+
 	/* ------------------------------------------------------------------ loading */
 
 	public static File folder() {
@@ -117,6 +138,40 @@ public final class Menus implements Listener {
 		return menus;
 	}
 
+	/**
+	 * The file of a menu, whatever the case of its name (since 1.9.0).
+	 */
+	public static File file(String name) {
+		File[] files = folder().listFiles((dir, n) -> n.equalsIgnoreCase(name + ".yml"));
+		return files == null || files.length == 0 ? new File(folder(), name + ".yml") : files[0];
+	}
+
+	/**
+	 * One menu read again (since 1.9.0, the editor): the menus open now stay open, as they were.
+	 */
+	public static synchronized void reload(String name) {
+		Map<String, Menu> loaded = new java.util.TreeMap<>(menus);
+		Map<String, String> cmds = new HashMap<>(commands);
+		cmds.values().removeIf(name::equals);
+		loaded.remove(name);
+		File f = file(name);
+		if (f.exists()) {
+			YamlConfiguration c = new YamlConfiguration();
+			try {
+				c.load(f);
+				Menu menu = new Menu(name, c);
+				loaded.put(name, menu);
+				for (String command : menu.commands) {
+					if (!command.isEmpty()) cmds.put(command, name);
+				}
+			} catch (Exception e) {
+				Debug.hidden("Menus/" + f.getName(), e);
+			}
+		}
+		menus = loaded;
+		commands = cmds;
+	}
+
 	public static boolean exists(String name) {
 		return name != null && menus.containsKey(name.trim().toLowerCase(Locale.ROOT));
 	}
@@ -126,7 +181,9 @@ public final class Menus implements Listener {
 	 */
 	public static String current(Player p) {
 		Session s = session(p.getOpenInventory().getTopInventory());
-		return s == null ? null : s.menu.name;
+		if (s != null) return s.menu.name;
+		Clicked c = clicked.get(p.getUniqueId());
+		return c != null && c.now() ? c.menu : null;
 	}
 
 	/* ------------------------------------------------------------------ opening */
@@ -164,17 +221,33 @@ public final class Menus implements Listener {
 			}
 		}
 
+		fr.dianox.hawn.api.event.HawnMenuOpenEvent event = new fr.dianox.hawn.api.event.HawnMenuOpenEvent(p, menu.name);
+		fr.dianox.hawn.ApiImpl.fire(event);
+		if (event.isCancelled()) {
+			return false;
+		}
+
 		Session old = session(p.getOpenInventory().getTopInventory());
-		if (old != null) {
-			old.switching = true;
-			if (!back) {
+		String from = current(p);
+		clicked.remove(p.getUniqueId());
+		if (from != null) {
+			if (old != null) old.switching = true;
+			// The same menu again is a [refresh] of a window
+			if (!back && (old != null || !from.equals(menu.name))) {
 				java.util.Deque<String> stack = previous.computeIfAbsent(p.getUniqueId(), id -> new java.util.ArrayDeque<>());
-				stack.push(old.menu.name);
+				stack.push(from);
 				// A loop of [menu] actions doesn't grow it for ever
 				while (stack.size() > 20) stack.removeLast();
 			}
 		} else {
 			previous.remove(p.getUniqueId());
+		}
+
+		// Since 1.9.0: a form for Bedrock, a dialog of the game
+		if (menu.bedrock && Windows.forms(p) || menu.dialog && Windows.dialogs(p)) {
+			window(p, menu);
+			run(p, menu.openActions);
+			return true;
 		}
 
 		Session session = new Session(menu, p);
@@ -200,6 +273,47 @@ public final class Menus implements Listener {
 			session.animation = Tasks.timer(p, () -> animate(session), menu.animationTicks, menu.animationTicks);
 		}
 		return true;
+	}
+
+	/**
+	 * The menu as a window (since 1.9.0): the items with actions are its buttons, the others are its text.
+	 */
+	private static void window(Player p, Menu menu) {
+		Window w = new Window(MenuItems.text(p, menu.animate(menu.title)));
+		w.columns = menu.columns;
+		for (String line : menu.text) w.text.add(MenuItems.text(p, menu.animate(line)));
+
+		java.util.Set<MenuItem> seen = new java.util.HashSet<>();
+		for (int slot : new java.util.TreeSet<>(menu.bySlot.keySet())) {
+			for (MenuItem item : menu.bySlot.get(slot)) {
+				if (!Requirements.all(p, item.view)) continue;
+				String name = item.name == null ? "" : MenuItems.text(p, menu.animate(item.name));
+				// A glass pane is only there to look nice in a chest
+				if (!seen.add(item) || org.bukkit.ChatColor.stripColor(name).trim().isEmpty()) break;
+				List<String> lore = new ArrayList<>();
+				for (String line : item.lore) lore.add(MenuItems.text(p, menu.animate(line)));
+				if (item.actions.isEmpty() && item.byClick.isEmpty()) {
+					w.text.add(name);
+					w.text.addAll(lore);
+				} else {
+					Window.Button button = new Window.Button(name, String.join("\n", lore), () -> {
+						clicked.put(p.getUniqueId(), new Clicked(menu.name));
+						if (!Requirements.all(p, item.click)) {
+							run(p, item.deny);
+							return;
+						}
+						// One kind of click here: the left one, else the first one written
+						List<String> actions = item.actionsFor(ClickType.LEFT);
+						run(p, actions.isEmpty() && !item.byClick.isEmpty() ? item.byClick.values().iterator().next() : actions);
+					});
+					button.image = MenuItems.picture(p, item);
+					w.buttons.add(button);
+				}
+				break;
+			}
+		}
+		w.closed = () -> run(p, menu.closeActions);
+		Windows.show(p, w);
 	}
 
 	/**
@@ -331,7 +445,10 @@ public final class Menus implements Listener {
 
 	public static void refresh(Player p) {
 		Session s = session(p.getOpenInventory().getTopInventory());
+		Clicked c = clicked.get(p.getUniqueId());
 		if (s != null) fill(s, false);
+		// A window closes at each click: it is shown again
+		else if (c != null && c.now()) openLater(p, c.menu);
 	}
 
 	/**
@@ -406,6 +523,7 @@ public final class Menus implements Listener {
 	@EventHandler
 	public void onQuit(PlayerQuitEvent e) {
 		previous.remove(e.getPlayer().getUniqueId());
+		clicked.remove(e.getPlayer().getUniqueId());
 	}
 
 	/**
@@ -480,7 +598,7 @@ public final class Menus implements Listener {
 				Collections.addAll(parts, String.valueOf(item.get("Slots")).split(","));
 			} else if (item.isSet("Slot")) {
 				parts.add(String.valueOf(item.get("Slot")));
-			} else {
+			} else if (!Menu.isDialog(c)) {
 				errors.add(file + ": Items." + key + " has no Slot");
 			}
 			for (String part : parts) {
@@ -501,12 +619,27 @@ public final class Menus implements Listener {
 		return errors;
 	}
 
+	/**
+	 * The number of slots of a menu file, and the slots of one of its items, also the ones outside the menu (the editor).
+	 */
+	public static int size(YamlConfiguration c) {
+		return new InventoryTypeCheck(c).size;
+	}
+
+	public static List<Integer> slots(org.bukkit.configuration.ConfigurationSection item) {
+		return MenuItem.slots(item, 54);
+	}
+
+	public static boolean isDialog(YamlConfiguration c) {
+		return Menu.isDialog(c);
+	}
+
 	private static final class InventoryTypeCheck {
 		final int size;
 
 		InventoryTypeCheck(YamlConfiguration c) {
 			org.bukkit.event.inventory.InventoryType type = Menu.type(c.getString("Type", null));
-			size = type == null ? 9 * Math.max(1, Math.min(6, c.getInt("Rows", 3))) : type.getDefaultSize();
+			size = type == null ? 9 * Menu.rows(c) : type.getDefaultSize();
 		}
 	}
 }

@@ -124,6 +124,7 @@ public final class Afk implements Listener {
 		MessageUtils.say(p, "Player-Tools.Afk.On");
 		announce(p, "Player-Tools.Afk.Announce-On");
 		shown(p);
+		fr.dianox.hawn.ApiImpl.fire(new fr.dianox.hawn.api.event.HawnAfkEvent(p, true));
 		run(p, "Afk.Actions");
 	}
 
@@ -132,6 +133,7 @@ public final class Afk implements Listener {
 		s.afk = false;
 		s.last = System.currentTimeMillis();
 		shown(p);
+		fr.dianox.hawn.ApiImpl.fire(new fr.dianox.hawn.api.event.HawnAfkEvent(p, false));
 		if (!tell) return;
 		MessageUtils.say(p, "Player-Tools.Afk.Off");
 		announce(p, "Player-Tools.Afk.Announce-Off");

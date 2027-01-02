@@ -4,6 +4,32 @@ description: What changed in the recent versions of Hawn.
 
 # Changelog
 
+## 1.9.0 BETA
+
+An editor in the game, music, dialogs, forms for the Bedrock players, and an API for the other plugins.
+
+### New
+
+* **An editor in the game**: `/hawn menu edit` changes the menus and makes new ones, `/hawn items` changes the join items. Move, copy, add an item from your inventory, choose its actions in a list. On a slot that is taken, it asks before it replaces an item. The comments of the files are kept, and a copy is made before the changes. See [Editor in the game](../features/editor.md).
+* **Music**: `/music` opens a jukebox with a radio (the same song at the same time for everybody), your `.nbs` files, the music discs of the game and the sounds of your resource pack. The volume and the choice of each player are kept. Six arrangements of melodies in the public domain are included. No other plugin is needed. See [Music](../features/music.md).
+* **Dialogs**: a menu with `Type: DIALOG` is a dialog of the game for Java 1.21.6 and newer, and a chest for the others. See [Dialogs, forms and rules](../features/windows.md).
+* **Forms for the Bedrock players**: with Floodgate, the menus of `Menus/`, `/cosmetics` and `/music` are forms, with the picture of each item on its button. See [Bedrock players](../features/windows.md#bedrock-players).
+* **`[confirm[<question>]]: <action>`** asks yes or no before an action.
+* **Rules to accept** at the first join (off by default), and the action `[rules]` to read them again. See [Rules to accept](../features/windows.md#rules-to-accept).
+* **A developer API**: spawns, warps, menus, music, six events, and your own actions in the files of Hawn (`[coins]: 100`). See [Developer API](../developers/api.md).
+* **The action `[music]`**, and the placeholders `%music_song%`, `%music_author%`, `%music_mode%` and `%music_volume%`.
+* **Shortcuts to the music**, in the new installations: a jukebox in the hotbar and a button in the profile menu. For your files of before, there is a [snippet to copy](../features/music.md#shortcuts).
+
+The texts are in the seven languages.
+
+### Changed
+
+* `/music` is left to another plugin that has it.
+
+### Tested
+
+With bots on Spigot 26.4.1, Paper 26.4.1, Folia 26.3 and Paper 1.16.5 (Java 8): the editor (moves, copies, texts, actions, a file broken by hand), the music (the notes and their rhythm, the radio with two players, the discs, broken files, the choice kept), the dialogs or their chests, the confirmations, the rules, the forms with a test plugin in place of Floodgate, and the API with a small plugin. On Paper 1.16.5: the update from 1.8.1 (only new lines in the files) and, in the editor, the slots that are taken and the full menus. With MariaDB 10.4 and two lobbies on one database: the rules accepted once for both, and the choice of the music kept. With a real Bedrock client (1.26.71) for Windows on Spigot 26.4.1: the forms and their pictures.
+
 ## 1.8.1 BETA
 
 Comfort for the players: AFK, private messages, time played, their own time and weather, and three new kinds of cosmetics.

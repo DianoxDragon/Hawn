@@ -223,6 +223,7 @@ public final class Parkours implements Listener {
 		long time = run.time();
 		stop(p, null);
 		Parkour pk = run.parkour;
+		fr.dianox.hawn.ApiImpl.fire(new fr.dianox.hawn.api.event.HawnParkourFinishEvent(p, pk.name, time));
 		String formatted = format(time);
 		say(p, "Parkour.Finish", run, "%time%", formatted);
 		for (String action : pk.finishActions) {

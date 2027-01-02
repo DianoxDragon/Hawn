@@ -33,6 +33,12 @@ public class SpawnUtils {
 			return false;
 		}
 
+		to = fr.dianox.hawn.ApiImpl.teleporting(player, fr.dianox.hawn.api.event.HawnTeleportEvent.Type.SPAWN, str, to);
+		if (to == null) {
+			// Another plugin keeps the player where they are
+			return true;
+		}
+
 		// At once: the join, the respawn and the actions read the new world of the player right after
 		return Tasks.teleport(player, to);
 	}
@@ -47,7 +53,8 @@ public class SpawnUtils {
 			return false;
 		}
 
-		Tasks.teleportAsync(player, to);
+		to = fr.dianox.hawn.ApiImpl.teleporting(player, fr.dianox.hawn.api.event.HawnTeleportEvent.Type.SPAWN, str, to);
+		if (to != null) Tasks.teleportAsync(player, to);
 		return true;
 	}
 

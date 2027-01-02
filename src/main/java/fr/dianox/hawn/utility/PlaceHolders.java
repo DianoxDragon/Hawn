@@ -231,6 +231,7 @@ public class PlaceHolders {
 		// Since 1.8.0
 		str = fr.dianox.hawn.modules.pvp.PvPMode.placeholders(str, p);
 		str = fr.dianox.hawn.modules.cosmetics.Cosmetics.placeholders(str, p);
+		str = fr.dianox.hawn.modules.music.Music.placeholders(str, p);
 		str = fr.dianox.hawn.modules.moderation.Moderation.placeholders(str, p);
 		// Since 1.8.1
 		str = fr.dianox.hawn.modules.players.Afk.placeholders(str, p);

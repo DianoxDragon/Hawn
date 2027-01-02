@@ -26,7 +26,7 @@ If you wish to download the plugin, please go to the [spigot page](https://www.s
 The plugin does not use any NMS code anymore: everything goes through the Bukkit/Spigot API,
 so the same jar works on every supported version.
 
-Optional hooks: PlaceholderAPI, WorldGuard 7+, WorldEdit, LuckPerms, Nexo,
+Optional hooks: PlaceholderAPI, WorldGuard 7+, WorldEdit, LuckPerms, Nexo, Floodgate (forms for the Bedrock players),
 PacketEvents (for the holograms, the NPCs and the toasts). A command that another plugin also has (EssentialsX...) is left to it,
 and the one of Hawn stays at `/hawn:<command>`.
 

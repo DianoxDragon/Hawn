@@ -156,6 +156,14 @@ Save your files in **UTF-8** (the default of Notepad++, VS Code, Sublime Text...
 
 A material or sound name doesn't exist on your server version. The console says which file and which key. See [Values](../reference/values.md). Hawn uses a barrier (material) or a cave sound instead so that nothing breaks.
 
+### No music
+
+The [music](../features/music.md) follows "Jukebox/Note Blocks" in the options of the game, and the volume of `/music`. A song that is not in the menu: the console says why its file can't be read.
+
+### The Bedrock players still get chests
+
+Floodgate has to be on this server too, not only on the proxy. See [Floodgate](../integrations/hooks.md#floodgate).
+
 ### A file is ignored or reset / "InvalidConfigurationException"
 
 The YAML syntax of the file is broken. Common mistakes:

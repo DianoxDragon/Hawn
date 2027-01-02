@@ -784,6 +784,12 @@ public class CommandManager {
 		if (cosmetics.getBoolean("Cosmetics.Enable") && !cosmetics.getBoolean("Cosmetics.Command.DISABLE_THE_COMMAND_COMPLETELY")) {
 			registerTool(cm, cosmetics, "Cosmetics", "cosmetics", fr.dianox.hawn.command.commands.tools.CosmeticsCommand::new);
 		}
+
+		// >> The music (since 1.9.0)
+		org.bukkit.configuration.file.YamlConfiguration music = fr.dianox.hawn.utility.config.configs.MusicConfig.getConfig();
+		if (music.getBoolean("Music.Enable") && !music.getBoolean("Music.Command.DISABLE_THE_COMMAND_COMPLETELY")) {
+			registerTool(cm, music, "Music", "music", fr.dianox.hawn.command.commands.tools.MusicCommand::new);
+		}
 	}
 
 	// The moderation module is on (with this command, when a section is given)

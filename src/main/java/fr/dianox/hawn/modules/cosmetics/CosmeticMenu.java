@@ -5,6 +5,8 @@ import com.cryptomorin.xseries.XSound;
 import fr.dianox.hawn.modules.cosmetics.Cosmetic.Category;
 import fr.dianox.hawn.modules.menus.MenuItems;
 import fr.dianox.hawn.modules.menus.Menus;
+import fr.dianox.hawn.modules.windows.Window;
+import fr.dianox.hawn.modules.windows.Windows;
 import fr.dianox.hawn.utility.Tasks;
 import fr.dianox.hawn.utility.config.configs.CosmeticsConfig;
 import fr.dianox.hawn.utility.gui.HawnMenu;
@@ -62,11 +64,42 @@ final class CosmeticMenu {
 	}
 
 	private static void open(Player p, Category category, int page, String back) {
+		if (Windows.forms(p)) {
+			form(p, category, back);
+			return;
+		}
 		Shown shown = new Shown(category, back);
 		String title = text(p, "cosmetics-title") + " \u00bb " + title(p, category);
 		Inventory inv = HawnMenu.create(54, title, HawnMenu.Type.COSMETICS, page, shown);
 		fill(p, inv, shown, page);
 		p.openInventory(inv);
+	}
+
+	// Bedrock (since 1.9.0): the cosmetics of the category, then the other categories
+	private static void form(Player p, Category category, String back) {
+		Window w = new Window(text(p, "cosmetics-title") + " \u00bb " + title(p, category));
+		w.text.add(text(p, "cosmetics-worn") + worn(p, category));
+		boolean locked = CosmeticsConfig.getConfig().getBoolean("Cosmetics.Menu.Show-Locked");
+		String chosen = Cosmetics.chosen(p, category);
+		for (Cosmetic c : Cosmetics.of(category).values()) {
+			boolean has = p.hasPermission(c.permission());
+			if (!has && !locked) continue;
+			String name = Cosmetics.name(p, c);
+			boolean on = has && c.id.equals(chosen);
+			w.button(on ? ChatColor.GREEN + "\u2714 " + name : has ? name : ChatColor.GRAY + ChatColor.stripColor(name), text(p, on ? "cosmetics-on" : has ? "cosmetics-choose" : "cosmetics-locked"), XMaterial.PAPER, () -> {
+				Cosmetics.toggle(p, c);
+				form(p, category, back);
+			}).image(MenuItems.picture(p, hidden(p, c) ? lockedIcon() : c.material, c.path));
+		}
+		for (Category other : Category.values()) {
+			if (other != category && !Cosmetics.of(other).isEmpty()) w.button(text(p, "cosmetics-" + other.plural.toLowerCase(Locale.ROOT)), text(p, "cosmetics-show"), other.icon, () -> form(p, other, back));
+		}
+		w.button(text(p, "cosmetics-off"), null, XMaterial.MILK_BUCKET, () -> {
+			Cosmetics.allOff(p);
+			form(p, category, back);
+		});
+		if (back != null) w.button(text(p, "cosmetics-back"), null, XMaterial.ARROW, () -> Menus.openLater(p, back));
+		Windows.show(p, w);
 	}
 
 	private static void fill(Player p, Inventory inv, Shown shown, int page) {
@@ -135,11 +168,21 @@ final class CosmeticMenu {
 		return slots;
 	}
 
+	private static String lockedIcon() {
+		return CosmeticsConfig.getConfig().getString("Cosmetics.Menu.Locked-Icon", "").trim();
+	}
+
+	// A locked cosmetic that doesn't show its own item
+	private static boolean hidden(Player p, Cosmetic c) {
+		String icon = lockedIcon();
+		return !p.hasPermission(c.permission()) && !icon.isEmpty() && !icon.equalsIgnoreCase("NONE");
+	}
+
 	private static ItemStack item(Player p, Cosmetic c, boolean chosen) {
 		boolean has = p.hasPermission(c.permission());
 		boolean on = has && chosen;
-		String icon = CosmeticsConfig.getConfig().getString("Cosmetics.Menu.Locked-Icon", "").trim();
-		boolean hidden = !has && !icon.isEmpty() && !icon.equalsIgnoreCase("NONE");
+		String icon = lockedIcon();
+		boolean hidden = hidden(p, c);
 
 		ItemStack item = MenuItems.base(p, hidden ? icon : c.material, 1, hidden ? "Cosmetics/Cosmetics.yml Cosmetics.Menu.Locked-Icon" : c.path);
 		ItemMeta meta = item.getItemMeta();
